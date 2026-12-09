@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Robotics and Minecraft clubs at {{SCHOOL_SHORT}} | brAInclub</title>
-<meta name="description" content="After-school Robotics and Minecraft clubs at {{SCHOOL}}, {{CITY}}. {{DAY}}s {{TIME}}, {{WEEKS}}-week session. Join the waiting list by {{DEADLINE}} for the ${{PRICE_EARLY}} early-bird price.">
+<title>Robotics and World Crafters clubs at {{SCHOOL_SHORT}} | brAInclub</title>
+<meta name="description" content="After-school Robotics and World Crafters (in Minecraft Education) clubs at {{SCHOOL}}, {{CITY}}. {{DAY}}s {{TIME}}, {{WEEKS}}-week session. Join the waiting list by {{DEADLINE}} for the ${{PRICE_EARLY}} early-bird price.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brainclubprojects.com/{{SLUG}}/">
-<meta property="og:title" content="Robotics and Minecraft clubs at {{SCHOOL_SHORT}}">
+<meta property="og:title" content="Robotics and World Crafters clubs at {{SCHOOL_SHORT}}">
 <meta property="og:description" content="{{DAY}}s after school, {{TIME}}. Join the waiting list by {{DEADLINE}} and save ${{SAVE}}.">
 <meta property="og:image" content="https://brainclubprojects.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -89,6 +89,76 @@ ul,ol{padding:0;list-style:none}
 .shots img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
 .shots .tall img{object-position:50% 60%}
 .shot-note{color:var(--ink-2);font-size:14.5px;margin-top:14px;max-width:70ch}
+
+/* inside a club */
+.inside{background:#fff;border-top:1px solid var(--line)}
+.lesson{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:start;margin-top:40px}
+.lesson-photos{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.lesson-photos img{width:100%;height:100%;object-fit:cover;border-radius:16px;aspect-ratio:auto}
+.lesson-photos figure{margin:0}
+.steps{border-top:2px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps li span{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps b{display:block;font-weight:600;font-size:18px}
+.steps em{font-style:normal;color:var(--ink-2);font-size:16px}
+.sub{font-size:24px;font-weight:700;line-height:1.2;margin-top:58px}
+.sub + p{color:var(--ink-2);margin-top:8px;max-width:60ch}
+.builds{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:22px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.builds figure{margin:0;padding:18px 18px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.builds img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.builds figcaption{font-weight:600;font-size:16px;margin-top:8px}
+.builds figcaption span{display:block;font-weight:400;color:var(--ink-2);font-size:14.5px}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.codes figure{margin:0;border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff;display:flex;flex-direction:column}
+.codes .pic{flex:1;display:grid;place-items:center;min-height:230px}
+.codes img{max-height:300px;width:auto}
+.codes figcaption{font-weight:600;font-size:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.codes figcaption span{display:block;font-weight:400;color:var(--ink-2);font-size:14.5px}
+.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center;margin-top:58px}
+.story img{border-radius:16px;aspect-ratio:5/4;object-fit:cover;object-position:60% 30%;width:100%}
+.story h3{font-size:24px;font-weight:700;line-height:1.2}
+.story p{color:var(--ink-2);margin-top:10px;max-width:50ch}
+.note{color:var(--ink-2);font-size:14.5px;margin-top:14px;max-width:74ch}
+.craft{background:var(--paper)}
+.craft-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:52px;align-items:center;margin-top:36px}
+.craft-art{background:var(--blue-soft);border-radius:20px;padding:34px;display:grid;place-items:center}
+.craft-art img{width:min(100%,380px)}
+.official{margin-top:22px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:10px;font-size:13.5px;line-height:1.45;font-weight:600;letter-spacing:.01em}
+/* learning goals */
+.goals{background:var(--blue-deep);color:#fff}
+.goals .intro{color:#D5DEFA}
+.goal-grid{display:grid;grid-template-columns:150px 1fr 1fr;margin-top:40px;border-top:2px solid #fff}
+.goal-grid > *{padding:22px 24px 22px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.goal-grid .col{font-weight:700;font-size:20px}
+.goal-grid .col small{display:block;font-weight:400;font-size:14.5px;color:#C5D1FA}
+.goal-grid .when{font-weight:700;font-size:20px;color:var(--sun)}
+.goal-grid .when small{display:block;font-weight:400;font-size:14.5px;color:#C5D1FA}
+.goal-grid li{position:relative;padding:5px 0 5px 22px;font-size:16.5px;color:#E7ECFD}
+.goal-grid li::before{content:"";position:absolute;left:0;top:14px;width:9px;height:9px;border-radius:2px;background:var(--sun)}
+.goals .note{color:#C5D1FA}
+/* mentors */
+.mentors{background:#fff}
+.mentor-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:36px;border-top:2px solid var(--ink)}
+.mentor-grid div{padding:22px 0;border-bottom:1px solid var(--line)}
+.mentor-grid b{display:block;font-weight:700;font-size:19px}
+.mentor-grid p{color:var(--ink-2);margin-top:6px;font-size:16.5px}
+.proof{display:flex;flex-wrap:wrap;gap:14px 48px;margin-top:34px}
+.proof div{font-size:15.5px;color:var(--ink-2)}
+.proof b{display:block;font-size:34px;line-height:1.1;color:var(--blue);font-weight:700;letter-spacing:-.02em}
+/* preview-only: claims that need a yes before this page replaces the live one */
+.tbc{display:block;margin-top:10px;padding:10px 12px;background:#FFF3C4;border-left:4px solid #D9A200;color:#4A3A00;font-size:14px;line-height:1.4;border-radius:0 8px 8px 0}
+.tbc b{display:inline;font-size:inherit;color:inherit}
+.previewbar{background:#FFF3C4;color:#4A3A00;font-size:14.5px;font-weight:600;padding:10px 22px;text-align:center}
+@media (max-width:900px){
+  .lesson,.story,.craft-grid{grid-template-columns:1fr;gap:28px}
+  .builds{grid-template-columns:1fr 1fr}
+  .codes,.mentor-grid{grid-template-columns:1fr}
+  .goal-grid{grid-template-columns:1fr}
+  .goal-grid > *{padding:16px 0}
+  .goal-grid .head{display:none}
+  .goal-grid .when{border-bottom:0;padding-bottom:0}
+  .goal-grid .cell::before{content:attr(data-club);display:block;font-weight:700;margin-bottom:4px}
+}
 
 /* price */
 .price{background:var(--blue-soft)}
@@ -224,7 +294,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="where">{{SCHOOL}}, {{CITY}}</p>
-        <h1>Robotics and Minecraft clubs, right after the last bell</h1>
+        <h1>Robotics and World Crafters clubs, right after the last bell</h1>
+        <p class="where" style="margin:14px 0 0;font-weight:400">World Crafters is our club in Minecraft Education.</p>
         <dl class="facts">
           <div><dt>When</dt><dd>{{DAY}}s, {{TIME}}</dd></div>
           <div><dt>Who</dt><dd>Grades {{GRADES_ALL}}</dd></div>
@@ -258,10 +329,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </ul>
     </article>
     <article class="club">
-      <div class="club-head"><img src="../assets/fl-craft1.png" alt="" width="64" height="64"><div><h3>World Crafters <span class="new">New pilot</span></h3><p class="grades">Grades {{GRADES_CRAFT}}</p></div></div>
+      <div class="club-head"><img src="../assets/fl-craft1.png" alt="" width="64" height="64"><div><h3>World Crafters <span class="new">New pilot</span></h3><p class="grades">In Minecraft Education · Grades {{GRADES_CRAFT}}</p></div></div>
       <ul>
-        <li><b>Minecraft challenges</b> played on brAInclub's own servers</li>
-        <li><b>Safe and closed:</b> no strangers, no public servers</li>
+        <li><b>Building missions</b> in Minecraft Education, the classroom edition</li>
+        <li><b>A closed class world:</b> no strangers, no public servers</li>
         <li><b>Missions with a goal,</b> so screen time becomes building, exploring and creating</li>
         <li><b>Teamwork and problem solving:</b> kids plan, build and solve together</li>
       </ul>
@@ -275,6 +346,128 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <figure><img src="../assets/kids-built-robots.jpg" alt="Children holding up the small robots they built, sitting and standing with two teachers" width="1500" height="1313" loading="lazy"></figure>
   </div>
   <p class="shot-note">These photos are from our sister program, Robotics Academy, in Vilnius, Lithuania. Photos from {{SCHOOL_SHORT}} will follow once the clubs start. Photos: Greta Gedminaitė.</p>
+</div></section>
+
+<section class="sec inside" aria-labelledby="h-robot"><div class="wrap">
+  <h2 id="h-robot">Inside the Robotics club</h2>
+  <p class="intro">For Grades {{GRADES_ROBOTICS}}. Children work with LEGO Education robotics kits and iPads. Every class ends with a robot that moves because your child told it how.</p>
+  <div class="lesson">
+    <div class="lesson-photos">
+      <figure><img src="../assets/lesson-build.jpg" alt="A child following step-by-step build instructions on an iPad, with sorted LEGO Education parts in yellow trays on the table" width="1400" height="934" loading="lazy"></figure>
+      <figure><img src="../assets/lesson-code.jpg" alt="A child's hands arranging coloured code blocks on an iPad" width="1000" height="1000" loading="lazy"></figure>
+    </div>
+    <ol class="steps" aria-label="How one class runs">
+      <li><span>1</span><div><b>A story sets the problem</b><em>Someone is stuck, something is broken, a game needs a player. The class has to build the answer.</em></div></li>
+      <li><span>2</span><div><b>Build</b><em>Children put the robot together from step-by-step instructions on the iPad.</em></div></li>
+      <li><span>3</span><div><b>Code</b><em>They program the motors and sensors with drag-and-drop blocks, test, and fix what does not work.</em></div></li>
+      <li><span>4</span><div><b>Mission</b><em>The robots face a challenge or a friendly contest, and the group talks about what worked.</em></div></li>
+    </ol>
+  </div>
+  <p class="note">Lesson photos: Robotics Academy, our sister program in Lithuania.</p>
+
+  <h3 class="sub">Robots from our lesson library</h3>
+  <p>Each one is a full lesson: a build, a program and a mission. Your child's group gets the builds chosen for its grade.</p>
+  <div class="builds">
+    <figure><img src="../assets/build-dice.jpg" alt="LEGO robot with a spinning box that throws dice" width="800" height="600" loading="lazy"><figcaption>Dice thrower<span>A motor, a loop and a fair game</span></figcaption></figure>
+    <figure><img src="../assets/build-lift.jpg" alt="LEGO scissor lift with a yellow platform" width="800" height="600" loading="lazy"><figcaption>Scissor lift<span>Goes up and down on a colour signal</span></figcaption></figure>
+    <figure><img src="../assets/build-sorter.jpg" alt="LEGO sorting machine with a tilting arm over four bins" width="800" height="600" loading="lazy"><figcaption>Recycling sorter<span>Reads the colour, picks the bin</span></figcaption></figure>
+    <figure><img src="../assets/build-sumo.jpg" alt="LEGO sumo robot with a front ramp and two large wheels" width="800" height="600" loading="lazy"><figcaption>Sumo robot<span>Finds the edge of the ring and its rival</span></figcaption></figure>
+    <figure><img src="../assets/build-goalie.jpg" alt="LEGO goal frame with a small goalkeeper figure on a moving rail" width="800" height="600" loading="lazy"><figcaption>Robot goalkeeper<span>Slides along the goal to stop the ball</span></figcaption></figure>
+    <figure><img src="../assets/build-line.jpg" alt="LEGO wheeled robot with a colour sensor facing the floor" width="800" height="600" loading="lazy"><figcaption>Line follower<span>Steers itself along a black line</span></figcaption></figure>
+  </div>
+
+  <h3 class="sub">The code grows with the child</h3>
+  <p>These are real programs from our lessons, written in the LEGO Education SPIKE app.</p>
+  <div class="codes">
+    <figure><div class="pic"><img src="../assets/code-icons.png" alt="A short program made of picture blocks: start, turn motor one way, turn it back, repeat six times, play a sound" width="1100" height="340" loading="lazy"></div><figcaption>Picture blocks<span>Younger children build a program without needing to read: start, turn, repeat, play a sound.</span></figcaption></figure>
+    <figure><div class="pic"><img src="../assets/code-words.png" alt="A longer program made of word blocks: start moving, wait until the sensor sees black, stop, reverse, wait until an object is closer than 15 cm" width="596" height="644" loading="lazy"></div><figcaption>Word blocks<span>Older children add sensors, loops and conditions. This one keeps a sumo robot inside the ring.</span></figcaption></figure>
+  </div>
+
+  <div class="story">
+    <img src="../assets/story-inventors.jpg" alt="Leo, an animated boy in a purple T-shirt, standing in front of a shield that reads Inventors Realm" width="1100" height="950" loading="lazy">
+    <div>
+      <h3>Every build has a reason</h3>
+      <p>Our lessons are tied together by a story. Leo and his friends land in Inventors Realm, and each week the class builds the machine that gets them one step further: a lift, a bridge, a robot that finds a lost friend.</p>
+      <p>Children remember why they built something, not only how.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec craft" aria-labelledby="h-craft"><div class="wrap">
+  <h2 id="h-craft">Inside World Crafters</h2>
+  <p class="intro">For Grades {{GRADES_CRAFT}}. A club that runs in Minecraft Education, the classroom edition of the game that schools use for teaching.</p>
+  <div class="craft-grid">
+    <ul class="steps" style="list-style:none">
+      <li><span>1</span><div><b>A mission with a goal</b><em>Each class starts with a brief: build a shelter for a team, a bridge that holds, a base that works.</em></div></li>
+      <li><span>2</span><div><b>Plan and build together</b><em>Children split the jobs, agree on a plan and build it in a shared world.</em></div></li>
+      <li><span>3</span><div><b>Make it work</b><em>Older children add circuits and first lines of block code, so their world does something.</em></div></li>
+      <li><span>4</span><div><b>Show it</b><em>Teams walk the group through what they built and what they would change.</em></div></li>
+    </ul>
+    <div>
+      <div class="craft-art"><img src="../assets/voxel-island.svg" alt="" width="640" height="480" loading="lazy"></div>
+      <p class="note"><b style="color:var(--ink)">A closed class world.</b> Only the children in the club and their mentor can join. No strangers, no public servers, no chat with outsiders.</p>
+      <p class="note"><b style="color:var(--ink)">Nothing to install or buy.</b> Children use official licensed Minecraft Education accounts on brAInclub devices.</p>
+    </div>
+  </div>
+  <p class="official">NOT AN OFFICIAL MINECRAFT EDUCATION SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. World Crafters is run by brAInclub. Contact: {{CONTACT_EMAIL}}.</p>
+</div></section>
+
+<section class="sec goals" aria-labelledby="h-goals"><div class="wrap">
+  <h2 id="h-goals">What your child will be able to do</h2>
+  <p class="intro">Our learning goals for the {{WEEKS}}-week session, at two checkpoints.</p>
+  <div class="goal-grid">
+    <div class="head"></div>
+    <div class="col head">Robotics<small>Grades {{GRADES_ROBOTICS}}</small></div>
+    <div class="col head">World Crafters<small>Grades {{GRADES_CRAFT}}</small></div>
+
+    <div class="when">By week 6<small>The basics, hands on</small></div>
+    <ul class="cell" data-club="Robotics">
+      <li>Builds a working robot from instructions, without an adult doing it for them</li>
+      <li>Knows what a motor and a sensor do, and uses both</li>
+      <li>Writes a short program with steps in order and a repeat</li>
+      <li>Tests, spots the mistake and fixes it</li>
+    </ul>
+    <ul class="cell" data-club="World Crafters">
+      <li>Builds to a brief instead of building at random</li>
+      <li>Counts, measures and plans space with blocks</li>
+      <li>Agrees on a plan with teammates and sticks to their part</li>
+      <li>Explains what they built and why</li>
+    </ul>
+
+    <div class="when">By week {{WEEKS}}<small>Their own ideas</small></div>
+    <ul class="cell" data-club="Robotics">
+      <li>Programs a robot to react: if the sensor sees this, do that</li>
+      <li>Changes a build to make it faster, stronger or more accurate</li>
+      <li>Takes part in a mission or contest and handles a loss</li>
+      <li>Shows their robot to the group and says how it works</li>
+    </ul>
+    <ul class="cell" data-club="World Crafters">
+      <li>Designs and finishes a team project over several classes</li>
+      <li>Older children: builds a simple circuit and a first block-code program</li>
+      <li>Gives and takes feedback on a build</li>
+      <li>Presents the finished world to the group</li>
+    </ul>
+  </div>
+  <p class="note">These are goals, not guarantees: children move at different speeds, and the lessons are matched to the grades in the group.</p>
+</div></section>
+
+<section class="sec mentors" aria-labelledby="h-mentors"><div class="wrap">
+  <h2 id="h-mentors">The mentor in the room</h2>
+  <p class="intro">A mentor's job is to keep every child building, thinking and enjoying it. We give them the lesson, so they can give their attention to the children.</p>
+  <div class="mentor-grid">
+    <div><b>Vetted and background-checked</b><p>Every mentor is vetted and passes a background check before working with children.</p></div>
+    <div><b>Trained to connect with children</b><p>Mentors are trained in our own method, so a class feels like play and the learning sticks.</p></div>
+    <div><b>Trained before the first class</b><p>New mentors go through introductory training and run a full practice class before they teach children.</p></div>
+    <div><b>A tested lesson every week</b><p>Our product team prepares each lesson in advance: the story, the slides, the build, the code and the mission.</p></div>
+    <div><b>Classes are observed</b><p>Lessons are visited and reviewed against a written protocol, and mentors get feedback on what they see.</p></div>
+    <div><b>Lessons keep improving</b><p>Mentors rate every lesson after teaching it. Those ratings decide what the product team fixes next.</p></div>
+  </div>
+  <div class="proof">
+    <div><b>2013</b>Robotics Academy, our sister program, founded in Lithuania</div>
+    <div><b>10,000+</b>children a year in its clubs</div>
+    <div><b>110+</b>mentors</div>
+  </div>
+  <p class="note">Robotics Academy figures, checked October 2026.</p>
 </div></section>
 
 <section class="sec price" aria-labelledby="h-price"><div class="wrap">
@@ -326,7 +519,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <fieldset class="field" data-f="club"><legend>Which club?</legend>
           <div class="opts">
             <label class="opt" id="opt-robot"><input type="radio" name="club" value="Robotics (Grades {{GRADES_ROBOTICS}})"><span><b>Robotics</b>Grades {{GRADES_ROBOTICS}}</span></label>
-            <label class="opt"><input type="radio" name="club" value="World Crafters (Grades {{GRADES_CRAFT}})"><span><b>World Crafters</b>Grades {{GRADES_CRAFT}}</span></label>
+            <label class="opt"><input type="radio" name="club" value="World Crafters (Grades {{GRADES_CRAFT}})"><span><b>World Crafters</b>In Minecraft Education, Grades {{GRADES_CRAFT}}</span></label>
             <label class="opt"><input type="radio" name="club" value="Not sure yet"><span><b>Not sure yet</b>We will help you choose</span></label>
           </div>
           <div class="hint" id="clubHint" aria-live="polite"></div>
@@ -374,7 +567,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <a href="https://brainclub.io" target="_blank" rel="noopener" data-cta="web">brainclub.io</a>
     </div>
   </div>
-  <small>Minecraft is a trademark of Mojang Synergies AB. LEGO is a trademark of the LEGO Group. brAInclub is not affiliated with, sponsored or endorsed by Mojang, Microsoft or the LEGO Group. Sign-up details are stored by brAInclub and used only to contact you about the clubs at {{SCHOOL_SHORT}}; write to {{CONTACT_EMAIL}} to have them removed.</small>
+  <small>NOT AN OFFICIAL MINECRAFT EDUCATION SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft and Minecraft Education are trademarks of the Microsoft group of companies. LEGO and SPIKE are trademarks of the LEGO Group, which does not sponsor or endorse brAInclub. Lesson images and characters: Robotics Academy. Sign-up details are stored by brAInclub and used only to contact you about the clubs at {{SCHOOL_SHORT}}; write to {{CONTACT_EMAIL}} to have them removed.</small>
 </div></footer>
 
 <div class="bar" id="bar" aria-hidden="true">

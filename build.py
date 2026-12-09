@@ -16,7 +16,6 @@ for slug, school in cfg.items():
     v = {**defaults, **school, "SLUG": slug}
     # optional per-entry keys: _template (draft layouts), _form_school (a preview that saves under the real school)
     tpl = (root / v.pop("_template", "template.html")).read_text(encoding="utf-8")
-    v["FORM_SCHOOL"] = v.pop("_form_school", slug)
     logo = v.pop("SCHOOL_LOGO_FILE", "")
     v["SCHOOL_LOGO"] = ('<span class="with" aria-hidden="true"></span><img class="sch" src="../assets/%s" alt="%s" width="%s" height="%s">'
                         % (logo, v["SCHOOL"], v.pop("SCHOOL_LOGO_W", ""), v.pop("SCHOOL_LOGO_H", ""))) if logo else ""

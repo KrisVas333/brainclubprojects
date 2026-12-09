@@ -23,18 +23,5 @@
     "SCHOOL_LOGO_FILE": "dp-logo-white.png",
     "SCHOOL_LOGO_W": "511",
     "SCHOOL_LOGO_H": "126"
-  },
-  "divine-providence-preview": {
-    "SCHOOL": "Divine Providence Catholic School",
-    "SCHOOL_SHORT": "Divine Providence",
-    "CITY": "Westchester, IL",
-    "DAY": "Monday",
-    "TIME": "3:00 to 4:00 PM",
-    "DEADLINE": "December 18",
-    "SCHOOL_LOGO_FILE": "dp-logo-white.png",
-    "SCHOOL_LOGO_W": "511",
-    "SCHOOL_LOGO_H": "126",
-    "_template": "template-v2.html",
-    "_form_school": "divine-providence"
   }
 }
