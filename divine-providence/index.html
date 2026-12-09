@@ -268,6 +268,72 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-wi
   footer{padding-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* lesson player */
+.lp{margin-top:40px;border:1px solid var(--line);border-radius:20px;background:var(--paper);overflow:hidden}
+.lp-top{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;padding:22px 26px 16px;flex-wrap:wrap}
+.lp-top h3{font-size:24px;line-height:1.2;font-weight:700}
+.lp-top p{color:var(--ink-2);font-size:16px;margin-top:2px}
+.lp-ctl{display:flex;align-items:center;gap:16px}
+.lp-clock{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lp-run{border:0;border-radius:10px;background:var(--blue);color:#fff;font:600 16px 'Poppins',sans-serif;padding:11px 18px;min-height:46px;cursor:pointer;white-space:nowrap}
+.lp-run:hover{background:var(--blue-deep)}
+.lp-bar{display:flex;gap:3px;padding:0 26px}
+.lp-seg{flex:var(--m) 1 0;min-width:0;border:0;border-radius:8px;background:var(--blue-soft);color:var(--ink);padding:9px 8px 11px;font:600 13.5px/1.25 'Poppins',sans-serif;text-align:left;cursor:pointer;position:relative;overflow:hidden}
+.lp-seg b{display:none}
+.lp-seg span,.lp-seg small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-seg small{font-weight:500;font-size:12px;color:var(--ink-2)}
+.lp-seg i{position:absolute;left:0;bottom:0;height:4px;width:var(--p,0%);background:var(--sun)}
+.lp-seg:hover{background:#d9e1f8}
+.lp-seg[aria-selected=true]{background:var(--blue);color:#fff}
+.lp-seg[aria-selected=true] small{color:#dfe6fb}
+.lp-skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:16px 26px 0}
+.lp-skills li{padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink-2);font-size:13.5px;font-weight:600;transition:background .25s,color .25s,border-color .25s}
+.lp-skills li.on{background:var(--green);border-color:var(--green);color:#fff}
+.lp-stage{padding:22px 26px 8px;min-height:420px;display:grid;align-items:center}
+.lp-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center}
+.lp-panel[hidden]{display:none}
+.lp-media{position:relative;border-radius:14px;overflow:hidden;background:#0e1a3c;aspect-ratio:4/3}
+.lp-media>img:first-child,.lp-media video{width:100%;height:100%;object-fit:cover;display:block}
+.lp-media video{cursor:pointer}
+.lp-inset{position:absolute;right:12px;bottom:12px;width:36%;border-radius:10px;border:3px solid #fff;background:#fff;box-shadow:0 4px 14px rgba(14,26,60,.3)}
+.lp-custom{background:#fff;border:1px solid var(--line);aspect-ratio:auto;min-height:300px;display:grid;place-items:center;padding:22px}
+.lp-codes{gap:18px;align-content:center}
+.lp-codes figure{margin:0;width:100%}
+.lp-codes img{max-width:100%;max-height:170px;display:block;margin:0 auto}
+.lp-codes figcaption{text-align:center;color:var(--ink-2);font-size:13.5px;margin-top:6px}
+.lp-puzzle{width:100%}
+.lp-puzzle p{font-size:16px;color:var(--ink)}
+.lp-sums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.lp-sums button{min-height:58px;border:2px solid var(--blue);border-radius:12px;background:#fff;color:var(--blue-deep);font:700 19px 'Poppins',sans-serif;cursor:pointer}
+.lp-sums button.done{background:var(--green);border-color:var(--green);color:#fff}
+.lp-sums button.miss{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.lp-key{font-weight:600}
+.lp-switch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lp-switch button{border:1.5px solid var(--blue);border-radius:999px;background:#fff;color:var(--blue-deep);font:600 14px 'Poppins',sans-serif;padding:7px 14px;min-height:38px;cursor:pointer}
+.lp-switch button.on{background:var(--blue);color:#fff}
+.lp-task{font-weight:600;margin-top:10px;font-size:15.5px}
+.lp-when{color:var(--blue);font-weight:700;font-size:15px}
+.lp-txt h4{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin-top:4px}
+.lp-txt p{color:var(--ink-2);margin-top:12px}
+.lp-txt .lp-when{margin-top:0}
+.lp-train{font-size:15px}
+.lp-train span{font-weight:600;color:var(--ink)}
+.lp-foot{color:var(--ink-2);font-size:14px;padding:14px 26px 22px;max-width:86ch}
+.craft-notes{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px;margin-top:22px}
+@media (max-width:860px){
+  .lp-top{padding:18px 16px 14px}.lp-top h3{font-size:21px}
+  .lp-ctl{width:100%;justify-content:space-between}
+  .lp-bar{padding:0 16px}.lp-skills{padding:14px 16px 0;gap:6px}.lp-skills li{font-size:12.5px;padding:3px 9px}
+  .lp-seg{padding:0;min-height:44px;text-align:center}.lp-seg b{display:block;font-size:15px}.lp-seg span,.lp-seg small{display:none}
+  .lp-stage{padding:18px 16px 4px;min-height:0;display:block}.lp-txt{order:-1}
+  .lp-panel{grid-template-columns:1fr;gap:18px}
+  .lp-txt h4{font-size:23px}
+  .lp-foot{padding:12px 16px 18px}
+  .lp-custom{min-height:0}
+  .craft-notes{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.lp-skills li{transition:none}}
 </style>
 <!-- neuron-publish:tracking -->
 <meta name="robots" content="noindex">
@@ -365,19 +431,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="sec inside" aria-labelledby="h-robot"><div class="wrap">
   <h2 id="h-robot">Inside the Robotics club</h2>
   <p class="intro">For Grades 1 to 4. Children work with LEGO Education robotics kits and iPads. Every class ends with a robot that moves because your child told it how.</p>
-  <div class="lesson">
-    <div class="lesson-photos">
-      <figure><img src="../assets/chi-desk.jpg" alt="A child at a school desk, seen from behind, building from step 13 of the instructions on an iPad, with sorted LEGO Education parts in trays" width="1024" height="768" loading="lazy"></figure>
-      <figure><img src="../assets/chi-code.jpg" alt="A child pointing at the iPad screen with a half-built wheeled robot on the rug beside her" width="1024" height="768" loading="lazy" style="object-position:62% 50%"></figure>
-    </div>
-    <ol class="steps" aria-label="How one class runs">
-      <li><span>1</span><div><b>A story sets the problem</b><em>Someone is stuck, something is broken, a game needs a player. The class has to build the answer.</em></div></li>
-      <li><span>2</span><div><b>Build</b><em>Children put the robot together from step-by-step instructions on the iPad.</em></div></li>
-      <li><span>3</span><div><b>Code</b><em>They program the motors and sensors with drag-and-drop blocks, test, and fix what does not work.</em></div></li>
-      <li><span>4</span><div><b>Mission</b><em>The robots face a challenge or a friendly contest, and the group talks about what worked.</em></div></li>
-    </ol>
-  </div>
-  <p class="note">Lesson photos: a brAInclub Robotics class at a Chicago-area school, March 2026.</p>
+<div class="lp" data-lp="robot">
+<div class="lp-top"><div><h3>One 60-minute class, minute by minute</h3><p>Example: “Football”, a real lesson from our Grade 2 to 3 course.</p></div><div class="lp-ctl"><span class="lp-clock" aria-live="off">Minute 0 of 60</span><button type="button" class="lp-run">▶ Play the class</button></div></div>
+<div class="lp-bar" role="tablist" aria-label="Parts of the class">
+<button type="button" class="lp-seg" role="tab" id="robot-t0" aria-controls="robot-p0" aria-selected="true" style="--m:5" data-s="0" data-m="5"><b>1</b><span>Welcome</span><small>5 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="robot-t1" aria-controls="robot-p1" aria-selected="false" style="--m:9" data-s="5" data-m="9"><b>2</b><span>Story</span><small>9 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="robot-t2" aria-controls="robot-p2" aria-selected="false" style="--m:6" data-s="14" data-m="6"><b>3</b><span>Think</span><small>6 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="robot-t3" aria-controls="robot-p3" aria-selected="false" style="--m:18" data-s="20" data-m="18"><b>4</b><span>Build</span><small>18 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="robot-t4" aria-controls="robot-p4" aria-selected="false" style="--m:10" data-s="38" data-m="10"><b>5</b><span>Code</span><small>10 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="robot-t5" aria-controls="robot-p5" aria-selected="false" style="--m:8" data-s="48" data-m="8"><b>6</b><span>Mission</span><small>8 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="robot-t6" aria-controls="robot-p6" aria-selected="false" style="--m:4" data-s="56" data-m="4"><b>7</b><span>Recap</span><small>4 min</small><i></i></button>
+</div>
+<ul class="lp-skills" aria-label="What this part trains"><li data-k="story">Story</li><li data-k="team">Teamwork</li><li data-k="build">Building</li><li data-k="code">Programming</li><li data-k="play">Playing</li><li data-k="memory">Memory</li><li data-k="think">Critical thinking</li></ul>
+<div class="lp-stage">
+<div class="lp-panel" role="tabpanel" id="robot-p0" aria-labelledby="robot-t0" data-sk="team memory"><div class="lp-vis"><div class="lp-media "><img src="../assets/chi-code.jpg" alt="Two children on a classroom rug with a robotics kit and an iPad" loading="lazy"></div></div><div class="lp-txt"><p class="lp-when">Minute 0 to 5</p><h4>Pairs, kits and the class rules</h4><p>Children pair up, collect a kit and an iPad, and repeat the class rules: Attention, Friendship, Order and Stop. Then a quick look back at where last week’s story ended.</p><p class="lp-train"><span>Trains:</span> Teamwork, Memory</p></div></div>
+<div class="lp-panel" role="tabpanel" id="robot-p1" aria-labelledby="robot-t1" data-sk="story" hidden><div class="lp-vis"><div class="lp-media "><img src="../assets/story-football.jpg" alt="Leo and Neo, two animated brothers, standing arm in arm on a football field" loading="lazy"></div></div><div class="lp-txt"><p class="lp-when">Minute 5 to 14</p><h4>Leo and Neo get a football challenge</h4><p>The brothers are stuck inside a game world. The villain Omikron challenges them to a football match, and neither of them can play. The class has to help them train.</p><p class="lp-train"><span>Trains:</span> Story</p></div></div>
+<div class="lp-panel" role="tabpanel" id="robot-p2" aria-labelledby="robot-t2" data-sk="think memory" hidden><div class="lp-vis"><div class="lp-media lp-custom"><div class="lp-puzzle" data-puzzle>
+<p><b>Try it.</b> Tap each sum to solve it and unlock the key.</p>
+<div class="lp-sums"><button type="button" data-a="22">15 + 7</button><button type="button" data-a="18">9 + 9</button><button type="button" data-a="16">20 − 4</button><button type="button" data-a="14">9 + 5</button><button type="button" data-a="12">6 + 6</button><button type="button" data-a="15">25 − 10</button></div>
+<p class="lp-key" aria-live="polite">Key locked: 0 of 6 solved</p></div></div></div><div class="lp-txt"><p class="lp-when">Minute 14 to 20</p><h4>A puzzle, then the science</h4><p>Six sums hide the key that lets the story continue. Then the class works out why a ball never starts rolling by itself, and meets Isaac Newton’s idea: things move when a force pushes them.</p><p class="lp-train"><span>Trains:</span> Memory, Critical thinking</p></div></div>
+<div class="lp-panel" role="tabpanel" id="robot-p3" aria-labelledby="robot-t3" data-sk="build team" hidden><div class="lp-vis"><div class="lp-media"><img src="../assets/chi-desk.jpg" alt="A child at a school desk building from the instructions on an iPad, with sorted LEGO Education parts in trays" loading="lazy"><img class="lp-inset" src="../assets/build-goalie.jpg" alt="The finished build: a LEGO goal with a goalkeeper on a moving rail" loading="lazy"></div></div><div class="lp-txt"><p class="lp-when">Minute 20 to 38</p><h4>Build the goalkeeper robot</h4><p>Each pair builds a goal with a goalkeeper that moves along a rail, driven by one motor. They follow step-by-step instructions on the iPad: one kit, one screen, two builders.</p><p class="lp-train"><span>Trains:</span> Teamwork, Building</p></div></div>
+<div class="lp-panel" role="tabpanel" id="robot-p4" aria-labelledby="robot-t4" data-sk="code think" hidden><div class="lp-vis"><div class="lp-media lp-custom lp-codes">
+<figure><img src="../assets/code-loop-icons.png" alt="Picture-block program: start, set speed, then a loop with three turns one way and three turns back" loading="lazy"><figcaption>Picture blocks</figcaption></figure>
+<figure><img src="../assets/code-loop-words.png" alt="The same program in word blocks: when program starts, set speed to 100 percent, forever run 3 rotations each way" loading="lazy"><figcaption>The same program in word blocks</figcaption></figure>
+</div></div><div class="lp-txt"><p class="lp-when">Minute 38 to 48</p><h4>Program the first loop</h4><p>Children connect the robot to the iPad and write its program: set the speed, then repeat forever, three turns one way and three turns back. They test it, and fix it when the goalkeeper does not move as planned.</p><p class="lp-train"><span>Trains:</span> Programming, Critical thinking</p></div></div>
+<div class="lp-panel" role="tabpanel" id="robot-p5" aria-labelledby="robot-t5" data-sk="play team" hidden><div class="lp-vis"><div class="lp-media"><video src="../assets/vid-goalie.mp4" poster="../assets/build-goalie.jpg" muted loop playsinline preload="none" aria-label="The goalkeeper robot sliding left and right in its goal"></video></div></div><div class="lp-txt"><p class="lp-when">Minute 48 to 56</p><h4>Penalty shoot-out</h4><p>Now they play. Every child takes five shots with a paper ball against the robot goalkeeper. One point per goal, and a shoot-out settles a tie.</p><p class="lp-train"><span>Trains:</span> Teamwork, Playing</p></div></div>
+<div class="lp-panel" role="tabpanel" id="robot-p6" aria-labelledby="robot-t6" data-sk="memory story" hidden><div class="lp-vis"><div class="lp-media "><img src="../assets/chi-robots.jpg" alt="Three finished robots on a classroom floor with children’s hands around them" loading="lazy"></div></div><div class="lp-txt"><p class="lp-when">Minute 56 to 60</p><h4>What did we build, and why?</h4><p>The story stops on a cliffhanger for next week. Kits are sorted and put away, and the mentor asks three questions: What did we build? What problem did we solve? Was it fun?</p><p class="lp-train"><span>Trains:</span> Story, Memory</p></div></div>
+</div>
+<p class="lp-foot">Lesson content: Robotics Academy, our sister program. Classroom photos: brAInclub classes at Chicago-area schools. Times show a typical 60-minute class; the mentor adjusts them to the group.</p></div>
 
   <h3 class="sub">Robots from our lesson library</h3>
   <p>Each one is a full lesson: a build, a program and a mission. Press play to see the finished robot at work. Your child's group gets the builds chosen for its grade.</p>
@@ -410,18 +491,40 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="sec craft" aria-labelledby="h-craft"><div class="wrap">
   <h2 id="h-craft">Inside World Crafters</h2>
   <p class="intro">For Grades 1 to 6. A club that runs in Minecraft Education, the classroom edition of the game that schools use for teaching.</p>
-  <div class="craft-grid">
-    <ul class="steps" style="list-style:none">
-      <li><span>1</span><div><b>A mission with a goal</b><em>Each class starts with a brief: build a shelter for a team, a bridge that holds, a base that works.</em></div></li>
-      <li><span>2</span><div><b>Plan and build together</b><em>Children split the jobs, agree on a plan and build it in a shared world.</em></div></li>
-      <li><span>3</span><div><b>Make it work</b><em>Older children add circuits and first lines of block code, so their world does something.</em></div></li>
-      <li><span>4</span><div><b>Show it</b><em>Teams walk the group through what they built and what they would change.</em></div></li>
-    </ul>
-    <div>
-      <div class="craft-art"><img src="../assets/voxel-island.svg" alt="" width="640" height="480" loading="lazy"></div>
-      <p class="note"><b style="color:var(--ink)">A closed class world.</b> Only the children in the club and their mentor can join. No strangers, no public servers, no chat with outsiders.</p>
-      <p class="note"><b style="color:var(--ink)">Nothing to install or buy.</b> Children use official licensed Minecraft Education accounts on brAInclub devices.</p>
-    </div>
+<div class="lp" data-lp="craft">
+<div class="lp-top"><div><h3>One 60-minute class, minute by minute</h3><p>Example: “Power for the Mars base”, a real lesson built in Minecraft Education.</p></div><div class="lp-ctl"><span class="lp-clock" aria-live="off">Minute 0 of 60</span><button type="button" class="lp-run">▶ Play the class</button></div></div>
+<div class="lp-bar" role="tablist" aria-label="Parts of the class">
+<button type="button" class="lp-seg" role="tab" id="craft-t0" aria-controls="craft-p0" aria-selected="true" style="--m:6" data-s="0" data-m="6"><b>1</b><span>Log in</span><small>6 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="craft-t1" aria-controls="craft-p1" aria-selected="false" style="--m:8" data-s="6" data-m="8"><b>2</b><span>Story</span><small>8 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="craft-t2" aria-controls="craft-p2" aria-selected="false" style="--m:6" data-s="14" data-m="6"><b>3</b><span>Quiz</span><small>6 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="craft-t3" aria-controls="craft-p3" aria-selected="false" style="--m:6" data-s="20" data-m="6"><b>4</b><span>Teams</span><small>6 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="craft-t4" aria-controls="craft-p4" aria-selected="false" style="--m:24" data-s="26" data-m="24"><b>5</b><span>Missions</span><small>24 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="craft-t5" aria-controls="craft-p5" aria-selected="false" style="--m:6" data-s="50" data-m="6"><b>6</b><span>Free build</span><small>6 min</small><i></i></button>
+<button type="button" class="lp-seg" role="tab" id="craft-t6" aria-controls="craft-p6" aria-selected="false" style="--m:4" data-s="56" data-m="4"><b>7</b><span>Recap</span><small>4 min</small><i></i></button>
+</div>
+<ul class="lp-skills" aria-label="What this part trains"><li data-k="story">Story</li><li data-k="team">Teamwork</li><li data-k="build">Building</li><li data-k="code">Programming</li><li data-k="play">Playing</li><li data-k="memory">Memory</li><li data-k="think">Critical thinking</li></ul>
+<div class="lp-stage">
+<div class="lp-panel" role="tabpanel" id="craft-p0" aria-labelledby="craft-t0" data-sk="team"><div class="lp-vis"><div class="lp-media "><img src="../assets/mc-base.jpg" alt="Screen capture of a white and yellow Mars base built from blocks on red ground" loading="lazy"></div></div><div class="lp-txt"><p class="lp-when">Minute 0 to 6</p><h4>Into the closed class world</h4><p>Children sign in on brAInclub devices with licensed accounts and arrive at the Mars base. Only this class and its mentor are in the world.</p><p class="lp-train"><span>Trains:</span> Teamwork</p></div></div>
+<div class="lp-panel" role="tabpanel" id="craft-p1" aria-labelledby="craft-t1" data-sk="story" hidden><div class="lp-vis"><div class="lp-media "><img src="../assets/story-mars.jpg" alt="Marta and Markas, two animated scientists in white spacesuits, inside the Mars base" loading="lazy"></div></div><div class="lp-txt"><p class="lp-when">Minute 6 to 14</p><h4>The power is out on Mars</h4><p>Scientists Marta and Markas run a base whose giant processor has just lost power. The crew has to bring it back with clean energy: sun, wind and water.</p><p class="lp-train"><span>Trains:</span> Story</p></div></div>
+<div class="lp-panel" role="tabpanel" id="craft-p2" aria-labelledby="craft-t2" data-sk="memory think" hidden><div class="lp-vis"><div class="lp-media lp-custom"><div class="lp-puzzle" data-quiz>
+<p><b>Example question.</b> Which of these never runs out?</p>
+<div class="lp-sums"><button type="button" data-ok="0">Coal</button><button type="button" data-ok="1">Sunlight</button><button type="button" data-ok="0">Natural gas</button></div>
+<p class="lp-key" aria-live="polite">Pick an answer</p></div></div></div><div class="lp-txt"><p class="lp-when">Minute 14 to 20</p><h4>What do we already know?</h4><p>A short team quiz on energy: where it comes from, and which sources run out. It sets up the missions and shows the mentor what the class remembers.</p><p class="lp-train"><span>Trains:</span> Memory, Critical thinking</p></div></div>
+<div class="lp-panel" role="tabpanel" id="craft-p3" aria-labelledby="craft-t3" data-sk="team think" hidden><div class="lp-vis"><div class="lp-media"><video src="../assets/mc-tools.mp4" poster="../assets/mc-tools.jpg" muted loop playsinline preload="none" aria-label="Screen recording of colour-coded chests of parts in the base warehouse"></video></div></div><div class="lp-txt"><p class="lp-when">Minute 20 to 26</p><h4>Teams of four, one job each</h4><p>In the warehouse every part has a colour: yellow for redstone dust, red for a lever, green for a repeater. Teams of four split up so that each child owns one mission.</p><p class="lp-train"><span>Trains:</span> Teamwork, Critical thinking</p></div></div>
+<div class="lp-panel" role="tabpanel" id="craft-p4" aria-labelledby="craft-t4" data-sk="build code think" hidden><div class="lp-vis"><div class="lp-media lp-tall"><video src="../assets/mc-solar.mp4" poster="../assets/mc-solar.jpg" muted loop playsinline preload="none" aria-label="Screen recording of the solar panel mission"></video></div>
+<div class="lp-switch" role="group" aria-label="Choose a mission">
+<button type="button" class="on" data-v="mc-solar" data-t="One lever must light every lamp on the solar field.">Solar panels</button>
+<button type="button" data-v="mc-water" data-t="Three levers must open every valve so the water flows.">Water pipes</button>
+<button type="button" data-v="mc-windows" data-t="Every window must close at the same moment.">Windows</button>
+<button type="button" data-v="mc-gate" data-t="One lever must close the garage gate.">Garage gate</button>
+</div><p class="lp-task">One lever must light every lamp on the solar field.</p></div><div class="lp-txt"><p class="lp-when">Minute 26 to 50</p><h4>Four missions against the clock</h4><p>Each mission is a broken circuit. Children place the right parts on the colour-marked spots until one lever does the job. It is the logic behind code: if this switches on, then that happens.</p><p class="lp-train"><span>Trains:</span> Building, Programming, Critical thinking</p></div></div>
+<div class="lp-panel" role="tabpanel" id="craft-p5" aria-labelledby="craft-t5" data-sk="play build" hidden><div class="lp-vis"><div class="lp-media"><video src="../assets/mc-base.mp4" poster="../assets/mc-base.jpg" muted loop playsinline preload="none" aria-label="Screen recording flying over the Mars base"></video></div></div><div class="lp-txt"><p class="lp-when">Minute 50 to 56</p><h4>Build what you like</h4><p>Teams that finish move to the building area behind their base, open the chests of blocks and build their own additions.</p><p class="lp-train"><span>Trains:</span> Building, Playing</p></div></div>
+<div class="lp-panel" role="tabpanel" id="craft-p6" aria-labelledby="craft-t6" data-sk="memory story" hidden><div class="lp-vis"><div class="lp-media "><img src="../assets/mc-solar.jpg" alt="Screen capture of the solar field with its lamps lit" loading="lazy"></div></div><div class="lp-txt"><p class="lp-when">Minute 56 to 60</p><h4>Who controls what?</h4><p>Back together, the class names what each lever controlled and how they found the fault. The story stops with a promise: this is only the beginning.</p><p class="lp-train"><span>Trains:</span> Story, Memory</p></div></div>
+</div>
+<p class="lp-foot">Lesson, story and missions: Robotics Academy, our sister program. Screen recordings come from the lesson’s own class world. Times show a typical 60-minute class; the mentor adjusts them to the group.</p></div>
+  <div class="craft-notes">
+    <p class="note"><b style="color:var(--ink)">A closed class world.</b> Only the children in the club and their mentor can join. No strangers, no public servers, no chat with outsiders.</p>
+    <p class="note"><b style="color:var(--ink)">Nothing to install or buy.</b> Children use official licensed Minecraft Education accounts on brAInclub devices.</p>
   </div>
   <p class="official">NOT AN OFFICIAL MINECRAFT EDUCATION SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. World Crafters is run by brAInclub. Contact: paul@brainclub.io.</p>
 </div></section>
@@ -612,6 +715,34 @@ if('IntersectionObserver' in window){var heroOut=false,formIn=false;
  new IntersectionObserver(function(e){formIn=e[0].isIntersecting;sync()},{rootMargin:'0px 0px -30% 0px'}).observe(join)}
 
 // robot clips: tap to play in place of the picture, tap again to pause
+// lesson players: timeline, auto-run, puzzles
+document.querySelectorAll('.lp').forEach(function(lp){
+ var id=lp.getAttribute('data-lp'),segs=[].slice.call(lp.querySelectorAll('.lp-seg')),panels=[].slice.call(lp.querySelectorAll('.lp-panel')),
+  skills=[].slice.call(lp.querySelectorAll('.lp-skills li')),clock=lp.querySelector('.lp-clock'),run=lp.querySelector('.lp-run'),t=0,cur=-1,timer=null,used=false;
+ function show(i){if(i===cur)return;cur=i;
+  segs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false')});
+  panels.forEach(function(p,j){p.hidden=j!==i;var v=p.querySelector('video');if(v){if(j===i&&used){v.play().catch(function(){})}else{v.pause()}}});
+  var on=panels[i].getAttribute('data-sk').split(' ');skills.forEach(function(li){li.classList.toggle('on',on.indexOf(li.getAttribute('data-k'))>-1)})}
+ function paint(){var idx=0;segs.forEach(function(b,j){var s=+b.getAttribute('data-s'),m=+b.getAttribute('data-m');
+   b.style.setProperty('--p',Math.max(0,Math.min(1,(t-s)/m))*100+'%');if(t>=s)idx=j});
+  if(t>=60)idx=segs.length-1;show(idx);clock.textContent='Minute '+Math.floor(t)+' of 60'}
+ function stop(){clearInterval(timer);timer=null;run.textContent=t>=60?'↻ Play again':'▶ Play the class'}
+ run.addEventListener('click',function(){used=true;if(timer){stop();return}
+  if(t>=60)t=0;cur=-1;paint();run.textContent='❚❚ Pause';track('cta',{id:'lesson-play-'+id});
+  timer=setInterval(function(){t=Math.min(60,t+0.25);paint();if(t>=60)stop()},150)});
+ segs.forEach(function(b,j){b.addEventListener('click',function(){used=true;if(timer)stop();t=+b.getAttribute('data-s');cur=-1;paint();run.textContent='▶ Play the class';track('cta',{id:'lesson-'+id+'-'+(j+1)})});
+  b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;var n=segs[(j+k+segs.length)%segs.length];n.focus();n.click()})});
+ lp.querySelectorAll('video').forEach(function(v){v.addEventListener('click',function(){if(v.paused){v.play()}else{v.pause()}})});
+ lp.querySelectorAll('.lp-switch button').forEach(function(b){b.addEventListener('click',function(){var w=b.parentNode,v=w.parentNode.querySelector('video'),n=b.getAttribute('data-v');
+  w.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});v.poster='../assets/'+n+'.jpg';v.src='../assets/'+n+'.mp4';v.play().catch(function(){});
+  w.parentNode.querySelector('.lp-task').textContent=b.getAttribute('data-t');track('cta',{id:'mission-'+n})})});
+ var pz=lp.querySelector('[data-puzzle]');if(pz){var bs=pz.querySelectorAll('button'),key=pz.querySelector('.lp-key'),n=0;
+  bs.forEach(function(b){b.addEventListener('click',function(){if(b.classList.contains('done'))return;b.classList.add('done');b.textContent=b.textContent+' = '+b.getAttribute('data-a');n++;
+   key.textContent=n<6?'Key locked: '+n+' of 6 solved':'Key unlocked. The story continues.';if(n===6)track('cta',{id:'puzzle-solved'})})})}
+ var qz=lp.querySelector('[data-quiz]');if(qz){var k2=qz.querySelector('.lp-key');qz.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+   if(b.getAttribute('data-ok')==='1'){b.classList.add('done');k2.textContent='Correct. The sun keeps shining, so the base can run on it.'}else{b.classList.add('miss');k2.textContent='That one gets used up. Try again.'}})})}
+ paint();
+});
 document.querySelectorAll('.play').forEach(function(b){b.addEventListener('click',function(){var c=b.parentNode,v=c.querySelector('video'),i=c.querySelector('img');
  if(v.hidden){v.hidden=false;i.style.display='none';v.play();b.textContent='❚❚ Pause';track('cta',{id:'clip-'+b.getAttribute('data-clip')})}
  else if(v.paused){v.play();b.textContent='❚❚ Pause'}else{v.pause();b.textContent='▶ Watch it move'}})});
