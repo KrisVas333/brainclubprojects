@@ -84,10 +84,16 @@ ul,ol{padding:0;list-style:none}
 .club li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:7px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg)}
 
 /* photos */
-.shots{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:8px}
-.shots figure{margin:0}
-.shots img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
-.shots .tall img{object-position:50% 60%}
+.shots{display:grid;grid-template-columns:16fr 9fr 9fr;gap:18px;margin-top:8px}
+.shots figure{margin:0;min-height:0}
+.shots img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.shots .wide img{aspect-ratio:4/3}
+.shots-title{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:18px}
+.mentor-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end}
+.mentor-head figure{margin:0}
+.mentor-head img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.mentor-head figcaption{color:var(--ink-2);font-size:14.5px;margin-top:8px}
+@media (max-width:860px){.mentor-head{grid-template-columns:1fr;gap:24px}.shots{grid-template-columns:1fr 1fr}.shots .wide{grid-column:1/-1}.shots figure:not(.wide) img{aspect-ratio:3/4}}
 .shot-note{color:var(--ink-2);font-size:14.5px;margin-top:14px;max-width:70ch}
 
 /* inside a club */
@@ -250,7 +256,6 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-wi
   .clubs{grid-template-columns:1fr}
   .club,.club + .club{padding:26px 0 6px;border-left:0}
   .club + .club{border-top:2px solid var(--ink);margin-top:22px}
-  .shots{grid-template-columns:1fr}
   .two,.opts{grid-template-columns:1fr}
   .form{padding:20px}
   .join aside{position:static}
@@ -313,8 +318,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         </div>
       </div>
       <figure class="hero-photo">
-        <img src="../assets/kids-drone.jpg" alt="Children watching two brAInclub teachers launch a small drone from their hands" width="1400" height="1750" fetchpriority="high">
-        <figcaption>A drone demo with our team in Vilnius, Lithuania.</figcaption>
+        <img src="../assets/chi-hero.jpg" alt="Two children on a classroom rug building a wheeled LEGO robot, following the build steps on an iPad" width="768" height="1024" fetchpriority="high">
+        <figcaption>A brAInclub Robotics class at a Chicago-area school, March 2026.</figcaption>
       </figure>
     </div>
   </div>
@@ -346,11 +351,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div></section>
 
 <section class="sec light" style="padding-top:0" aria-label="Photos from our clubs"><div class="wrap">
+  <h3 class="shots-title">From our classes at Chicago-area schools</h3>
   <div class="shots">
-    <figure class="tall"><img src="../assets/kids-robot-dog.jpg" alt="A group of children crowded around a four-legged robot, reaching in to touch it, with two teachers standing behind them" width="1500" height="1163" loading="lazy"></figure>
-    <figure><img src="../assets/kids-built-robots.jpg" alt="Children holding up the small robots they built, sitting and standing with two teachers" width="1500" height="1313" loading="lazy"></figure>
+    <figure class="wide"><img src="../assets/chi-team.jpg" alt="Two children sitting on a rug with sorted LEGO parts, one holding a piece while the other reads the next build step on an iPad" width="1024" height="768" loading="lazy"></figure>
+    <figure><img src="../assets/chi-build.jpg" alt="A child seen from above, sitting on a solar-system rug and fitting parts onto a small robot" width="768" height="1024" loading="lazy"></figure>
+    <figure><img src="../assets/chi-robots.jpg" alt="Three finished wheeled robots on the classroom floor, with children's hands setting them up to drive" width="768" height="1024" loading="lazy"></figure>
   </div>
-  <p class="shot-note">These photos are from our sister program, Robotics Academy, in Vilnius, Lithuania. Photos from Divine Providence will follow once the clubs start. Photos: Greta Gedminaitė.</p>
+  <p class="shot-note">Real brAInclub Robotics classes, spring 2026. We photograph the work, not the faces. Photos from Divine Providence will follow once the clubs start.</p>
 </div></section>
 
 <section class="sec inside" aria-labelledby="h-robot"><div class="wrap">
@@ -358,8 +365,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="intro">For Grades 1 to 4. Children work with LEGO Education robotics kits and iPads. Every class ends with a robot that moves because your child told it how.</p>
   <div class="lesson">
     <div class="lesson-photos">
-      <figure><img src="../assets/lesson-build.jpg" alt="A child following step-by-step build instructions on an iPad, with sorted LEGO Education parts in yellow trays on the table" width="1400" height="934" loading="lazy"></figure>
-      <figure><img src="../assets/lesson-code.jpg" alt="A child's hands arranging coloured code blocks on an iPad" width="1000" height="1000" loading="lazy"></figure>
+      <figure><img src="../assets/chi-desk.jpg" alt="A child at a school desk, seen from behind, building from step 13 of the instructions on an iPad, with sorted LEGO Education parts in trays" width="1024" height="768" loading="lazy"></figure>
+      <figure><img src="../assets/chi-code.jpg" alt="A child pointing at the iPad screen with a half-built wheeled robot on the rug beside her" width="1024" height="768" loading="lazy" style="object-position:62% 50%"></figure>
     </div>
     <ol class="steps" aria-label="How one class runs">
       <li><span>1</span><div><b>A story sets the problem</b><em>Someone is stuck, something is broken, a game needs a player. The class has to build the answer.</em></div></li>
@@ -457,8 +464,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div></section>
 
 <section class="sec mentors" aria-labelledby="h-mentors"><div class="wrap">
-  <h2 id="h-mentors">The mentor in the room</h2>
-  <p class="intro">A mentor's job is to keep every child building, thinking and enjoying it. We give them the lesson, so they can give their attention to the children.</p>
+  <div class="mentor-head">
+    <div>
+      <h2 id="h-mentors">The mentor in the room</h2>
+      <p class="intro">A mentor's job is to keep every child building, thinking and enjoying it. We give them the lesson, so they can give their attention to the children.</p>
+    </div>
+    <figure>
+      <img src="../assets/chi-mentor.jpg" alt="A mentor crouching beside a child who is driving her robot from an iPad on a classroom rug" width="480" height="360" loading="lazy">
+      <figcaption>A mentor at a Chicago-area class, February 2026.</figcaption>
+    </figure>
+  </div>
   <div class="mentor-grid">
     <div><b>Vetted and background-checked</b><p>Every mentor is vetted and passes a background check before working with children.</p></div>
     <div><b>Trained to connect with children</b><p>Mentors are trained in our own method, so a class feels like play and the learning sticks.</p></div>
