@@ -52,7 +52,7 @@ ul,ol{padding:0;list-style:none}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:end;padding:44px 0 0}
 .hero-copy{padding-bottom:64px}
 .where{font-weight:600;font-size:18px;color:#DDE5FF;margin-bottom:14px}
-.hero h1{font-size:clamp(40px,6.1vw,76px);line-height:1.02;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.hero h1{font-size:clamp(38px,4.6vw,60px);line-height:1.05;letter-spacing:-.025em;font-weight:700;max-width:13.5em}
 .facts{display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 34px;margin:28px 0 30px;font-size:18px}
 .facts dt{color:#C5D1FA;font-size:15px}
 .facts dd{margin:0;font-weight:600;font-size:clamp(19px,2vw,23px)}
@@ -108,6 +108,7 @@ ul,ol{padding:0;list-style:none}
 /* form */
 .join{background:var(--paper)}
 .join-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.join aside{position:sticky;top:28px}
 .join aside p{color:var(--ink-2);margin-top:14px;max-width:38ch}
 .join aside .who{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
 .join aside .who img{width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:50% 12%;flex:none}
@@ -177,6 +178,7 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-wi
   .shots{grid-template-columns:1fr}
   .two,.opts{grid-template-columns:1fr}
   .form{padding:20px}
+  .join aside{position:static}
   .top .bc{height:24px}.top .sch{height:42px}.top .with{height:28px}
   .cta .btn{width:100%}
   .cta p{max-width:none}
@@ -349,7 +351,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="sec team" aria-labelledby="h-team"><div class="wrap">
   <div class="team-grid">
     <div>
-      <h2 id="h-team">Who is teaching your child</h2>
+      <h2 id="h-team">Who is behind brAInclub</h2>
       <p>brAInclub runs after-school technology clubs in the Chicago area. Our wider team works in Vilnius, Lithuania, alongside our sister program, Robotics Academy.</p>
       <p>{{CONTACT_NAME}} is your contact for {{SCHOOL_SHORT}}: <a href="mailto:{{CONTACT_EMAIL}}" data-cta="team-mail" style="color:#fff;font-weight:600">{{CONTACT_EMAIL}}</a></p>
     </div>
