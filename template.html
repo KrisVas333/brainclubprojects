@@ -106,6 +106,11 @@ ul,ol{padding:0;list-style:none}
 .builds{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:22px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .builds figure{margin:0;padding:18px 18px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
 .builds img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.clip{position:relative}
+.clip video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block}
+.clip video[hidden]{display:none}
+.play{position:absolute;right:0;bottom:0;border:0;border-radius:8px;background:var(--blue);color:#fff;font:600 13.5px 'Poppins',sans-serif;padding:8px 12px;min-height:36px;cursor:pointer}
+.play:hover{background:var(--blue-deep)}
 .builds figcaption{font-weight:600;font-size:16px;margin-top:8px}
 .builds figcaption span{display:block;font-weight:400;color:var(--ink-2);font-size:14.5px}
 .codes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
@@ -366,14 +371,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <p class="note">Lesson photos: Robotics Academy, our sister program in Lithuania.</p>
 
   <h3 class="sub">Robots from our lesson library</h3>
-  <p>Each one is a full lesson: a build, a program and a mission. Your child's group gets the builds chosen for its grade.</p>
+  <p>Each one is a full lesson: a build, a program and a mission. Press play to see the finished robot at work. Your child's group gets the builds chosen for its grade.</p>
   <div class="builds">
-    <figure><img src="../assets/build-dice.jpg" alt="LEGO robot with a spinning box that throws dice" width="800" height="600" loading="lazy"><figcaption>Dice thrower<span>A motor, a loop and a fair game</span></figcaption></figure>
-    <figure><img src="../assets/build-lift.jpg" alt="LEGO scissor lift with a yellow platform" width="800" height="600" loading="lazy"><figcaption>Scissor lift<span>Goes up and down on a colour signal</span></figcaption></figure>
-    <figure><img src="../assets/build-sorter.jpg" alt="LEGO sorting machine with a tilting arm over four bins" width="800" height="600" loading="lazy"><figcaption>Recycling sorter<span>Reads the colour, picks the bin</span></figcaption></figure>
-    <figure><img src="../assets/build-sumo.jpg" alt="LEGO sumo robot with a front ramp and two large wheels" width="800" height="600" loading="lazy"><figcaption>Sumo robot<span>Finds the edge of the ring and its rival</span></figcaption></figure>
-    <figure><img src="../assets/build-goalie.jpg" alt="LEGO goal frame with a small goalkeeper figure on a moving rail" width="800" height="600" loading="lazy"><figcaption>Robot goalkeeper<span>Slides along the goal to stop the ball</span></figcaption></figure>
-    <figure><img src="../assets/build-line.jpg" alt="LEGO wheeled robot with a colour sensor facing the floor" width="800" height="600" loading="lazy"><figcaption>Line follower<span>Steers itself along a black line</span></figcaption></figure>
+    <figure><div class="clip"><img src="../assets/build-dice.jpg" alt="LEGO robot with a spinning box that throws dice" width="800" height="600" loading="lazy"><video src="../assets/vid-dice.mp4" muted loop playsinline preload="none" hidden></video><button type="button" class="play" data-clip="dice" aria-label="Play video: Dice thrower">▶ Watch it move</button></div><figcaption>Dice thrower<span>A motor, a loop and a fair game</span></figcaption></figure>
+    <figure><div class="clip"><img src="../assets/build-lift.jpg" alt="LEGO scissor lift with a yellow platform" width="800" height="600" loading="lazy"><video src="../assets/vid-lift.mp4" muted loop playsinline preload="none" hidden></video><button type="button" class="play" data-clip="lift" aria-label="Play video: Scissor lift">▶ Watch it move</button></div><figcaption>Scissor lift<span>Goes up and down on a colour signal</span></figcaption></figure>
+    <figure><div class="clip"><img src="../assets/build-sorter.jpg" alt="LEGO sorting machine with a tilting arm over four bins" width="800" height="600" loading="lazy"><video src="../assets/vid-sorter.mp4" muted loop playsinline preload="none" hidden></video><button type="button" class="play" data-clip="sorter" aria-label="Play video: Recycling sorter">▶ Watch it move</button></div><figcaption>Recycling sorter<span>Reads the colour, picks the bin</span></figcaption></figure>
+    <figure><div class="clip"><img src="../assets/build-sumo.jpg" alt="LEGO sumo robot with a front ramp and two large wheels" width="800" height="600" loading="lazy"><video src="../assets/vid-sumo.mp4" muted loop playsinline preload="none" hidden></video><button type="button" class="play" data-clip="sumo" aria-label="Play video: Sumo robot">▶ Watch it move</button></div><figcaption>Sumo robot<span>Finds the edge of the ring and its rival</span></figcaption></figure>
+    <figure><div class="clip"><img src="../assets/build-goalie.jpg" alt="LEGO goal frame with a small goalkeeper figure on a moving rail" width="800" height="600" loading="lazy"><video src="../assets/vid-goalie.mp4" muted loop playsinline preload="none" hidden></video><button type="button" class="play" data-clip="goalie" aria-label="Play video: Robot goalkeeper">▶ Watch it move</button></div><figcaption>Robot goalkeeper<span>Slides along the goal to stop the ball</span></figcaption></figure>
+    <figure><div class="clip"><img src="../assets/build-line.jpg" alt="LEGO wheeled robot with a colour sensor facing the floor" width="800" height="600" loading="lazy"><video src="../assets/vid-line.mp4" muted loop playsinline preload="none" hidden></video><button type="button" class="play" data-clip="line" aria-label="Play video: Line follower">▶ Watch it move</button></div><figcaption>Line follower<span>Steers itself along a black line</span></figcaption></figure>
   </div>
 
   <h3 class="sub">The code grows with the child</h3>
@@ -589,6 +594,10 @@ if('IntersectionObserver' in window){var heroOut=false,formIn=false;
  new IntersectionObserver(function(e){heroOut=!e[0].isIntersecting;sync()}).observe(heroBtn);
  new IntersectionObserver(function(e){formIn=e[0].isIntersecting;sync()},{rootMargin:'0px 0px -30% 0px'}).observe(join)}
 
+// robot clips: tap to play in place of the picture, tap again to pause
+document.querySelectorAll('.play').forEach(function(b){b.addEventListener('click',function(){var c=b.parentNode,v=c.querySelector('video'),i=c.querySelector('img');
+ if(v.hidden){v.hidden=false;i.style.display='none';v.play();b.textContent='❚❚ Pause';track('cta',{id:'clip-'+b.getAttribute('data-clip')})}
+ else if(v.paused){v.play();b.textContent='❚❚ Pause'}else{v.pause();b.textContent='▶ Watch it move'}})});
 var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn'),started=false;
 form.addEventListener('focusin',function(){if(!started){started=true;track('engage',{form:'start'})}});
 // Robotics has a top grade: grey it out for older children
