@@ -160,7 +160,7 @@ footer a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-co
 footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-width:86ch;line-height:1.5}
 
 /* sticky phone bar: appears once the hero button is out of view, hides at the form */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(20,32,58,.1);transform:translateY(110%);transition:transform .25s}
+.bar{position:fixed;left:0;right:0;bottom:var(--cb,0px);z-index:50;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(20,32,58,.1);transform:translateY(110%);transition:transform .25s}
 .bar.on{transform:none}
 .bar p{font-size:14px;line-height:1.3;font-weight:600}
 .bar p span{display:block;font-weight:400;color:var(--ink-2);font-size:13px}
@@ -200,13 +200,15 @@ t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElem
 function banner(){
 var el=document.createElement('div');el.setAttribute('role','dialog');el.setAttribute('aria-label','Cookie consent');
 el.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483000;max-width:340px;padding:14px 16px;border-radius:14px;background:#14203A;color:#fff;font:13.5px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)';
-if(window.matchMedia('(max-width:900px)').matches){el.style.left='8px';el.style.right='8px';el.style.bottom='72px';el.style.maxWidth='none'}
+var small=window.matchMedia('(max-width:900px)').matches;
+if(small){el.style.cssText+=';left:0;right:0;bottom:0;max-width:none;border-radius:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));font-size:13px'}
 var b='min-height:40px;padding:7px 14px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;margin:10px 8px 0 0;';
-el.innerHTML='<span>Allow anonymous heatmaps (Microsoft Clarity) so we can see where this page is unclear? Without consent we keep only anonymous, cookieless statistics.</span><br>'+
+el.innerHTML='<span>'+(small?'Allow anonymous heatmaps (Microsoft Clarity) to help us improve this page?':'Allow anonymous heatmaps (Microsoft Clarity) so we can see where this page is unclear? Without consent we keep only anonymous, cookieless statistics.')+'</span><br>'+
 '<button type="button" data-c="all" style="'+b+'background:#fff;color:#14203A;border:0">Allow</button>'+
 '<button type="button" data-c="necessary" style="'+b+'background:transparent;color:#fff;border:1px solid #8E99B8">Necessary only</button>';
 el.addEventListener('click',function(e){var t=e.target.closest('button[data-c]');if(!t)return;var c=t.getAttribute('data-c');sv(c);if(c==='all')clarity();
-if(window.bt)window.bt('engage',{consent:c});el.remove()});document.body.appendChild(el)}
+if(window.bt)window.bt('engage',{consent:c});el.remove();document.documentElement.style.setProperty('--cb','0px')});document.body.appendChild(el);
+if(small)document.documentElement.style.setProperty('--cb',el.offsetHeight+'px')}
 function init(){var c=rd();if(c==='all'){clarity();return}if(c==='necessary')return;banner()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 </script>
