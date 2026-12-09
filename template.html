@@ -89,7 +89,7 @@ ul,ol{padding:0;list-style:none}
 .shots img{width:100%;height:100%;object-fit:cover;border-radius:16px}
 .shots .wide img{aspect-ratio:4/3}
 .shots-title{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:18px}
-.mentor-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end}
+.mentor-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
 .mentor-head figure{margin:0}
 .mentor-head img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
 .mentor-head figcaption{color:var(--ink-2);font-size:14.5px;margin-top:8px}
@@ -150,10 +150,11 @@ ul,ol{padding:0;list-style:none}
 .goals .note{color:#C5D1FA}
 /* mentors */
 .mentors{background:#fff}
-.mentor-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:36px;border-top:2px solid var(--ink)}
-.mentor-grid div{padding:22px 0;border-bottom:1px solid var(--line)}
-.mentor-grid b{display:block;font-weight:700;font-size:19px}
-.mentor-grid p{color:var(--ink-2);margin-top:6px;font-size:16.5px}
+.mentor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:36px}
+.mentor-grid div{position:relative;padding:16px 18px 16px 54px;background:#F3F6FD;border:1px solid #E3E9F8;border-radius:16px}
+.mentor-grid .ok{position:absolute;left:18px;top:15px;font-size:22px;line-height:1}
+.mentor-grid b{display:block;font-weight:600;font-size:17px;line-height:1.3}
+.mentor-grid p{color:var(--ink-2);margin-top:4px;font-size:15px;line-height:1.5}
 .proof{display:flex;flex-wrap:wrap;gap:14px 48px;margin-top:34px}
 .proof div{font-size:15.5px;color:var(--ink-2)}
 .proof b{display:block;font-size:34px;line-height:1.1;color:var(--blue);font-weight:700;letter-spacing:-.02em}
@@ -740,12 +741,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </figure>
   </div>
   <div class="mentor-grid">
-    <div><b>Vetted and background-checked</b><p>Every mentor is vetted and passes a background check before working with children.</p></div>
-    <div><b>Trained to connect with children</b><p>Mentors are trained in our own method, so a class feels like play and the learning sticks.</p></div>
-    <div><b>Trained before the first class</b><p>New mentors go through introductory training and run a full practice class before they teach children.</p></div>
-    <div><b>A tested lesson every week</b><p>Our product team prepares each lesson in advance: the story, the slides, the build, the code and the mission.</p></div>
-    <div><b>Classes are observed</b><p>Lessons are visited and reviewed against a written protocol, and mentors get feedback on what they see.</p></div>
-    <div><b>Lessons keep improving</b><p>Mentors rate every lesson after teaching it. Those ratings decide what the product team fixes next.</p></div>
+    <div><span class="ok" aria-hidden="true">✅</span><b>Vetted and background-checked</b><p>Every mentor is vetted and passes a background check before working with children.</p></div>
+    <div><span class="ok" aria-hidden="true">✅</span><b>Trained to connect with children</b><p>Mentors are trained in our own method, so a class feels like play and the learning sticks.</p></div>
+    <div><span class="ok" aria-hidden="true">✅</span><b>Trained before the first class</b><p>New mentors go through introductory training and run a full practice class before they teach children.</p></div>
+    <div><span class="ok" aria-hidden="true">✅</span><b>A tested lesson every week</b><p>Our product team prepares each lesson in advance: the story, the slides, the build, the code and the mission.</p></div>
+    <div><span class="ok" aria-hidden="true">✅</span><b>Classes are observed</b><p>Lessons are visited and reviewed against a written protocol, and mentors get feedback on what they see.</p></div>
+    <div><span class="ok" aria-hidden="true">✅</span><b>Lessons keep improving</b><p>Mentors rate every lesson after teaching it. Those ratings decide what the product team fixes next.</p></div>
   </div>
   <div class="proof">
     <div><b>2013</b>Robotics Academy, our parent company, founded in Lithuania</div>
