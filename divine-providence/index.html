@@ -326,7 +326,7 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-wi
   .lp-ctl{width:100%;justify-content:space-between}
   .lp-bar{padding:0 16px}.lp-skills{padding:14px 16px 0;gap:6px}.lp-skills li{font-size:12.5px;padding:3px 9px}
   .lp-seg{padding:0;min-height:44px;text-align:center}.lp-seg b{display:block;font-size:15px}.lp-seg span,.lp-seg small{display:none}
-  .lp-stage{padding:18px 16px 4px;min-height:0;display:block}.lp-txt{order:-1}
+  .lp-stage{padding:18px 16px 4px;min-height:0;display:block}
   .lp-panel{grid-template-columns:1fr;gap:18px}
   .lp-txt h4{font-size:23px}
   .lp-foot{padding:12px 16px 18px}
@@ -345,6 +345,31 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-wi
 .who em::after{content:" ↗"}
 .who a:hover b{text-decoration:underline}
 @media (max-width:860px){.behind{grid-template-columns:1fr;margin-top:36px;padding-top:26px}}
+
+/* phone and tablet pass */
+@media (max-width:860px){
+  .lp-media{aspect-ratio:3/2}
+  .lp-custom{aspect-ratio:auto;padding:16px}
+  .lp-txt{min-height:210px}
+  .lp-sums button{min-height:52px;font-size:17px}
+  .play{position:static;display:block;width:100%;margin-top:8px;min-height:44px;font-size:14.5px}
+  .builds figure{padding:12px 12px 14px}
+  .codes .pic{min-height:0}
+  .codes img{max-height:240px;max-width:100%}
+  .consent input,input[type=checkbox],input[type=radio]{width:24px;height:24px;flex:none}
+  .who a{grid-template-columns:1fr;padding:14px 0}
+  .who em{grid-column:1;grid-row:auto;margin-top:4px}
+}
+@media (min-width:620px) and (max-width:860px){
+  .lp-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+  .lp-txt{min-height:0}
+  .lp-seg{text-align:left;padding:8px}.lp-seg b{display:none}.lp-seg span{display:block}
+  .builds{grid-template-columns:repeat(3,1fr)}
+  .codes{grid-template-columns:1fr 1fr}
+  .mentor-grid,.goal-grid{grid-template-columns:1fr 1fr}
+  .who a{grid-template-columns:1fr auto}
+  .who em{grid-column:2;grid-row:1/3;margin-top:0}
+}
 </style>
 <!-- neuron-publish:tracking -->
 <meta name="robots" content="noindex">
