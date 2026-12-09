@@ -92,15 +92,13 @@ ul,ol{padding:0;list-style:none}
 .mentor-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
 .mentor-head figure{margin:0}
 .mentor-head img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
-.mentor-head figure.duo .duo-row{display:grid;grid-template-columns:1.78fr 1fr;gap:10px;align-items:stretch}
-.mentor-head figure.duo img{height:100%;aspect-ratio:auto;object-fit:cover}
-.mentor-head figure.duo img:first-child{aspect-ratio:4/3}
 .team .team-grid.solo{grid-template-columns:1fr}
 .team .team-grid.solo p{max-width:62ch}
 .team-photos{margin:36px 0 0}
-.tp-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.team .tp-row img{aspect-ratio:4/3;object-fit:cover;border-radius:16px;width:100%}
-@media (max-width:560px){.tp-row{grid-template-columns:1fr;gap:12px}}
+.tp-row{display:grid;grid-template-columns:1.333fr 1.333fr .75fr;gap:14px;align-items:stretch}
+.team .tp-row img{aspect-ratio:4/3;object-fit:cover;border-radius:16px;width:100%;height:100%}
+.team .tp-row img.tp-tall{aspect-ratio:auto;object-position:50% 50%}
+@media (max-width:560px){.tp-row{grid-template-columns:1fr;gap:12px}.team .tp-row img.tp-tall{aspect-ratio:4/3;object-position:50% 58%}}
 .mentor-head figcaption{color:var(--ink-2);font-size:14.5px;margin-top:8px}
 @media (max-width:860px){.mentor-head{grid-template-columns:1fr;gap:24px}.shots{grid-template-columns:1fr 1fr}.shots .wide{grid-column:1/-1}.shots figure:not(.wide) img{aspect-ratio:3/4}}
 .shot-note{color:var(--ink-2);font-size:14.5px;margin-top:14px;max-width:70ch}
@@ -744,12 +742,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <h2 id="h-mentors">The mentor in the room</h2>
       <p class="intro">A mentor's job is to keep every child building, thinking and enjoying it. We give them the lesson, so they can give their attention to the children.</p>
     </div>
-    <figure class="duo">
-      <div class="duo-row">
-        <img src="../assets/chi-mentor.jpg" alt="A mentor crouching beside a child who is driving her robot from an iPad on a classroom rug" width="480" height="360" loading="lazy">
-        <img src="../assets/mentors-daystar.jpg" alt="Two smiling brAInclub mentors outside Daystar Academy, one holding a robot carry case" width="900" height="1200" loading="lazy">
-      </div>
-      <figcaption>Left: a mentor at a Chicago-area class, February 2026. Right: brAInclub mentors at Daystar Academy, Chicago.</figcaption>
+    <figure>
+      <img src="../assets/chi-mentor.jpg" alt="A mentor crouching beside a child who is driving her robot from an iPad on a classroom rug" width="480" height="360" loading="lazy">
+      <figcaption>A mentor at a Chicago-area class, February 2026.</figcaption>
     </figure>
   </div>
   <div class="mentor-grid">
@@ -854,8 +849,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div class="tp-row">
       <img src="../assets/team-bc.jpg" alt="Four members of the brAInclub team smiling together next to robotics kits and VR headsets" width="1400" height="1050" loading="lazy">
       <img src="../assets/team-kits-v2.jpg" alt="Four members of the brAInclub team outside a building, carrying stacks of yellow robotics kits, a brain model and a robot carry case" width="1400" height="1050" loading="lazy">
+      <img class="tp-tall" src="../assets/mentors-daystar.jpg" alt="Two smiling brAInclub mentors outside Daystar Academy, one holding a robot carry case" width="900" height="1200" loading="lazy">
     </div>
-    <figcaption class="credit">Left: the brAInclub team. Photo: Greta Gedminaitė. Right: the team on the way to class.</figcaption>
+    <figcaption class="credit">The brAInclub team (photo: Greta Gedminaitė) · the team on the way to class · brAInclub mentors at Daystar Academy, Chicago.</figcaption>
   </figure>
   <div class="behind">
     <div>
