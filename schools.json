@@ -1,0 +1,27 @@
+{
+  "_defaults": {
+    "CLARITY_ID": "zgmv6aljqq",
+    "CONTACT_NAME": "Paul",
+    "CONTACT_EMAIL": "paul@brainclub.io",
+    "WEEKS": "10",
+    "PRICE_CLASS": "40",
+    "PRICE_FULL": "400",
+    "PRICE_EARLY": "350",
+    "SAVE": "50",
+    "GRADES_ALL": "1 to 6",
+    "GRADES_ROBOTICS": "1 to 4",
+    "GRADES_CRAFT": "1 to 6",
+    "ROBOTICS_MAX_GRADE": "4"
+  },
+  "divine-providence": {
+    "SCHOOL": "Divine Providence Catholic School",
+    "SCHOOL_SHORT": "Divine Providence",
+    "CITY": "Westchester, IL",
+    "DAY": "Monday",
+    "TIME": "3:00 to 4:00 PM",
+    "DEADLINE": "December 18",
+    "SCHOOL_LOGO_FILE": "dp-logo-white.png",
+    "SCHOOL_LOGO_W": "511",
+    "SCHOOL_LOGO_H": "126"
+  }
+}

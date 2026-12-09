@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robotics and Minecraft clubs at Divine Providence | brAInclub</title>
+<meta name="description" content="After-school Robotics and Minecraft clubs at Divine Providence Catholic School, Westchester, IL. Mondays 3:00 to 4:00 PM, 10-week session. Join the waiting list by December 18 for the $350 early-bird price.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brainclubprojects.com/divine-providence/">
+<meta property="og:title" content="Robotics and Minecraft clubs at Divine Providence">
+<meta property="og:description" content="Mondays after school, 3:00 to 4:00 PM. Join the waiting list by December 18 and save $50.">
+<meta property="og:image" content="https://brainclubprojects.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://brainclubprojects.com/divine-providence/">
+<link rel="icon" href="../assets/favicon.png">
+<meta name="theme-color" content="#1B3FB5">
+<link rel="preload" href="../assets/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url(../assets/fonts/poppins-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url(../assets/fonts/poppins-600-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url(../assets/fonts/poppins-700-latin.woff2) format('woff2')}
+:root{
+  --blue:#1B3FB5;--blue-deep:#122B80;--blue-soft:#E8EDFB;
+  --sun:#FFC93C;--sun-deep:#D9A200;
+  --ink:#14203A;--ink-2:#4B5672;--line:#D9DEEA;
+  --paper:#FBFAF6;--white:#fff;--green:#23753A;--err:#B4162E;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,figure,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.join :focus-visible,.light :focus-visible{outline-color:var(--blue)}
+
+/* button: the one loud thing on the page */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:14px 30px;border:0;border-radius:14px;background:var(--sun);color:var(--ink);font:700 19px/1.15 'Poppins',sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--sun-deep);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--sun-deep)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sun-deep)}
+.btn[disabled]{opacity:.7;cursor:progress}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative}
+.top{display:flex;align-items:center;gap:16px;padding:22px 0 0}
+.top .bc{height:30px;width:auto}
+.top .with{width:1px;height:34px;background:rgba(255,255,255,.35)}
+.top .sch{height:52px;width:auto}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:end;padding:44px 0 0}
+.hero-copy{padding-bottom:64px}
+.where{font-weight:600;font-size:18px;color:#DDE5FF;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6.1vw,76px);line-height:1.02;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.facts{display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 34px;margin:28px 0 30px;font-size:18px}
+.facts dt{color:#C5D1FA;font-size:15px}
+.facts dd{margin:0;font-weight:600;font-size:clamp(19px,2vw,23px)}
+.facts div{display:block}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.cta p{font-size:15.5px;color:#DDE5FF;max-width:300px;line-height:1.4}
+.cta p b{color:#fff}
+.hero-photo{position:relative;align-self:end}
+.hero-photo img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 30%;border-radius:20px 20px 0 0}
+.hero-photo figcaption{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(14,26,60,.82);color:#fff;font-size:13.5px;line-height:1.35;padding:9px 13px;border-radius:10px;backdrop-filter:blur(6px)}
+
+/* sections */
+.sec{padding:76px 0}
+.sec h2{font-size:clamp(30px,3.8vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:700;max-width:18ch;text-wrap:balance}
+.sec .intro{color:var(--ink-2);font-size:18px;max-width:58ch;margin-top:14px}
+
+/* clubs: two columns separated by a rule, not boxes */
+.clubs{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;border-top:2px solid var(--ink)}
+.club{padding:30px 34px 6px 0}
+.club + .club{padding:30px 0 6px 34px;border-left:1px solid var(--line)}
+.club-head{display:flex;align-items:center;gap:16px}
+.club-head img{width:64px;height:64px;border-radius:14px;flex:none}
+.club h3{font-size:28px;line-height:1.1;font-weight:700}
+.club .grades{font-weight:600;color:var(--blue);font-size:16px;margin-top:2px}
+.club .new{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:6px;background:var(--green);color:#fff;font-size:13px;font-weight:600;vertical-align:3px}
+.club ul{margin-top:20px}
+.club li{position:relative;padding:11px 0 11px 30px;border-top:1px solid var(--line);color:var(--ink-2);font-size:16.5px}
+.club li b{color:var(--ink);font-weight:600}
+.club li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:7px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg)}
+
+/* photos */
+.shots{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:8px}
+.shots figure{margin:0}
+.shots img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.shots .tall img{object-position:50% 60%}
+.shot-note{color:var(--ink-2);font-size:14.5px;margin-top:14px;max-width:70ch}
+
+/* price */
+.price{background:var(--blue-soft)}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:8px}
+.tag{font-size:clamp(64px,9vw,112px);line-height:.95;font-weight:700;letter-spacing:-.04em;color:var(--blue)}
+.tag small{font-size:.26em;letter-spacing:0;font-weight:600;color:var(--ink);display:block;margin-top:12px;line-height:1.3}
+.price .lines{margin-top:22px;border-top:1px solid #C5CFEC}
+.price .lines div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #C5CFEC;font-size:17px}
+.price .lines b{font-weight:600}
+.how h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.how > p{color:var(--ink-2);margin-bottom:18px}
+.how li{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:14px 0;border-top:1px solid #C5CFEC}
+.how li span{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
+.how li b{display:block;font-weight:600}
+.how li em{font-style:normal;color:var(--ink-2);font-size:15.5px}
+
+/* form */
+.join{background:var(--paper)}
+.join-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.join aside p{color:var(--ink-2);margin-top:14px;max-width:38ch}
+.join aside .who{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.join aside .who img{width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:50% 12%;flex:none}
+.join aside .who p{margin:0;font-size:15.5px;line-height:1.4}
+.join aside .who a{color:var(--blue);font-weight:600}
+.form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px}
+.field{margin:0 0 18px;border:0;padding:0;min-width:0}
+.field>label,.field legend{display:block;font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.opt-l{font-weight:400;color:var(--ink-2)}
+.field input[type=text],.field input[type=email],.field input[type=tel],.field select,.field textarea{width:100%;font:16px 'Poppins',sans-serif;padding:12px 14px;border:1.5px solid #C3CADB;border-radius:10px;background:#fff;color:var(--ink);min-height:52px}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #BFD0FF;outline-offset:0;border-color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #C3CADB;border-radius:10px;padding:12px;cursor:pointer;font-size:14px;line-height:1.35;color:var(--ink-2)}
+.opt input{margin-top:3px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+.opt b{display:block;font-size:15.5px;font-weight:600;color:var(--ink)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.opt.off{opacity:.45;cursor:not-allowed}
+.hint{font-size:14px;color:var(--ink-2);margin-top:6px}
+.consent{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2);align-items:flex-start;cursor:pointer;font-weight:400!important}
+.consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.err{color:var(--err);font-size:14px;font-weight:600;margin-top:6px;display:none}
+.invalid .err{display:block}
+.invalid input,.invalid select{border-color:var(--err)}
+.form .btn{width:100%}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fail{background:#FDECEE;border:1.5px solid #F0B7C0;color:#7A0F20;border-radius:10px;padding:14px;font-size:15px;margin-top:14px;display:none}
+.fail a.btn{margin-top:12px;min-height:46px;font-size:15.5px;width:auto}
+.done{text-align:center;padding:26px 6px}
+.done .tick{width:72px;height:72px;border-radius:50%;background:#DDF3E2;color:var(--green);display:grid;place-items:center;margin:0 auto 16px;font-size:36px;font-weight:700;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.done h3{font-size:27px;line-height:1.15;margin-bottom:10px}
+.done p{color:var(--ink-2);margin:6px 0}
+.done a{color:var(--blue);font-weight:600}
+
+/* team */
+.team{background:var(--blue-deep);color:#fff}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.team h2{max-width:16ch}
+.team p{color:#D5DEFA;margin-top:16px;max-width:46ch}
+.team img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;width:100%}
+.team .credit{font-size:13px;color:#A9B8E8;margin-top:10px}
+
+footer{background:var(--ink);color:#C9D1E6;padding:40px 0 46px;font-size:15.5px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 26px}
+footer a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-width:86ch;line-height:1.5}
+
+/* sticky phone bar: appears once the hero button is out of view, hides at the form */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(20,32,58,.1);transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar p{font-size:14px;line-height:1.3;font-weight:600}
+.bar p span{display:block;font-weight:400;color:var(--ink-2);font-size:13px}
+.bar .btn{min-height:46px;padding:10px 18px;font-size:16px;white-space:nowrap}
+
+@media (max-width:900px){
+  .hero-grid,.price-grid,.join-grid,.team-grid{grid-template-columns:1fr;gap:34px}
+  .hero-grid{padding-top:30px}
+  .hero-copy{padding-bottom:0}
+  .hero-photo img{aspect-ratio:4/3.4}
+  .sec{padding:56px 0}
+  .clubs{grid-template-columns:1fr}
+  .club,.club + .club{padding:26px 0 6px;border-left:0}
+  .club + .club{border-top:2px solid var(--ink);margin-top:22px}
+  .shots{grid-template-columns:1fr}
+  .two,.opts{grid-template-columns:1fr}
+  .form{padding:20px}
+  .top .bc{height:24px}.top .sch{height:42px}.top .with{height:28px}
+  .cta .btn{width:100%}
+  .cta p{max-width:none}
+  .bar{display:flex}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+<!-- neuron-publish:tracking -->
+<meta name="robots" content="noindex">
+<script defer src="https://krisvas333.github.io/neuron-ar/track.js" data-brand="brainclub" data-artifact="brainclub-divine-providence" data-kind="landing"></script>
+<script>
+/* Consent gate + Microsoft Clarity (rule 16). Clarity loads ONLY after "Allow". */
+(function(){var ID='zgmv6aljqq',KEY='kv_p_consent';
+function rd(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function sv(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+function clarity(){if(window.clarity)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,'clarity','script',ID)}
+function banner(){
+var el=document.createElement('div');el.setAttribute('role','dialog');el.setAttribute('aria-label','Cookie consent');
+el.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483000;max-width:340px;padding:14px 16px;border-radius:14px;background:#14203A;color:#fff;font:13.5px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)';
+if(window.matchMedia('(max-width:900px)').matches){el.style.left='8px';el.style.right='8px';el.style.bottom='72px';el.style.maxWidth='none'}
+var b='min-height:40px;padding:7px 14px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;margin:10px 8px 0 0;';
+el.innerHTML='<span>Allow anonymous heatmaps (Microsoft Clarity) so we can see where this page is unclear? Without consent we keep only anonymous, cookieless statistics.</span><br>'+
+'<button type="button" data-c="all" style="'+b+'background:#fff;color:#14203A;border:0">Allow</button>'+
+'<button type="button" data-c="necessary" style="'+b+'background:transparent;color:#fff;border:1px solid #8E99B8">Necessary only</button>';
+el.addEventListener('click',function(e){var t=e.target.closest('button[data-c]');if(!t)return;var c=t.getAttribute('data-c');sv(c);if(c==='all')clarity();
+if(window.bt)window.bt('engage',{consent:c});el.remove()});document.body.appendChild(el)}
+function init(){var c=rd();if(c==='all'){clarity();return}if(c==='necessary')return;banner()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <img class="bc" src="../assets/logo-white.png" alt="brAInclub" width="420" height="77">
+      <span class="with" aria-hidden="true"></span><img class="sch" src="../assets/dp-logo-white.png" alt="Divine Providence Catholic School" width="511" height="126">
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="where">Divine Providence Catholic School, Westchester, IL</p>
+        <h1>Robotics and Minecraft clubs, right after the last bell</h1>
+        <dl class="facts">
+          <div><dt>When</dt><dd>Mondays, 3:00 to 4:00 PM</dd></div>
+          <div><dt>Who</dt><dd>Grades 1 to 6</dd></div>
+          <div><dt>Session</dt><dd>10 weeks</dd></div>
+          <div><dt>Early-bird</dt><dd>$350 until December 18</dd></div>
+        </dl>
+        <div class="cta">
+          <a class="btn" href="#join" data-cta="hero">Join the waiting list</a>
+          <p><b>Free, no commitment.</b> Waiting-list families save $50 when registration opens.</p>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="../assets/kids-drone.jpg" alt="Children watching two brAInclub teachers launch a small drone from their hands" width="1400" height="1750" fetchpriority="high">
+        <figcaption>A drone demo with our team in Vilnius, Lithuania.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec light" aria-labelledby="h-clubs"><div class="wrap">
+  <h2 id="h-clubs">Two clubs, one hour, at your child's school</h2>
+  <p class="intro">Both clubs meet at Divine Providence on Mondays from 3:00 to 4:00 PM. Your child picks one.</p>
+  <div class="clubs">
+    <article class="club">
+      <div class="club-head"><img src="../assets/fl-robot_14.png" alt="" width="64" height="64"><div><h3>Robotics</h3><p class="grades">Grades 1 to 4</p></div></div>
+      <ul>
+        <li><b>Builds robots</b> with LEGO robotics kits</li>
+        <li><b>Brings them to life on iPads,</b> hands on, in every class</li>
+        <li><b>Right after school,</b> Mondays 3:00 to 4:00 PM</li>
+      </ul>
+    </article>
+    <article class="club">
+      <div class="club-head"><img src="../assets/fl-craft1.png" alt="" width="64" height="64"><div><h3>World Crafters <span class="new">New pilot</span></h3><p class="grades">Grades 1 to 6</p></div></div>
+      <ul>
+        <li><b>Minecraft challenges</b> played on brAInclub's own servers</li>
+        <li><b>Safe and closed:</b> no strangers, no public servers</li>
+        <li><b>Missions with a goal,</b> so screen time becomes building, exploring and creating</li>
+        <li><b>Teamwork and problem solving:</b> kids plan, build and solve together</li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec light" style="padding-top:0" aria-label="Photos from our clubs"><div class="wrap">
+  <div class="shots">
+    <figure class="tall"><img src="../assets/kids-robot-dog.jpg" alt="A group of children crowded around a four-legged robot, reaching in to touch it, with two teachers standing behind them" width="1500" height="1163" loading="lazy"></figure>
+    <figure><img src="../assets/kids-built-robots.jpg" alt="Children holding up the small robots they built, sitting and standing with two teachers" width="1500" height="1313" loading="lazy"></figure>
+  </div>
+  <p class="shot-note">These photos are from our sister program, Robotics Academy, in Vilnius, Lithuania. Photos from Divine Providence will follow once the clubs start. Photos: Greta Gedminaitė.</p>
+</div></section>
+
+<section class="sec price" aria-labelledby="h-price"><div class="wrap">
+  <div class="price-grid">
+    <div>
+      <h2 id="h-price">What it costs</h2>
+      <p class="tag" style="margin-top:26px">$350<small>for the 10-week session, if you join the waiting list by December 18</small></p>
+      <div class="lines">
+        <div><span>Regular price, 10-week session</span><b>$400</b></div>
+        <div><span>That is, per class</span><b>$40</b></div>
+        <div><span>Early-bird saving</span><b>$50</b></div>
+      </div>
+    </div>
+    <div class="how">
+      <h3>This is a waiting list, not registration</h3>
+      <p>You pay nothing today and you can change your mind.</p>
+      <ol>
+        <li><span>1</span><div><b>Join the list</b><em>Leave your contact details below. It takes about a minute.</em></div></li>
+        <li><span>2</span><div><b>We email you</b><em>As soon as registration for Divine Providence opens.</em></div></li>
+        <li><span>3</span><div><b>You register at $350</b><em>The early-bird price is held for waiting-list families.</em></div></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec join" id="join" aria-labelledby="h-join"><div class="wrap">
+  <div class="join-grid">
+    <aside>
+      <h2 id="h-join">Join the waiting list</h2>
+      <p>Leave your details and we will write to you when registration opens. Joining is free and does not commit you to anything.</p>
+      <div class="who">
+        <img src="../assets/team-paul.jpg" alt="Paul from the brAInclub team" width="900" height="1125" loading="lazy">
+        <p><b>Paul</b> is your contact for Divine Providence.<br><a href="mailto:paul@brainclub.io" data-cta="aside-mail">paul@brainclub.io</a></p>
+      </div>
+    </aside>
+    <form class="form" id="waitlist" novalidate>
+      <div id="formBody">
+        <div class="two">
+          <div class="field" data-f="parent"><label for="f-parent">Your name</label>
+            <input type="text" id="f-parent" name="parent_name" autocomplete="name" required><div class="err">Please write your name.</div></div>
+          <div class="field" data-f="email"><label for="f-email">Email</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required><div class="err">This email address does not look complete. Please check it.</div></div>
+          <div class="field"><label for="f-phone">Phone <span class="opt-l">(optional)</span></label>
+            <input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
+          <div class="field" data-f="grade"><label for="f-grade">Child's grade</label>
+            <select id="f-grade" name="child_grade" required><option value="">Choose a grade</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Other (tell us below)</option></select>
+            <div class="err">Please pick a grade.</div></div>
+        </div>
+        <fieldset class="field" data-f="club"><legend>Which club?</legend>
+          <div class="opts">
+            <label class="opt" id="opt-robot"><input type="radio" name="club" value="Robotics (Grades 1 to 4)"><span><b>Robotics</b>Grades 1 to 4</span></label>
+            <label class="opt"><input type="radio" name="club" value="World Crafters (Grades 1 to 6)"><span><b>World Crafters</b>Grades 1 to 6</span></label>
+            <label class="opt"><input type="radio" name="club" value="Not sure yet"><span><b>Not sure yet</b>We will help you choose</span></label>
+          </div>
+          <div class="hint" id="clubHint" aria-live="polite"></div>
+          <div class="err">Please pick a club, or choose "Not sure yet".</div></fieldset>
+        <div class="field"><label for="f-kids">How many children?</label>
+          <select id="f-kids" name="children"><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></div>
+        <div class="field"><label for="f-note">Anything we should know? <span class="opt-l">(optional)</span></label>
+          <textarea id="f-note" name="note" placeholder="Siblings, questions"></textarea></div>
+        <div class="field" data-f="consent"><label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>brAInclub may use these details to contact me about the clubs at Divine Providence. They are used for nothing else.</span></label><div class="err">Please tick the box so we are allowed to contact you.</div></div>
+        <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="btn" id="sendBtn" data-cta="submit">Join the waiting list</button>
+        <div class="fail" id="fail" role="alert">Your details were not saved: the connection to our server failed. Press the button again, or send them by email instead. Your answers are already filled in.<br><a class="btn" id="mailFb" href="mailto:paul@brainclub.io" data-cta="mail-fallback">Send my details by email</a></div>
+      </div>
+      <div class="done" id="done" hidden tabindex="-1">
+        <div class="tick" aria-hidden="true">✓</div>
+        <h3>You are on the waiting list</h3>
+        <p id="doneTxt">We will email you as soon as registration opens.</p>
+        <p>Questions? <a href="mailto:paul@brainclub.io">paul@brainclub.io</a></p>
+      </div>
+    </form>
+  </div>
+</div></section>
+
+<section class="sec team" aria-labelledby="h-team"><div class="wrap">
+  <div class="team-grid">
+    <div>
+      <h2 id="h-team">Who is teaching your child</h2>
+      <p>brAInclub runs after-school technology clubs in the Chicago area. Our wider team works in Vilnius, Lithuania, alongside our sister program, Robotics Academy.</p>
+      <p>Paul is your contact for Divine Providence: <a href="mailto:paul@brainclub.io" data-cta="team-mail" style="color:#fff;font-weight:600">paul@brainclub.io</a></p>
+    </div>
+    <figure>
+      <img src="../assets/team-bc.jpg" alt="Four members of the brAInclub team smiling together next to robotics kits and VR headsets" width="1400" height="1050" loading="lazy">
+      <figcaption class="credit">The brAInclub team. Photo: Greta Gedminaitė</figcaption>
+    </figure>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="row">
+    <img src="../assets/logo-white.png" alt="brAInclub" width="420" height="77" style="height:26px;width:auto">
+    <div class="links">
+      <a href="mailto:paul@brainclub.io" data-cta="mail">paul@brainclub.io</a>
+      <a href="https://www.instagram.com/brainclubchicago/" target="_blank" rel="noopener" data-cta="ig">Instagram</a>
+      <a href="https://brainclub.io" target="_blank" rel="noopener" data-cta="web">brainclub.io</a>
+    </div>
+  </div>
+  <small>Minecraft is a trademark of Mojang Synergies AB. LEGO is a trademark of the LEGO Group. brAInclub is not affiliated with, sponsored or endorsed by Mojang, Microsoft or the LEGO Group. Sign-up details are stored by brAInclub and used only to contact you about the clubs at Divine Providence; write to paul@brainclub.io to have them removed.</small>
+</div></footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <p>$350 early-bird<span>until December 18</span></p>
+  <a class="btn" href="#join" data-cta="sticky" tabindex="-1">Join the waiting list</a>
+</div>
+
+<script>
+(function(){
+var ENDPOINT='https://iiekmeylpppczicrsxho.supabase.co/functions/v1/bc-waitlist';
+var SCHOOL='divine-providence',SCHOOL_NAME='Divine Providence',MAIL='paul@brainclub.io',CONTACT='Paul',ROBOT_MAX=4;
+function track(n,d){try{if(window.bt)window.bt(n,d||{})}catch(e){}}
+document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){track('cta',{id:a.getAttribute('data-cta')})})});
+
+// phone bar: show after the hero button scrolls away, hide while the form is on screen
+var bar=document.getElementById('bar'),heroBtn=document.querySelector('.cta .btn'),join=document.getElementById('join');
+if('IntersectionObserver' in window){var heroOut=false,formIn=false;
+ function sync(){var on=heroOut&&!formIn;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelector('a').tabIndex=on?0:-1}
+ new IntersectionObserver(function(e){heroOut=!e[0].isIntersecting;sync()}).observe(heroBtn);
+ new IntersectionObserver(function(e){formIn=e[0].isIntersecting;sync()},{rootMargin:'0px 0px -30% 0px'}).observe(join)}
+
+var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn'),started=false;
+form.addEventListener('focusin',function(){if(!started){started=true;track('engage',{form:'start'})}});
+// Robotics has a top grade: grey it out for older children
+var grade=document.getElementById('f-grade'),optR=document.getElementById('opt-robot'),rIn=optR.querySelector('input'),hint=document.getElementById('clubHint');
+grade.addEventListener('change',function(){var g=parseInt((grade.value.match(/\d/)||[])[0],10),big=g>ROBOT_MAX;
+ rIn.disabled=big;optR.classList.toggle('off',big);if(big&&rIn.checked)rIn.checked=false;
+ hint.textContent=big?'Robotics is for Grades 1 to '+ROBOT_MAX+'. World Crafters fits '+grade.value+'.':'';});
+function val(){var ok=true,first=null;
+ function chk(sel,good){var f=form.querySelector('[data-f='+sel+']');f.classList.toggle('invalid',!good);if(!good){ok=false;first=first||f}}
+ chk('parent',form.parent_name.value.trim().length>1);
+ chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim()));
+ chk('grade',!!form.child_grade.value);
+ chk('club',!!form.querySelector('input[name=club]:checked'));
+ chk('consent',form.consent.checked);
+ if(first){var i=first.querySelector('input:not([disabled]),select');if(i)i.focus()}return ok}
+form.addEventListener('submit',function(e){e.preventDefault();if(!val())return;
+ var club=form.querySelector('input[name=club]:checked').value;
+ var src=(new URLSearchParams(location.search)).get('src')||'direct';
+ var data={school:SCHOOL,parent_name:form.parent_name.value.trim(),email:form.email.value.trim(),phone:form.phone.value.trim(),
+  child_grade:form.child_grade.value,club:club,children:form.children.value,note:form.note.value.trim(),consent:true,src:src,_honey:form._honey.value};
+ btn.disabled=true;btn.textContent='Saving…';document.getElementById('fail').style.display='none';
+ var slow=setTimeout(function(){btn.textContent='Still saving, please keep this page open…'},6000);
+ var ctl=('AbortController' in window)?new AbortController():null,kill=setTimeout(function(){if(ctl)ctl.abort()},20000);
+ fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
+ .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(res){clearTimeout(slow);clearTimeout(kill);
+  if(res.ok&&res.j&&res.j.ok===true){document.getElementById('formBody').hidden=true;var d=document.getElementById('done');d.hidden=false;
+   document.getElementById('doneTxt').textContent=(club==='Not sure yet'?'':club+'. ')+CONTACT+' will email you as soon as registration for '+SCHOOL_NAME+' opens.';d.focus();track('cta',{id:'waitlist-saved'})}
+  else{throw new Error((res.j&&res.j.error)||'send failed')}})
+ .catch(function(err){clearTimeout(slow);clearTimeout(kill);btn.disabled=false;btn.textContent='Join the waiting list';
+  var L=['School: '+SCHOOL_NAME,'Name: '+data.parent_name,'Email: '+data.email,'Phone: '+(data.phone||'-'),"Child's grade: "+data.child_grade,'Club: '+club,'Children: '+data.children,'Note: '+(data.note||'-')];
+  document.getElementById('mailFb').href='mailto:'+MAIL+'?subject='+encodeURIComponent(SCHOOL_NAME+' waiting list: '+data.parent_name)+'&body='+encodeURIComponent('Hi '+CONTACT+', please add us to the '+SCHOOL_NAME+' waiting list.\n\n'+L.join('\n'));
+  document.getElementById('fail').style.display='block';track('engage',{form_error:String(err&&err.message||err).slice(0,80)})});
+});
+})();
+</script>
+</body>
+</html>
