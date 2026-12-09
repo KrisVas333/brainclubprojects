@@ -370,7 +370,114 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-wi
   .who a{grid-template-columns:1fr auto}
   .who em{grid-column:2;grid-row:1/3;margin-top:0}
 }
+
+/* ===== NEW HERO (preview 2026-12-09): gradient, soft circles, dots, playful shapes ===== */
+.pv{background:var(--sun);color:var(--ink);font-size:14px;line-height:1.35;text-align:center;padding:8px 16px}
+.hero{background:linear-gradient(128deg,#1B3FB5 0%,#2C3FC6 34%,#5536C2 68%,#7B35B8 100%);overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.17) 1.5px,transparent 1.7px);background-size:24px 24px;-webkit-mask-image:linear-gradient(160deg,#000 0%,rgba(0,0,0,.5) 55%,transparent 95%);mask-image:linear-gradient(160deg,#000 0%,rgba(0,0,0,.5) 55%,transparent 95%)}
+.blob{position:absolute;border-radius:50%}
+.blob.b1{width:620px;height:620px;right:-180px;top:-220px;background:radial-gradient(circle at 40% 40%,rgba(255,255,255,.20),rgba(255,255,255,0) 66%)}
+.blob.b2{width:460px;height:460px;left:-170px;bottom:-200px;background:radial-gradient(circle,rgba(255,201,60,.30),rgba(255,201,60,0) 68%)}
+.blob.b3{width:300px;height:300px;left:40%;top:18%;background:radial-gradient(circle,rgba(140,190,255,.26),rgba(140,190,255,0) 70%)}
+.blob.b4{width:180px;height:180px;right:8%;bottom:-60px;background:radial-gradient(circle,rgba(255,120,170,.30),rgba(255,120,170,0) 70%)}
+.hero-grid{align-items:center;padding:40px 0 72px}
+.hero-copy{padding-bottom:0}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--blue);font-weight:700;font-size:14.5px;line-height:1;padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(10,20,70,.25);margin-bottom:18px}
+.pill span{color:var(--sun-deep);font-size:16px}
+.hero h1 .hl{color:var(--sun)}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:600px;margin:26px 0 30px}
+.facts div{background:#fff;color:var(--ink);border-radius:16px;padding:13px 16px 14px;border-top:6px solid var(--sun);box-shadow:0 10px 24px rgba(10,20,70,.22)}
+.facts .c2{border-top-color:#2BB673}.facts .c3{border-top-color:#8FB2FF}.facts .c4{border-top-color:#FF6B5B}
+.facts dt{color:var(--ink-2);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.facts dd{font-weight:700;font-size:clamp(16px,1.55vw,19px);line-height:1.25;margin-top:3px}
+.hero-photo{align-self:center;padding:26px 18px 30px}
+.hero-photo .frame{position:relative;transform:rotate(1.8deg)}
+.hero-photo .frame::before{content:"";position:absolute;inset:-14px -12px -16px -14px;background:var(--sun);border-radius:30px;transform:rotate(-5.5deg);z-index:-1;box-shadow:0 18px 40px rgba(10,20,70,.35)}
+.hero-photo img{aspect-ratio:4/4.5;border-radius:22px;border:6px solid #fff}
+.hero-photo figcaption{left:18px;right:18px;bottom:18px}
+.sticker{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;line-height:1.2;padding:10px 15px;border-radius:14px;box-shadow:0 10px 22px rgba(10,20,70,.3);max-width:240px}
+.sticker i{width:10px;height:10px;border-radius:50%;flex:none}
+.sticker.s1{top:6px;left:-26px;background:#fff;color:var(--ink);transform:rotate(-6deg)}
+.sticker.s1 i{background:#FF6B5B}
+.sticker.s2{right:-20px;bottom:150px;background:var(--ink);color:#fff;transform:rotate(4deg)}
+.sticker.s2 i{background:#2BB673}
+.toys{position:absolute;inset:0;pointer-events:none;z-index:3}
+.toy{position:absolute;--r:0deg;filter:drop-shadow(0 8px 14px rgba(10,20,70,.35));animation:toyfloat 7s ease-in-out infinite}
+.t-gear{width:78px;left:-66px;top:36%;animation:toyspin 26s linear infinite}
+.t-star{width:50px;right:-30px;top:-14px;--r:12deg;animation-delay:-2s}
+.t-cube{width:76px;left:-58px;bottom:96px;--r:-8deg;animation-delay:-4s}
+.t-brick{width:84px;right:12%;bottom:-6px;--r:-6deg;animation-delay:-1s}
+.t-code{width:104px;right:-48px;top:30%;--r:8deg;animation-delay:-3s}
+@keyframes toyfloat{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) + 6deg))}}
+@keyframes toyspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.toy{animation:none!important}}
+@media (max-width:1180px){.t-code{right:-14px}.t-star{right:-6px}.sticker.s2{right:-6px}}
+@media (max-width:900px){
+  .hero-grid{padding:26px 0 46px;gap:30px}
+  .facts{gap:10px}
+  .facts div{padding:11px 13px 12px}
+  .hero-photo{padding:18px 14px 22px;max-width:520px;margin:0 auto;width:100%}
+  .hero-photo img{aspect-ratio:4/3.6}
+  .sticker{font-size:13.5px;padding:8px 12px;max-width:210px}
+  .sticker.s1{left:0;top:0}
+  .sticker.s2{right:0;bottom:auto;top:58px}
+  .t-gear{width:56px;left:-8px;top:42%}
+  .t-cube{width:54px;left:-6px;bottom:84px}
+  .t-code{width:74px;left:-8px;right:auto;top:44%}
+  .t-star{width:40px;right:6px;top:-12px}
+  .t-brick{width:64px;right:16%;bottom:-4px}
+  .blob.b1{width:420px;height:420px;right:-200px;top:-160px}
+}
+@media (max-width:420px){.facts dd{font-size:16px}.facts dt{font-size:12px}.t-gear,.t-cube{display:none}}
+
+/* ===== PARTNER SCHOOLS MAP (preview 2026-12-09) ===== */
+.schools{background:linear-gradient(180deg,var(--paper) 0%,#EDF0FB 100%);position:relative;overflow:hidden}
+.schools::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(107,75,216,.14),rgba(107,75,216,0) 70%)}
+.schools .wrap{position:relative}
+.sm-kicker{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.sm-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.38fr);gap:26px;margin-top:30px;align-items:start}
+.sm-list{display:flex;flex-direction:column;gap:8px}
+.sm-list button{width:100%;min-height:66px;display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:7px 14px 7px 7px;font:inherit;color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.sm-list button:hover,.sm-list button[aria-pressed=true]{border-color:var(--blue);box-shadow:0 8px 20px rgba(27,63,181,.16);transform:translateX(4px)}
+.sm-list .me button{border-color:var(--sun);background:#FFFBEA}
+.sm-logo{flex:none;width:92px;height:56px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.sm-logo.light{background:linear-gradient(135deg,#1B3FB5,#5536C2);border-color:transparent}
+.sm-logo img{max-width:80px;max-height:44px;width:auto;height:auto;object-fit:contain}
+.sm-logo.crest img{width:44px;height:44px;max-width:none;object-fit:cover;object-position:0 50%}
+.sm-ini{font-weight:700;font-size:17px;color:var(--blue)}
+.sm-txt{flex:1;min-width:0}
+.sm-txt b{display:block;font-size:15.5px;line-height:1.25}
+.sm-txt small{display:block;color:var(--ink-2);font-size:13.5px;margin-top:2px}
+.sm-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.me .sm-n{background:var(--sun);color:var(--ink)}
+.sm-map{position:sticky;top:18px;height:600px;border-radius:22px;overflow:hidden;border:6px solid #fff;box-shadow:0 16px 36px rgba(20,32,58,.18);background:#E3E9F7;z-index:0}
+.sm-wait{padding:24px;color:var(--ink-2)}
+.sm-map .leaflet-tile-pane{filter:saturate(.5) brightness(1.03)}
+.sm-map .leaflet-container{font:inherit}
+.sm-pin span{display:grid;place-items:center;width:100%;height:100%;background:var(--blue);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 6px 14px rgba(20,32,58,.35);transition:transform .15s}
+.sm-pin b{transform:rotate(45deg);color:#fff;font:700 14px/1 'Poppins',sans-serif}
+.sm-pin.me span{background:var(--sun)}
+.sm-pin.me b{color:var(--ink);font-size:18px}
+.sm-pin.on span{transform:rotate(-45deg) scale(1.22);background:#6A4BD8}
+.sm-pin.me.on span{background:var(--sun-deep)}
+.sm-pop{display:flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif}
+.sm-pop .sm-logo{width:72px;height:44px}
+.sm-pop .sm-logo img{max-width:62px;max-height:34px}
+.sm-pop .sm-logo.crest img{width:34px;height:34px;max-width:none}
+.sm-pop b{display:block;font-size:14px;line-height:1.25;color:var(--ink)}
+.sm-pop small{display:block;font-size:12.5px;color:var(--ink-2)}
+.leaflet-popup-content{margin:10px 14px}
+.leaflet-popup-content-wrapper{border-radius:14px}
+@media (max-width:900px){
+  .sm-grid{grid-template-columns:1fr;gap:18px}
+  .sm-map{order:-1;position:relative;top:0;height:380px}
+  .sm-list button:hover,.sm-list button[aria-pressed=true]{transform:none}
+  .sm-logo{width:74px;height:50px}.sm-logo img{max-width:64px;max-height:38px}
+  .sm-txt b{font-size:14.5px}
+}
 </style>
+<link rel="stylesheet" href="../assets/vendor/leaflet.css">
 <!-- neuron-publish:tracking -->
 <meta name="robots" content="noindex">
 <script defer src="https://krisvas333.github.io/neuron-ar/track.js" data-brand="brainclub" data-artifact="brainclub-divine-providence" data-kind="landing"></script>
@@ -400,6 +507,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <body>
 
 <header class="hero">
+  <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
   <div class="wrap">
     <div class="top">
       <img class="bc" src="../assets/logo-white.png" alt="brAInclub" width="420" height="77">
@@ -407,14 +515,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
     <div class="hero-grid">
       <div class="hero-copy">
+        <span class="pill"><span aria-hidden="true">★</span> New after-school clubs</span>
         <p class="where">Divine Providence Catholic School, Westchester, IL</p>
-        <h1>Robotics and World Crafters clubs, right after the last bell</h1>
+        <h1>Robotics and World Crafters clubs, <span class="hl">right after the last bell</span></h1>
         <p class="where" style="margin:14px 0 0;font-weight:400">World Crafters is our club in Minecraft Education.</p>
         <dl class="facts">
-          <div><dt>When</dt><dd>Mondays, 3:00 to 4:00 PM</dd></div>
-          <div><dt>Who</dt><dd>Grades 1 to 6</dd></div>
-          <div><dt>Session</dt><dd>10 weeks</dd></div>
-          <div><dt>Early-bird</dt><dd>$350 until December 18</dd></div>
+          <div class="c1"><dt>When</dt><dd>Mondays, 3:00 to 4:00 PM</dd></div>
+          <div class="c2"><dt>Who</dt><dd>Grades 1 to 6</dd></div>
+          <div class="c3"><dt>Session</dt><dd>10 weeks</dd></div>
+          <div class="c4"><dt>Early-bird</dt><dd>$350 until December 18</dd></div>
         </dl>
         <div class="cta">
           <a class="btn" href="#join" data-cta="hero">Join the waiting list</a>
@@ -422,8 +531,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         </div>
       </div>
       <figure class="hero-photo">
-        <img src="../assets/chi-hero.jpg" alt="Two children on a classroom rug building a wheeled LEGO robot, following the build steps on an iPad" width="768" height="1024" fetchpriority="high">
-        <figcaption>A brAInclub Robotics class at a Chicago-area school, March 2026.</figcaption>
+        <div class="frame">
+          <img src="../assets/chi-hero.jpg" alt="Two children on a classroom rug building a wheeled LEGO robot, following the build steps on an iPad" width="768" height="1024" fetchpriority="high">
+          <figcaption>A brAInclub Robotics class at a Chicago-area school, March 2026.</figcaption>
+        </div>
+        <span class="sticker s1"><i aria-hidden="true"></i>Build it, then code it</span>
+        <span class="sticker s2"><i aria-hidden="true"></i>Team missions in Minecraft Education</span>
+        <span class="toys" aria-hidden="true">
+          <svg class="toy t-gear" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="#FFC93C" stroke-width="16" stroke-dasharray="11 7.85"/><circle cx="50" cy="50" r="30" fill="#FFC93C"/><circle cx="50" cy="50" r="11" fill="#3B3FC0"/></svg>
+          <svg class="toy t-star" viewBox="0 0 100 100"><path d="M50 6l12.4 27.6 30.1 3.2-22.5 20.3 6.4 29.6L50 71.6 23.6 86.7 30 57.1 7.5 36.8l30.1-3.2z" fill="#FFE08A" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+          <svg class="toy t-cube" viewBox="0 0 100 100"><path d="M50 8 88 29 50 50 12 29z" fill="#8FB2FF"/><path d="M12 29 50 50v42L12 71z" fill="#6A4BD8"/><path d="M88 29 50 50v42l38-21z" fill="#3D5BD9"/><path d="M50 8 88 29 50 50 12 29z M12 29 50 50v42L12 71z M88 29 50 50v42l38-21z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <svg class="toy t-brick" viewBox="0 0 120 80"><rect x="14" y="10" width="24" height="16" rx="6" fill="#FF8A7A"/><rect x="48" y="10" width="24" height="16" rx="6" fill="#FF8A7A"/><rect x="82" y="10" width="24" height="16" rx="6" fill="#FF8A7A"/><rect x="6" y="22" width="108" height="50" rx="10" fill="#FF6B5B"/><rect x="6" y="22" width="108" height="12" rx="6" fill="#FF8A7A"/></svg>
+          <svg class="toy t-code" viewBox="0 0 130 96"><rect x="3" y="3" width="124" height="90" rx="14" fill="#fff"/><circle cx="18" cy="17" r="4.5" fill="#FF6B5B"/><circle cx="31" cy="17" r="4.5" fill="#FFC93C"/><circle cx="44" cy="17" r="4.5" fill="#2BB673"/><rect x="16" y="36" width="44" height="8" rx="4" fill="#6A4BD8"/><rect x="66" y="36" width="34" height="8" rx="4" fill="#8FB2FF"/><rect x="28" y="52" width="58" height="8" rx="4" fill="#3D5BD9"/><rect x="28" y="68" width="30" height="8" rx="4" fill="#2BB673"/><rect x="64" y="68" width="22" height="8" rx="4" fill="#FFC93C"/></svg>
+        </span>
       </figure>
     </div>
   </div>
@@ -740,6 +860,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     </div>
   </div>
 </div></section>
+
+<section class="sec schools" id="schools" aria-labelledby="h-schools"><div class="wrap">
+  <span class="sm-kicker">Chicagoland</span>
+  <h2 id="h-schools">Our partner schools across the Chicago area</h2>
+  <p class="intro">Divine Providence joins a growing group of Chicago-area schools that partner with brAInclub. Tap a school to see it on the map.</p>
+  <div class="sm-grid">
+    <ol class="sm-list">
+      <li class="me"><button type="button" aria-pressed="false" data-cta="map-divine-providence"><span class="sm-logo light crest"><img src="../assets/dp-logo-white.png" alt="" loading="lazy"></span><span class="sm-txt"><b>Divine Providence Catholic School</b><small>Westchester · your school</small></span><span class="sm-n" aria-hidden="true">★</span></button></li>
+      <li><button type="button" aria-pressed="false" data-cta="map-bisc-lincoln-park"><span class="sm-logo dark"><img src="../assets/partners/bisc-lincoln-park.png" alt="" loading="lazy"></span><span class="sm-txt"><b>British International School of Chicago, Lincoln Park</b><small>Lincoln Park, Chicago</small></span><span class="sm-n" aria-hidden="true">1</span></button></li>
+      <li><button type="button" aria-pressed="false" data-cta="map-german-intl"><span class="sm-logo dark"><img src="../assets/partners/german-intl-alt.png" alt="" loading="lazy"></span><span class="sm-txt"><b>German International School Chicago</b><small>Ravenswood, Chicago</small></span><span class="sm-n" aria-hidden="true">2</span></button></li>
+      <li><button type="button" aria-pressed="false" data-cta="map-daystar"><span class="sm-logo dark"><img src="../assets/partners/daystar.svg" alt="" loading="lazy"></span><span class="sm-txt"><b>Daystar Academy</b><small>South Loop, Chicago</small></span><span class="sm-n" aria-hidden="true">3</span></button></li>
+      <li><button type="button" aria-pressed="false" data-cta="map-st-patricia"><span class="sm-logo dark"><img src="../assets/partners/st-patricia.png" alt="" loading="lazy"></span><span class="sm-txt"><b>St. Patricia School</b><small>Hickory Hills</small></span><span class="sm-n" aria-hidden="true">4</span></button></li>
+      <li><button type="button" aria-pressed="false" data-cta="map-laidlaw"><span class="sm-logo dark"><img src="../assets/partners/laidlaw.png" alt="" loading="lazy"></span><span class="sm-txt"><b>John Laidlaw Elementary School</b><small>Western Springs</small></span><span class="sm-n" aria-hidden="true">5</span></button></li>
+      <li><button type="button" aria-pressed="false" data-cta="map-nscds"><span class="sm-logo light"><img src="../assets/partners/nscds.svg" alt="" loading="lazy"></span><span class="sm-txt"><b>North Shore Country Day School</b><small>Winnetka</small></span><span class="sm-n" aria-hidden="true">6</span></button></li>
+      <li><button type="button" aria-pressed="false" data-cta="map-northside-catholic"><span class="sm-logo dark"><img src="../assets/partners/northside-catholic.png" alt="" loading="lazy"></span><span class="sm-txt"><b>Northside Catholic Academy</b><small>Edgewater, Chicago</small></span><span class="sm-n" aria-hidden="true">7</span></button></li>
+    </ol>
+    <div class="sm-map" id="sm-map" role="region" aria-label="Map of brAInclub partner schools in the Chicago area"><p class="sm-wait">Loading the map…</p></div>
+  </div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -839,6 +978,35 @@ form.addEventListener('submit',function(e){e.preventDefault();if(!val())return;
   document.getElementById('mailFb').href='mailto:'+MAIL+'?subject='+encodeURIComponent(SCHOOL_NAME+' waiting list: '+data.parent_name)+'&body='+encodeURIComponent('Hi '+CONTACT+', please add us to the '+SCHOOL_NAME+' waiting list.\n\n'+L.join('\n'));
   document.getElementById('fail').style.display='block';track('engage',{form_error:String(err&&err.message||err).slice(0,80)})});
 });
+})();
+</script>
+<script src="../assets/vendor/leaflet.js"></script>
+<script>
+(function(){
+var S=[{"slug": "divine-providence", "name": "Divine Providence Catholic School", "area": "Westchester", "lat": 41.84217, "lon": -87.8921, "logo": "../assets/dp-logo-white.png", "tone": "light crest", "badge": "★", "me": true}, {"slug": "bisc-lincoln-park", "name": "British International School of Chicago, Lincoln Park", "area": "Lincoln Park, Chicago", "lat": 41.90754, "lon": -87.64922, "logo": "../assets/partners/bisc-lincoln-park.png", "tone": "dark", "badge": "1", "me": false}, {"slug": "german-intl", "name": "German International School Chicago", "area": "Ravenswood, Chicago", "lat": 41.95817, "lon": -87.67177, "logo": "../assets/partners/german-intl-alt.png", "tone": "dark", "badge": "2", "me": false}, {"slug": "daystar", "name": "Daystar Academy", "area": "South Loop, Chicago", "lat": 41.86061, "lon": -87.62744, "logo": "../assets/partners/daystar.svg", "tone": "dark", "badge": "3", "me": false}, {"slug": "st-patricia", "name": "St. Patricia School", "area": "Hickory Hills", "lat": 41.72732, "lon": -87.83349, "logo": "../assets/partners/st-patricia.png", "tone": "dark", "badge": "4", "me": false}, {"slug": "laidlaw", "name": "John Laidlaw Elementary School", "area": "Western Springs", "lat": 41.81483, "lon": -87.90788, "logo": "../assets/partners/laidlaw.png", "tone": "dark", "badge": "5", "me": false}, {"slug": "nscds", "name": "North Shore Country Day School", "area": "Winnetka", "lat": 42.10003, "lon": -87.72981, "logo": "../assets/partners/nscds.svg", "tone": "light", "badge": "6", "me": false}, {"slug": "northside-catholic", "name": "Northside Catholic Academy", "area": "Edgewater, Chicago", "lat": 41.99514, "lon": -87.66566, "logo": "../assets/partners/northside-catholic.png", "tone": "dark", "badge": "7", "me": false}];
+var el=document.getElementById('sm-map');if(!el)return;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var started=false;
+function start(){if(started||!window.L)return;started=true;el.innerHTML='';
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var map=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
+ var btns=[].slice.call(document.querySelectorAll('.sm-list button')),mk=[];
+ S.forEach(function(s,i){var z=s.me?44:34;
+  var icon=L.divIcon({className:'sm-pin'+(s.me?' me':''),html:'<span><b>'+s.badge+'</b></span>',iconSize:[z,z],iconAnchor:[z/2,z+2],popupAnchor:[0,-z]});
+  var logo=s.logo?'<span class="sm-logo '+s.tone+(s.me?' crest':'')+'"><img src="'+esc(s.logo)+'" alt=""></span>':'';
+  var m=L.marker([s.lat,s.lon],{icon:icon,title:s.name,alt:s.name,riseOnHover:true,zIndexOffset:s.me?1000:0}).addTo(map)
+   .bindPopup('<div class="sm-pop">'+logo+'<span><b>'+esc(s.name)+'</b><small>'+esc(s.area)+(s.me?' · your school':'')+'</small></span></div>');
+  m.on('click',function(){sel(i,false);try{window.bt&&window.bt('cta',{id:'map-pin-'+s.slug})}catch(e){}});mk.push(m)});
+ map.fitBounds(L.latLngBounds(S.map(function(s){return[s.lat,s.lon]})),{padding:[40,40]});
+ function sel(i,fly){btns.forEach(function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false')});
+  mk.forEach(function(m,j){var e=m.getElement();if(e)e.classList.toggle('on',j===i)});
+  if(fly){map.flyTo([S[i].lat,S[i].lon],13,{animate:!reduce,duration:.9});mk[i].openPopup()}}
+ btns.forEach(function(x,i){x.addEventListener('click',function(){sel(i,true);
+  if(matchMedia('(max-width:900px)').matches){var r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}})});
+ map.on('click',function(){map.scrollWheelZoom.enable()});
+}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();start()}},{rootMargin:'600px 0px'});io.observe(el)}else start();
 })();
 </script>
 </body>

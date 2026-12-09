@@ -10,10 +10,36 @@ import json, pathlib, re, sys
 root = pathlib.Path(__file__).parent
 cfg = json.loads((root / "schools.json").read_text(encoding="utf-8"))
 defaults = cfg.pop("_defaults")
+
+import html as _h
+_pf = root / "partners.json"
+PARTNERS = json.loads(_pf.read_text(encoding="utf-8")) if _pf.exists() else []
+
+def partner_blocks(slug):
+    """Partner-schools map: this page's school first with a star, the others numbered."""
+    rows, data, n = [], [], 0
+    for p in sorted(PARTNERS, key=lambda p: p["slug"] != slug):
+        me = p["slug"] == slug
+        if me:
+            badge = "★"
+        else:
+            n += 1
+            badge = str(n)
+        tone = p.get("tone", "dark") + (" crest" if p.get("crest") else "")
+        logo = "../assets/" + p["logo"] if p.get("logo") else ""
+        sub = p["area"] + (" · your school" if me else "")
+        rows.append('<li%s><button type="button" aria-pressed="false" data-cta="map-%s"><span class="sm-logo %s">%s</span>'
+                    '<span class="sm-txt"><b>%s</b><small>%s</small></span><span class="sm-n" aria-hidden="true">%s</span></button></li>'
+                    % (' class="me"' if me else "", p["slug"], tone,
+                       '<img src="%s" alt="" loading="lazy">' % logo if logo else "", _h.escape(p["name"]), _h.escape(sub), badge))
+        data.append({"slug": p["slug"], "name": p["name"], "area": p["area"], "lat": p["lat"], "lon": p["lon"],
+                     "logo": logo, "tone": tone, "badge": badge, "me": me})
+    return "\n      ".join(rows), json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 for slug, school in cfg.items():
     if not re.fullmatch(r"[a-z0-9-]{2,60}", slug):
         sys.exit("bad slug: %s" % slug)
     v = {**defaults, **school, "SLUG": slug}
+    v["PARTNER_LIST"], v["PARTNER_DATA"] = partner_blocks(slug)
     # optional per-entry keys: _template (draft layouts), _form_school (a preview that saves under the real school)
     tpl = (root / v.pop("_template", "template.html")).read_text(encoding="utf-8")
     logo = v.pop("SCHOOL_LOGO_FILE", "")

@@ -1,0 +1,91 @@
+[
+ {
+  "slug": "bisc-lincoln-park",
+  "name": "British International School of Chicago, Lincoln Park",
+  "area": "Lincoln Park, Chicago",
+  "lat": 41.90754,
+  "lon": -87.64922,
+  "website": "https://www.nordangliaeducation.com/bisc-lincoln-park",
+  "address": "814 & 821 W. Eastman Street, Chicago, IL 60642",
+  "logo": "partners/bisc-lincoln-park.png",
+  "tone": "dark"
+ },
+ {
+  "slug": "german-intl",
+  "name": "German International School Chicago",
+  "area": "Ravenswood, Chicago",
+  "lat": 41.95817,
+  "lon": -87.67177,
+  "website": "https://www.germanschoolchicago.com/",
+  "address": "1726 W Berteau Ave, Chicago, IL 60613",
+  "logo": "partners/german-intl-alt.png",
+  "tone": "dark"
+ },
+ {
+  "slug": "divine-providence",
+  "name": "Divine Providence Catholic School",
+  "area": "Westchester",
+  "lat": 41.84217,
+  "lon": -87.8921,
+  "website": "https://divineprovidenceschool.org/",
+  "address": "2500 Mayfair Ave, Westchester, IL 60154",
+  "logo": "dp-logo-white.png",
+  "tone": "light",
+  "crest": true
+ },
+ {
+  "slug": "daystar",
+  "name": "Daystar Academy",
+  "area": "South Loop, Chicago",
+  "lat": 41.86061,
+  "lon": -87.62744,
+  "website": "https://daystaracademy.org/",
+  "address": "1550 S. State St., Chicago, IL 60605",
+  "logo": "partners/daystar.svg",
+  "tone": "dark"
+ },
+ {
+  "slug": "st-patricia",
+  "name": "St. Patricia School",
+  "area": "Hickory Hills",
+  "lat": 41.72732,
+  "lon": -87.83349,
+  "website": "https://stpatriciaschool.org/",
+  "address": "9000 S. 86th Ave, Hickory Hills, IL 60457",
+  "logo": "partners/st-patricia.png",
+  "tone": "dark"
+ },
+ {
+  "slug": "laidlaw",
+  "name": "John Laidlaw Elementary School",
+  "area": "Western Springs",
+  "lat": 41.81483,
+  "lon": -87.90788,
+  "website": "https://www.wsd101.org/o/laidlaw",
+  "address": "4072 Forest Ave, Western Springs, IL 60558",
+  "logo": "partners/laidlaw.png",
+  "tone": "dark"
+ },
+ {
+  "slug": "nscds",
+  "name": "North Shore Country Day School",
+  "area": "Winnetka",
+  "lat": 42.10003,
+  "lon": -87.72981,
+  "website": "https://www.nscds.org/",
+  "address": "310 Green Bay Road, Winnetka, IL 60093",
+  "logo": "partners/nscds.svg",
+  "tone": "light"
+ },
+ {
+  "slug": "northside-catholic",
+  "name": "Northside Catholic Academy",
+  "area": "Edgewater, Chicago",
+  "lat": 41.99514,
+  "lon": -87.66566,
+  "website": "https://www.northsidecatholic.org/",
+  "address": "6216 N. Glenwood Ave., Chicago, IL 60660",
+  "logo": "partners/northside-catholic.png",
+  "tone": "dark"
+ }
+]
