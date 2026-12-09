@@ -239,7 +239,7 @@ ul,ol{padding:0;list-style:none}
 /* team */
 .team{background:var(--blue-deep);color:#fff}
 .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.team h2{max-width:16ch}
+.team h2{max-width:none}
 .team p{color:#D5DEFA;margin-top:16px;max-width:46ch}
 .team img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;width:100%}
 .team .credit{font-size:13px;color:#A9B8E8;margin-top:10px}
@@ -837,14 +837,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div></section>
 
 <section class="sec team" aria-labelledby="h-team"><div class="wrap">
-  <div class="team-grid solo">
-    <div>
-      <h2 id="h-team">Who is behind brAInclub</h2>
-      <p>brAInclub is a robotics and artificial intelligence club that runs after-school programs in the Chicago area. It grew out of Robotics Academy (Robotikos akademija), our parent company, which has taught children robotics in Lithuania since 2013.</p>
-      <p>The same team runs clubs in three countries: Lithuania, Ireland and the United States.</p>
-      <p>{{CONTACT_NAME}} is your contact for {{SCHOOL_SHORT}}: <a href="mailto:{{CONTACT_EMAIL}}" data-cta="team-mail" style="color:#fff;font-weight:600">{{CONTACT_EMAIL}}</a></p>
-    </div>
-  </div>
+  <h2 id="h-team">Meet the brAInclub team</h2>
   <figure class="team-photos">
     <div class="tp-row">
       <img src="../assets/team-bc.jpg" alt="Four members of the brAInclub team smiling together next to robotics kits and VR headsets" width="1400" height="1050" loading="lazy">
