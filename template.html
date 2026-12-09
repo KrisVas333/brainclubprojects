@@ -95,9 +95,12 @@ ul,ol{padding:0;list-style:none}
 .mentor-head figure.duo .duo-row{display:grid;grid-template-columns:1.78fr 1fr;gap:10px;align-items:stretch}
 .mentor-head figure.duo img{height:100%;aspect-ratio:auto;object-fit:cover}
 .mentor-head figure.duo img:first-child{aspect-ratio:4/3}
-.team-pair{position:relative;padding:0 0 96px 0}
-.team .team-pair .team-kits{position:absolute;left:-26px;bottom:0;width:58%;aspect-ratio:16/10;object-position:50% 40%;border:6px solid #fff;border-radius:16px;transform:rotate(-4deg);box-shadow:0 16px 34px rgba(0,0,0,.35)}
-@media (max-width:900px){.team-pair{padding-bottom:70px}.team .team-pair .team-kits{left:-6px;width:62%}}
+.team .team-grid.solo{grid-template-columns:1fr}
+.team .team-grid.solo p{max-width:62ch}
+.team-photos{margin:36px 0 0}
+.tp-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.team .tp-row img{aspect-ratio:4/3;object-fit:cover;border-radius:16px;width:100%}
+@media (max-width:560px){.tp-row{grid-template-columns:1fr;gap:12px}}
 .mentor-head figcaption{color:var(--ink-2);font-size:14.5px;margin-top:8px}
 @media (max-width:860px){.mentor-head{grid-template-columns:1fr;gap:24px}.shots{grid-template-columns:1fr 1fr}.shots .wide{grid-column:1/-1}.shots figure:not(.wide) img{aspect-ratio:3/4}}
 .shot-note{color:var(--ink-2);font-size:14.5px;margin-top:14px;max-width:70ch}
@@ -839,21 +842,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div></section>
 
 <section class="sec team" aria-labelledby="h-team"><div class="wrap">
-  <div class="team-grid">
+  <div class="team-grid solo">
     <div>
       <h2 id="h-team">Who is behind brAInclub</h2>
       <p>brAInclub is a robotics and artificial intelligence club that runs after-school programs in the Chicago area. It grew out of Robotics Academy (Robotikos akademija), our parent company, which has taught children robotics in Lithuania since 2013.</p>
       <p>The same team runs clubs in three countries: Lithuania, Ireland and the United States.</p>
       <p>{{CONTACT_NAME}} is your contact for {{SCHOOL_SHORT}}: <a href="mailto:{{CONTACT_EMAIL}}" data-cta="team-mail" style="color:#fff;font-weight:600">{{CONTACT_EMAIL}}</a></p>
     </div>
-    <figure>
-      <div class="team-pair">
-        <img src="../assets/team-bc.jpg" alt="Four members of the brAInclub team smiling together next to robotics kits and VR headsets" width="1400" height="1050" loading="lazy">
-        <img class="team-kits" src="../assets/team-kits.jpg" alt="Four members of the brAInclub team outside a building, carrying stacks of yellow LEGO Education SPIKE kits, a brain model and a robot carry case" width="1600" height="1000" loading="lazy">
-      </div>
-      <figcaption class="credit">The brAInclub team. Photo: Greta Gedminaitė. Small photo: the team on the way to class with LEGO Education SPIKE kits.</figcaption>
-    </figure>
   </div>
+  <figure class="team-photos">
+    <div class="tp-row">
+      <img src="../assets/team-bc.jpg" alt="Four members of the brAInclub team smiling together next to robotics kits and VR headsets" width="1400" height="1050" loading="lazy">
+      <img src="../assets/team-kits-v2.jpg" alt="Four members of the brAInclub team outside a building, carrying stacks of yellow robotics kits, a brain model and a robot carry case" width="1400" height="1050" loading="lazy">
+    </div>
+    <figcaption class="credit">Left: the brAInclub team. Photo: Greta Gedminaitė. Right: the team on the way to class.</figcaption>
+  </figure>
   <div class="behind">
     <div>
       <h3>The people</h3>
