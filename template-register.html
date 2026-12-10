@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Robotics and World Crafters clubs at {{SCHOOL_SHORT}} | brAInclub</title>
-<meta name="description" content="After-school Robotics and World Crafters (in Minecraft Education) clubs at {{SCHOOL}}, {{CITY}}. {{WHEN}}, {{WEEKS}}-week session. Register by {{DEADLINE}} for the ${{PRICE_EARLY}} early-bird price.">
+<meta name="description" content="After-school Robotics and World Crafters (in Minecraft Education) clubs at {{SCHOOL}}, {{CITY}}. {{WHEN}}. One term, {{WEEKS}} classes: only ${{PRICE_CLASS_EARLY}} per class if you register by {{DEADLINE}}.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brainclubprojects.com/{{SLUG}}/">
 <meta property="og:title" content="Robotics and World Crafters clubs at {{SCHOOL_SHORT}}">
-<meta property="og:description" content="After school, {{WHEN}}. Register by {{DEADLINE}} and save ${{SAVE}}.">
+<meta property="og:description" content="After school, {{WHEN}}. Only ${{PRICE_CLASS_EARLY}} per class if you register by {{DEADLINE}}.">
 <meta property="og:image" content="https://brainclubprojects.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://brainclubprojects.com/{{SLUG}}/">
@@ -189,6 +189,12 @@ ul,ol{padding:0;list-style:none}
 .price .lines{margin-top:22px;border-top:1px solid #C5CFEC}
 .price .lines div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #C5CFEC;font-size:17px}
 .price .lines b{font-weight:600}
+.tag .ast{font-size:.4em;vertical-align:super;margin-left:2px}
+.fine{color:var(--ink-2);font-size:14.5px;line-height:1.5;margin-top:16px;max-width:62ch}
+.fine a{color:inherit;text-decoration:underline}
+.form-fine{margin:4px 0 12px}
+.reg-card dd.soft{font-weight:400;font-size:16px;color:var(--ink-2)}
+.reg-card dd.soft a{color:inherit;text-decoration:underline}
 .how h3{font-size:22px;font-weight:700;margin-bottom:6px}
 .how > p{color:var(--ink-2);margin-bottom:18px}
 .how li{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:14px 0;border-top:1px solid #C5CFEC}
@@ -558,8 +564,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <dl class="facts">
           <div class="c1"><dt>When</dt><dd>{{WHEN}}</dd></div>
           <div class="c2"><dt>Who</dt><dd>Grades {{GRADES_ALL}}</dd></div>
-          <div class="c3"><dt>Session</dt><dd>{{WEEKS}} weeks</dd></div>
-          <div class="c4"><dt>Early-bird</dt><dd>${{PRICE_EARLY}} until {{DEADLINE}}</dd></div>
+          <div class="c3"><dt>Term</dt><dd>{{WEEKS}} classes</dd></div>
+          <div class="c4"><dt>Early-bird</dt><dd>${{PRICE_CLASS_EARLY}} per class until {{DEADLINE}}</dd></div>
         </dl>
         <div class="cta">
           <a class="btn" href="#join" data-cta="hero">Register</a>
@@ -727,7 +733,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section class="sec goals" aria-labelledby="h-goals"><div class="wrap">
   <h2 id="h-goals">What your child will be able to do</h2>
-  <p class="intro">Our learning goals for the {{WEEKS}}-week session, at two checkpoints.</p>
+  <p class="intro">Our learning goals for the {{WEEKS}}-class term, at two checkpoints.</p>
   <div class="goal-grid">
     <div class="head"></div>
     <div class="col head">Robotics<small>Grades {{GRADES_ROBOTICS}}</small></div>
@@ -795,12 +801,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="price-grid">
     <div>
       <h2 id="h-price">What it costs</h2>
-      <p class="tag" style="margin-top:26px">${{PRICE_EARLY}}<small>for the {{WEEKS}}-week session, if you register by {{DEADLINE}}</small></p>
+      <p class="tag" style="margin-top:26px">${{PRICE_EARLY}}<sup class="ast">*</sup><small>for the full term of {{WEEKS}} classes, if you register by {{DEADLINE}}. That is only ${{PRICE_CLASS_EARLY}} per class.</small></p>
       <div class="lines">
-        <div><span>Regular price, {{WEEKS}}-week session</span><b>${{PRICE_FULL}}</b></div>
-        <div><span>That is, per class</span><b>$35 early-bird, ${{PRICE_CLASS}} regular</b></div>
+        <div><span>Regular price, term of {{WEEKS}} classes</span><b>${{PRICE_FULL}}</b></div>
+        <div><span>Per class</span><b>only ${{PRICE_CLASS_EARLY}} early-bird, ${{PRICE_CLASS}} regular</b></div>
         <div><span>Early-bird saving</span><b>${{SAVE}}</b></div>
       </div>
+      <p class="fine" id="guarantee"><b>* Term commitment and our First-Class Guarantee.</b> Enrollment is for the full term; classes are not sold one by one, and term fees are non-refundable. The one exception: if the club is not the right fit after your child's first class, email <a href="mailto:{{CONTACT_EMAIL}}" data-cta="refund-mail">{{CONTACT_EMAIL}}</a> before the second class and we will refund the full amount.</p>
     </div>
     <div class="how">
       <h3>How registration works</h3>
@@ -825,7 +832,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <span class="rp"><img src="../assets/fl-robot_14.png" alt="" width="40" height="40"><span><b>Robotics</b>Grades {{GRADES_ROBOTICS}}</span></span>
         <span class="rp"><img src="../assets/fl-craft1.png" alt="" width="40" height="40"><span><b>World Crafters</b>In Minecraft Education, Grades {{GRADES_CRAFT}}</span></span>
       </dd></div>
-      <div><dt>Session</dt><dd>{{WEEKS}} weeks · ${{PRICE_EARLY}} early-bird until {{DEADLINE}}, then ${{PRICE_FULL}}</dd></div>
+      <div><dt>Term</dt><dd>{{WEEKS}} classes · ${{PRICE_EARLY}} early-bird until {{DEADLINE}} (only ${{PRICE_CLASS_EARLY}} per class), then ${{PRICE_FULL}}</dd></div>
+      <div><dt>Refunds</dt><dd class="soft">First-Class Guarantee: full refund if you tell us after the first class and before the second. After that, the term fee is non-refundable. <a href="#guarantee" data-cta="guarantee">Details</a></dd></div>
     </dl>
     <div class="reg-cta">
       <a class="btn" id="regBtn" href="#register-form" data-cta="register" aria-controls="register-form" aria-expanded="false">Register</a>
@@ -860,6 +868,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <textarea id="f-note" name="note" placeholder="Siblings, questions"></textarea></div>
         <div class="field" data-f="consent"><label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>brAInclub may use these details to contact me about the clubs at {{SCHOOL_SHORT}}. They are used for nothing else.</span></label><div class="err">Please tick the box so we are allowed to contact you.</div></div>
         <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <p class="fine form-fine">Registering reserves a place for the full term ({{WEEKS}} classes). Covered by our <a href="#guarantee" data-cta="form-guarantee">First-Class Guarantee</a>.</p>
         <button type="submit" class="btn" id="sendBtn" data-cta="submit">Register</button>
         <div class="fail" id="fail" role="alert">Your details were not saved: the connection to our server failed. Press the button again, or send them by email instead. Your answers are already filled in.<br><a class="btn" id="mailFb" href="mailto:{{CONTACT_EMAIL}}" data-cta="mail-fallback">Send my details by email</a></div>
       </div>
@@ -930,7 +939,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div></footer>
 
 <div class="bar" id="bar" aria-hidden="true">
-  <p>${{PRICE_EARLY}} early-bird<span>until {{DEADLINE}}</span></p>
+  <p>Only ${{PRICE_CLASS_EARLY}} per class<span>early-bird until {{DEADLINE}}</span></p>
   <a class="btn" href="#join" data-cta="sticky" tabindex="-1">Register</a>
 </div>
 

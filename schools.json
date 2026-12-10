@@ -13,7 +13,8 @@
     "GRADES_CRAFT": "1 to 6",
     "ROBOTICS_MAX_GRADE": "4",
     "GRADE_OPTIONS": "<option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>",
-    "REGISTER_URL": ""
+    "REGISTER_URL": "",
+    "PRICE_CLASS_EARLY": "35"
   },
   "divine-providence": {
     "SCHOOL": "Divine Providence Catholic School",
@@ -34,12 +35,18 @@
     "WHEN": "TBC",
     "DAY": "TBC",
     "TIME": "TBC",
-    "DEADLINE": "TBC",
+    "DEADLINE": "December 20",
     "GRADES_ALL": "1 to 5",
     "GRADES_CRAFT": "1 to 5",
     "GRADE_OPTIONS": "<option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option>",
     "SCHOOL_LOGO_FILE": "partners/laidlaw.png",
     "SCHOOL_LOGO_W": "398",
-    "SCHOOL_LOGO_H": "397"
+    "SCHOOL_LOGO_H": "397",
+    "PRICE_FULL": "350",
+    "PRICE_EARLY": "300",
+    "SAVE": "50",
+    "PRICE_CLASS": "35",
+    "PRICE_CLASS_EARLY": "30",
+    "WEEKS": "10"
   }
 }
