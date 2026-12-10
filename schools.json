@@ -11,7 +11,9 @@
     "GRADES_ALL": "1 to 6",
     "GRADES_ROBOTICS": "1 to 4",
     "GRADES_CRAFT": "1 to 6",
-    "ROBOTICS_MAX_GRADE": "4"
+    "ROBOTICS_MAX_GRADE": "4",
+    "GRADE_OPTIONS": "<option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>",
+    "REGISTER_URL": ""
   },
   "divine-providence": {
     "SCHOOL": "Divine Providence Catholic School",
@@ -23,5 +25,21 @@
     "SCHOOL_LOGO_FILE": "dp-logo-white.png",
     "SCHOOL_LOGO_W": "511",
     "SCHOOL_LOGO_H": "126"
+  },
+  "laidlaw": {
+    "_template": "template-register.html",
+    "SCHOOL": "John Laidlaw Elementary School",
+    "SCHOOL_SHORT": "Laidlaw",
+    "CITY": "Western Springs, IL",
+    "WHEN": "TBC",
+    "DAY": "TBC",
+    "TIME": "TBC",
+    "DEADLINE": "TBC",
+    "GRADES_ALL": "1 to 5",
+    "GRADES_CRAFT": "1 to 5",
+    "GRADE_OPTIONS": "<option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option>",
+    "SCHOOL_LOGO_FILE": "partners/laidlaw.png",
+    "SCHOOL_LOGO_W": "398",
+    "SCHOOL_LOGO_H": "397"
   }
 }
