@@ -14,7 +14,9 @@
     "ROBOTICS_MAX_GRADE": "4",
     "GRADE_OPTIONS": "<option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>",
     "REGISTER_URL": "",
-    "PRICE_CLASS_EARLY": "35"
+    "PRICE_CLASS_EARLY": "35",
+    "ROBOTICS_WHEN": "TBC",
+    "CRAFT_WHEN": "TBC"
   },
   "divine-providence": {
     "SCHOOL": "Divine Providence Catholic School",
@@ -32,8 +34,8 @@
     "SCHOOL": "John Laidlaw Elementary School",
     "SCHOOL_SHORT": "Laidlaw",
     "CITY": "Western Springs, IL",
-    "WHEN": "Thursdays, starting January 14 (time TBC)",
-    "DAY": "Thursday",
+    "WHEN": "Robotics on Thursdays from January 14, World Crafters on Tuesdays from January 19 (times TBC)",
+    "DAY": "Thursday (Robotics), Tuesday (World Crafters)",
     "TIME": "TBC",
     "DEADLINE": "December 20",
     "GRADES_ALL": "1 to 5",
@@ -47,6 +49,8 @@
     "SAVE": "50",
     "PRICE_CLASS": "35",
     "PRICE_CLASS_EARLY": "30",
-    "WEEKS": "10"
+    "WEEKS": "10",
+    "ROBOTICS_WHEN": "Thursdays, from January 14",
+    "CRAFT_WHEN": "Tuesdays, from January 19"
   }
 }
