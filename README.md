@@ -8,3 +8,5 @@ One landing page per partner school, built from `template.html` + `schools.json`
 Editable through Slack Neuron by Povilas since 2026-12-09.
 - Partner-schools map (bottom of every page): edit `partners.json` (name, area, lat/lon, logo in `assets/partners/`), run `python3 build.py`. The page's own school is starred automatically when its slug matches. Map = Leaflet (`assets/vendor/`) + OpenStreetMap tiles.
 - Registration version (v2, 2026-12-10, requested by Povilas): `template-register.html` = no waiting list; Register buttons, a schedule card (day and time, programs, price) and the short form that opens under it. A school uses it with `"_template": "template-register.html"` in `schools.json` (first: `laidlaw`). Fill `WHEN` (e.g. `Mondays, 3:00 to 4:00 PM`), `DEADLINE`, and `REGISTER_URL` if registration runs elsewhere (then Register links there; empty = the form, saved through `bc-waitlist`). It is a copy of `template.html`: a change to shared sections must be made in both files.
+
+Push check from the Mac bot, 2026-12-10.
