@@ -23,16 +23,5 @@
     "SCHOOL_LOGO_FILE": "dp-logo-white.png",
     "SCHOOL_LOGO_W": "511",
     "SCHOOL_LOGO_H": "126"
-  },
-  "neuron-test": {
-    "SCHOOL": "Neuron Test School",
-    "SCHOOL_SHORT": "Neuron Test School",
-    "CITY": "Test City, IL",
-    "DAY": "Tuesday",
-    "TIME": "3:15 to 4:15 PM",
-    "DEADLINE": "January 15",
-    "SCHOOL_LOGO_FILE": "dp-logo-white.png",
-    "SCHOOL_LOGO_W": "511",
-    "SCHOOL_LOGO_H": "126"
   }
 }
