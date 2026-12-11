@@ -18,7 +18,8 @@ PARTNERS = json.loads(_pf.read_text(encoding="utf-8")) if _pf.exists() else []
 def partner_blocks(slug):
     """Partner-schools map: this page's school first with a star, the others numbered."""
     rows, data, n = [], [], 0
-    for p in sorted(PARTNERS, key=lambda p: p["slug"] != slug):
+    # "self_only": a place shown only on its own page (e.g. a community center, not a partner school)
+    for p in sorted([p for p in PARTNERS if not p.get("self_only") or p["slug"] == slug], key=lambda p: p["slug"] != slug):
         me = p["slug"] == slug
         if me:
             badge = "★"
@@ -27,7 +28,7 @@ def partner_blocks(slug):
             badge = str(n)
         tone = p.get("tone", "dark") + (" crest" if p.get("crest") else "")
         logo = "../assets/" + p["logo"] if p.get("logo") else ""
-        sub = p["area"] + (" · your school" if me else "")
+        sub = p["area"] + (" · " + p.get("me_label", "your school") if me else "")
         rows.append('<li%s><button type="button" aria-pressed="false" data-cta="map-%s"><span class="sm-logo %s">%s</span>'
                     '<span class="sm-txt"><b>%s</b><small>%s</small></span><span class="sm-n" aria-hidden="true">%s</span></button></li>'
                     % (' class="me"' if me else "", p["slug"], tone,
