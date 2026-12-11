@@ -235,6 +235,7 @@ ul,ol{padding:0;list-style:none}
 .reg-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
 .reg-cta .btn{min-width:240px}
 .code-box{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;padding:16px 18px;border:2px dashed var(--blue);border-radius:16px;background:#fff}
+.hero-code{max-width:580px;margin-top:14px;border-color:#FFC93C;box-shadow:0 8px 24px rgba(8,16,60,.28)}
 .code-box p{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink-2);max-width:34ch}
 .code-box p b{display:block;color:var(--ink);font-size:17px}
 .code-chip{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
@@ -593,18 +594,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <div class="c4"><dt>Early-bird</dt><dd>$30 per class until December 20</dd></div>
         </dl>
         <div class="club-cta" role="group" aria-label="Register for a club">
-          <a class="cc" href="https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/a71896a5-1761-4e5c-8f86-4ffe452d1415" data-club="robotics" data-cta="hero-robotics">
+          <a class="cc" href="/laidlaw/robotics/?src=page-top" data-club="robotics" data-cta="hero-robotics">
             <span class="cc-top"><img src="../assets/fl-robot_14.png" alt="" width="40" height="40"><span><b>Robotics</b><small>Building LEGO robots</small></span></span>
             <span class="cc-when">Thursdays, from January 14</span>
             <span class="cc-btn">Register</span>
           </a>
-          <a class="cc" href="https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/ae540353-6187-48eb-bed2-9e3e62a1e343" data-club="craft" data-cta="hero-craft">
+          <a class="cc" href="/laidlaw/world-crafters/?src=page-top" data-club="craft" data-cta="hero-craft">
             <span class="cc-top"><img src="../assets/fl-craft1.png" alt="" width="40" height="40"><span><b>World Crafters</b><small>Minecraft challenges</small></span></span>
             <span class="cc-when">Tuesdays, from January 19</span>
             <span class="cc-btn">Register</span>
           </a>
         </div>
-        <p class="cta-note">Register by December 20 and save $50<span class="needs-code"> with the code <b>earlybird50</b> at checkout</span>. Class times: TBC.</p>
+        <div class="code-box hero-code needs-code"><p><b>Early-bird code</b> Enter it at checkout by December 20 to pay $300 instead of $350.</p><span class="code-chip"><code>earlybird50</code><button type="button" class="copy-code" data-code="earlybird50" data-cta="copy-code-top">Copy</button></span></div>
       </div>
       <figure class="hero-photo">
         <div class="frame">
@@ -872,8 +873,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Refunds</dt><dd class="soft">First-Class Guarantee: full refund if you tell us after the first class and before the second. After that, the term fee is non-refundable. <a href="#guarantee" data-cta="guarantee">Details</a></dd></div>
     </dl>
     <div class="reg-cta">
-      <a class="btn" href="https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/a71896a5-1761-4e5c-8f86-4ffe452d1415" data-club="robotics" data-cta="register-robotics">Register for Robotics</a>
-      <a class="btn" href="https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/ae540353-6187-48eb-bed2-9e3e62a1e343" data-club="craft" data-cta="register-craft">Register for World Crafters</a>
+      <a class="btn" href="/laidlaw/robotics/?src=page-register" data-club="robotics" data-cta="register-robotics">Register for Robotics</a>
+      <a class="btn" href="/laidlaw/world-crafters/?src=page-register" data-club="craft" data-cta="register-craft">Register for World Crafters</a>
     </div>
     <p class="reg-alt">Not sure which club fits? <a id="regBtn" href="#register-form" data-cta="register" aria-controls="register-form" aria-expanded="false">Leave your details</a> and Paul will help you choose. Questions? <a href="mailto:paul@brainclub.io" data-cta="aside-mail">paul@brainclub.io</a></p>
     <div id="register-form" class="reg-form" hidden>
@@ -1045,7 +1046,7 @@ function openReg(club){regBox.hidden=false;regBtn.setAttribute('aria-expanded','
  if(club){var r=club==='robotics'?document.querySelector('#opt-robot input'):document.getElementById('r-craft');if(r&&!r.disabled)r.checked=true}
  regBox.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
  setTimeout(function(){var f=document.getElementById('f-parent');if(f)f.focus({preventScroll:true})},350)}
-document.querySelectorAll('a[data-club]').forEach(function(a){if(/^https?:/.test(a.getAttribute('href'))){a.target='_blank';a.rel='noopener';return}if(REG_URL){a.href=REG_URL;a.target='_blank';a.rel='noopener';return}
+document.querySelectorAll('a[data-club]').forEach(function(a){if(a.getAttribute('href').charAt(0)!=='#'){a.target='_blank';a.rel='noopener';return}if(REG_URL){a.href=REG_URL;a.target='_blank';a.rel='noopener';return}
  a.addEventListener('click',function(e){e.preventDefault();openReg(a.getAttribute('data-club'))})});
 var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn'),started=false;
 form.addEventListener('focusin',function(){if(!started){started=true;track('engage',{form:'start'})}});

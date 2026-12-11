@@ -39,6 +39,13 @@ def partner_blocks(slug):
 for slug, school in cfg.items():
     if not re.fullmatch(r"[a-z0-9-]{2,60}", slug):
         sys.exit("bad slug: %s" % slug)
+    go = school.pop("_go", {})  # tracked links: <slug>/<key>/ counts a click (Umami) then forwards to "to"
+    gtpl = (root / "template-go.html").read_text(encoding="utf-8") if go else ""
+    for key, g in go.items():
+        page = gtpl.replace("{{TO}}", g["to"]).replace("{{LABEL}}", g["label"]).replace("{{ID}}", key).replace("{{SLUG}}", slug)
+        (root / slug / key).mkdir(parents=True, exist_ok=True)
+        (root / slug / key / "index.html").write_text(page, encoding="utf-8")
+        print("built %s/%s/ -> %s" % (slug, key, g["to"][:60]))
     v = {**defaults, **school, "SLUG": slug}
     v["PARTNER_LIST"], v["PARTNER_DATA"] = partner_blocks(slug)
     # optional per-entry keys: _template (draft layouts), _form_school (a preview that saves under the real school)

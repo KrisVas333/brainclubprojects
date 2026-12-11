@@ -235,6 +235,7 @@ ul,ol{padding:0;list-style:none}
 .reg-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
 .reg-cta .btn{min-width:240px}
 .code-box{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;padding:16px 18px;border:2px dashed var(--blue);border-radius:16px;background:#fff}
+.hero-code{max-width:580px;margin-top:14px;border-color:#FFC93C;box-shadow:0 8px 24px rgba(8,16,60,.28)}
 .code-box p{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink-2);max-width:34ch}
 .code-box p b{display:block;color:var(--ink);font-size:17px}
 .code-chip{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
@@ -593,18 +594,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <div class="c4"><dt>Early-bird</dt><dd>${{PRICE_CLASS_EARLY}} per class until {{DEADLINE}}</dd></div>
         </dl>
         <div class="club-cta" role="group" aria-label="Register for a club">
-          <a class="cc" href="{{ROBOTICS_HREF}}" data-club="robotics" data-cta="hero-robotics">
+          <a class="cc" href="{{ROBOTICS_HREF}}?src=page-top" data-club="robotics" data-cta="hero-robotics">
             <span class="cc-top"><img src="../assets/fl-robot_14.png" alt="" width="40" height="40"><span><b>Robotics</b><small>Building LEGO robots</small></span></span>
             <span class="cc-when">{{ROBOTICS_WHEN}}</span>
             <span class="cc-btn">Register</span>
           </a>
-          <a class="cc" href="{{CRAFT_HREF}}" data-club="craft" data-cta="hero-craft">
+          <a class="cc" href="{{CRAFT_HREF}}?src=page-top" data-club="craft" data-cta="hero-craft">
             <span class="cc-top"><img src="../assets/fl-craft1.png" alt="" width="40" height="40"><span><b>World Crafters</b><small>Minecraft challenges</small></span></span>
             <span class="cc-when">{{CRAFT_WHEN}}</span>
             <span class="cc-btn">Register</span>
           </a>
         </div>
-        <p class="cta-note">Register by {{DEADLINE}} and save ${{SAVE}}<span class="needs-code"> with the code <b>{{EARLY_CODE}}</b> at checkout</span>. Class times: {{TIME}}.</p>
+        <div class="code-box hero-code needs-code"><p><b>Early-bird code</b> Enter it at checkout by {{DEADLINE}} to pay ${{PRICE_EARLY}} instead of ${{PRICE_FULL}}.</p><span class="code-chip"><code>{{EARLY_CODE}}</code><button type="button" class="copy-code" data-code="{{EARLY_CODE}}" data-cta="copy-code-top">Copy</button></span></div>
       </div>
       <figure class="hero-photo">
         <div class="frame">
@@ -872,8 +873,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Refunds</dt><dd class="soft">First-Class Guarantee: full refund if you tell us after the first class and before the second. After that, the term fee is non-refundable. <a href="#guarantee" data-cta="guarantee">Details</a></dd></div>
     </dl>
     <div class="reg-cta">
-      <a class="btn" href="{{ROBOTICS_HREF}}" data-club="robotics" data-cta="register-robotics">Register for Robotics</a>
-      <a class="btn" href="{{CRAFT_HREF}}" data-club="craft" data-cta="register-craft">Register for World Crafters</a>
+      <a class="btn" href="{{ROBOTICS_HREF}}?src=page-register" data-club="robotics" data-cta="register-robotics">Register for Robotics</a>
+      <a class="btn" href="{{CRAFT_HREF}}?src=page-register" data-club="craft" data-cta="register-craft">Register for World Crafters</a>
     </div>
     <p class="reg-alt">Not sure which club fits? <a id="regBtn" href="#register-form" data-cta="register" aria-controls="register-form" aria-expanded="false">Leave your details</a> and {{CONTACT_NAME}} will help you choose. Questions? <a href="mailto:{{CONTACT_EMAIL}}" data-cta="aside-mail">{{CONTACT_EMAIL}}</a></p>
     <div id="register-form" class="reg-form" hidden>
@@ -1038,7 +1039,7 @@ function openReg(club){regBox.hidden=false;regBtn.setAttribute('aria-expanded','
  if(club){var r=club==='robotics'?document.querySelector('#opt-robot input'):document.getElementById('r-craft');if(r&&!r.disabled)r.checked=true}
  regBox.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
  setTimeout(function(){var f=document.getElementById('f-parent');if(f)f.focus({preventScroll:true})},350)}
-document.querySelectorAll('a[data-club]').forEach(function(a){if(/^https?:/.test(a.getAttribute('href'))){a.target='_blank';a.rel='noopener';return}if(REG_URL){a.href=REG_URL;a.target='_blank';a.rel='noopener';return}
+document.querySelectorAll('a[data-club]').forEach(function(a){if(a.getAttribute('href').charAt(0)!=='#'){a.target='_blank';a.rel='noopener';return}if(REG_URL){a.href=REG_URL;a.target='_blank';a.rel='noopener';return}
  a.addEventListener('click',function(e){e.preventDefault();openReg(a.getAttribute('data-club'))})});
 var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn'),started=false;
 form.addEventListener('focusin',function(){if(!started){started=true;track('engage',{form:'start'})}});

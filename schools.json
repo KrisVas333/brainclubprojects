@@ -55,9 +55,19 @@
     "WEEKS": "10",
     "ROBOTICS_WHEN": "Thursdays, from January 14",
     "CRAFT_WHEN": "Tuesdays, from January 19",
-    "ROBOTICS_HREF": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/a71896a5-1761-4e5c-8f86-4ffe452d1415",
-    "CRAFT_HREF": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/ae540353-6187-48eb-bed2-9e3e62a1e343",
-    "EARLY_CODE": "earlybird50"
+    "ROBOTICS_HREF": "/laidlaw/robotics/",
+    "CRAFT_HREF": "/laidlaw/world-crafters/",
+    "EARLY_CODE": "earlybird50",
+    "_go": {
+      "robotics": {
+        "label": "Robotics",
+        "to": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/a71896a5-1761-4e5c-8f86-4ffe452d1415"
+      },
+      "world-crafters": {
+        "label": "World Crafters",
+        "to": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/ae540353-6187-48eb-bed2-9e3e62a1e343"
+      }
+    }
   },
   "lithuanianworldcenter": {
     "_template": "template-lwc.html",
