@@ -1241,6 +1241,7 @@ document.getElementById('pzForm').addEventListener('submit',function(e){e.preven
  pMsg.className='promo-msg '+(ok?'good':'bad');showPrice(ok);if(ok){fP.value=CODE;promoHint()}track('cta',{id:ok?'promo-ok':'promo-miss'})});
 document.getElementById('pzCopy').addEventListener('click',function(){var b=this;function done(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1800)}
  pIn.value=CODE;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(CODE).then(done,done)}else{done()}});
+var FS='https://formsubmit.co/ajax/da6ea008092873b9244bb6517d1462b5',fsSent=false;
 var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn'),started=false;
 form.addEventListener('focusin',function(){if(!started){started=true;track('engage',{form:'start'})}});
 function val(){var ok=true,first=null;
@@ -1256,6 +1257,7 @@ form.addEventListener('submit',function(e){e.preventDefault();if(!val())return;
  var src=(new URLSearchParams(location.search)).get('src')||'direct';
  var data={school:SCHOOL,parent_name:form.parent_name.value.trim(),email:form.email.value.trim(),phone:form.phone.value.trim(),
   child_grade:form.child_grade.value,club:club,children:form.children.value,note:(form.note.value.trim()+(fP.value.trim()?(form.note.value.trim()?' | ':'')+'Promo code: '+fP.value.trim()+(okCode(fP.value)?' (valid)':' (check)'):'')),consent:true,src:src,_honey:form._honey.value};
+ if(!fsSent){fsSent=true;try{fetch(FS,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'brAInclub Lemont registration: '+data.parent_name+' ('+data.child_grade+')',_template:'table',_honey:data._honey,Name:data.parent_name,Email:data.email,Phone:data.phone||'-',Grade:data.child_grade,Group:club,Children:data.children,'Promo code':(fP.value.trim()||'-'),Note:form.note.value.trim()||'-',Source:src,Page:location.href.split('?')[0]})}).catch(function(){})}catch(e){}}
  btn.disabled=true;btn.textContent='Saving…';document.getElementById('fail').style.display='none';
  var slow=setTimeout(function(){btn.textContent='Still saving, please keep this page open…'},6000);
  var ctl=('AbortController' in window)?new AbortController():null,kill=setTimeout(function(){if(ctl)ctl.abort()},20000);
