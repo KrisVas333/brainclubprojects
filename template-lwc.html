@@ -70,6 +70,21 @@ ul,ol{padding:0;list-style:none}
 .cc-when{font-weight:600;font-size:16px;line-height:1.3}
 .cc-btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 12px;border-radius:12px;background:var(--sun);font:700 16.5px/1.15 'Poppins',sans-serif;text-align:center;box-shadow:0 4px 0 var(--sun-deep)}
 .cc:hover .cc-btn{box-shadow:0 5px 0 var(--sun-deep)}
+/* early-bird code: strip on top of the page + big box in the hero (2026-12-11, Povilas) */
+.eb-bar{background:var(--sun);color:var(--ink);border-bottom:3px solid var(--sun-deep)}
+.eb-bar .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;padding-top:10px;padding-bottom:10px;text-align:center}
+.eb-bar p{margin:0;font-weight:600;font-size:17px;line-height:1.3}
+.eb-bar p b{font-weight:800}
+.eb-code{display:inline-flex;align-items:center;gap:8px}
+.eb-code code{font:800 26px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;background:#fff;color:var(--ink);padding:8px 14px;border-radius:10px;border:2px dashed var(--ink)}
+.eb-copy{min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--ink);color:#fff;font:700 15.5px 'Poppins',sans-serif;cursor:pointer}
+.eb-copy:hover{background:#26355C}
+.hero-code{margin-top:18px;max-width:600px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;padding:16px 18px;background:#fff;color:var(--ink);border:3px dashed var(--sun);border-radius:18px;box-shadow:0 10px 26px rgba(8,16,60,.3)}
+.hero-code p{margin:0;font-size:15.5px;line-height:1.4;color:var(--ink-2);max-width:30ch}
+.hero-code p b{display:block;color:var(--ink);font-size:19px;font-weight:700;margin-bottom:2px}
+.hero-code p a{color:var(--blue);font-weight:600}
+.hero-code .eb-code code{font-size:30px;background:var(--sun);border:0;padding:12px 16px}
+@media (max-width:560px){.eb-bar p{font-size:15px}.eb-code code{font-size:22px}.hero-code .eb-code code{font-size:26px}}
 .cta-note{margin-top:14px;font-size:15.5px;color:#DDE5FF;max-width:520px;line-height:1.4}
 .cta-note b{color:#fff}
 .reg-card .dl{display:block}
@@ -645,6 +660,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </head>
 <body>
 
+<div class="eb-bar" role="region" aria-label="Early-bird code">
+  <div class="wrap">
+    <p>Early-bird until {{DEADLINE}}: <b>${{SAVE}} off</b> the term with code</p>
+    <span class="eb-code"><code>{{PROMO_CODE}}</code><button type="button" class="eb-copy" data-cta="copy-code-bar">Copy</button></span>
+  </div>
+</div>
+
 <header class="hero">
   <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
   <div class="wrap">
@@ -680,7 +702,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
             <span class="cc-btn">See the group</span>
           </a>
         </div>
-        <p class="cta-note">Use code <b>{{PROMO_CODE}}</b> by {{DEADLINE}} and the term is <b>${{PRICE_EARLY}}</b> instead of ${{PRICE_FULL}}. <a href="#price" data-cta="hero-price">Try the code</a></p>
+        <div class="hero-code"><p><b>Early-bird code</b> Use it by {{DEADLINE}}: the term is ${{PRICE_EARLY}} instead of ${{PRICE_FULL}}. <a href="#price" data-cta="hero-price">Try the code</a></p><span class="eb-code"><code>{{PROMO_CODE}}</code><button type="button" class="eb-copy" data-cta="copy-code-hero">Copy</button></span></div>
       </div>
       <figure class="hero-photo">
         <div class="frame">
@@ -1233,6 +1255,9 @@ document.getElementById('pzForm').addEventListener('submit',function(e){e.preven
  pMsg.className='promo-msg '+(ok?'good':'bad');showPrice(ok);if(ok){fP.value=CODE;promoHint()}track('cta',{id:ok?'promo-ok':'promo-miss'})});
 document.getElementById('pzCopy').addEventListener('click',function(){var b=this;function done(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1800)}
  pIn.value=CODE;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(CODE).then(done,done)}else{done()}});
+// big code buttons (top strip + hero): copy, and put the code into the price checker and the form
+document.querySelectorAll('.eb-copy').forEach(function(b){b.addEventListener('click',function(){function done(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1800)}
+ pIn.value=CODE;fP.value=CODE;promoHint();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(CODE).then(done,done)}else{done()}})});
 var FS='https://formsubmit.co/ajax/da6ea008092873b9244bb6517d1462b5',fsSent=false;
 var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn'),started=false;
 form.addEventListener('focusin',function(){if(!started){started=true;track('engage',{form:'start'})}});
