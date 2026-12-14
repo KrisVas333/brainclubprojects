@@ -42,7 +42,8 @@
   "website": "https://daystaracademy.org/",
   "address": "1550 S. State St., Chicago, IL 60605",
   "logo": "partners/daystar.svg",
-  "tone": "dark"
+  "tone": "dark",
+  "page": "daystaracademy"
  },
  {
   "slug": "st-patricia",

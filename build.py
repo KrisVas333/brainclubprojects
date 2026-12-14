@@ -19,8 +19,9 @@ def partner_blocks(slug):
     """Partner-schools map: this page's school first with a star, the others numbered."""
     rows, data, n = [], [], 0
     # "self_only": a place shown only on its own page (e.g. a community center, not a partner school)
-    for p in sorted([p for p in PARTNERS if not p.get("self_only") or p["slug"] == slug], key=lambda p: p["slug"] != slug):
-        me = p["slug"] == slug
+    own = lambda p: p["slug"] == slug or p.get("page") == slug  # "page": the page slug, when it differs from the map slug
+    for p in sorted([p for p in PARTNERS if not p.get("self_only") or own(p)], key=lambda p: not own(p)):
+        me = own(p)
         if me:
             badge = "★"
         else:
