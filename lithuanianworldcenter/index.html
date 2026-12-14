@@ -94,6 +94,32 @@ ul,ol{padding:0;list-style:none}
 .loc-hero.lh-copy{display:none}
 @media (max-width:420px){.loc-hero .lh-go{display:none}}
 @media (max-width:900px){.loc-hero.lh-side{display:none}.loc-hero.lh-copy{display:flex;margin:16px 0 0;max-width:520px;transform:none}.loc-hero b{font-size:18px}.price-hero.ph-side{display:none}.price-hero.ph-copy{display:block;margin:30px 0 0;max-width:520px;transform:none}.ph-new{font-size:60px}.ph-old{font-size:34px}}
+/* sibling discount: brother + sister icons, code siblings10, lively copy button (2026-12-14, Povilas) */
+.sib-card{position:relative;display:flex;align-items:center;gap:16px;width:100%;max-width:470px;margin:22px 0 0 auto;background:linear-gradient(135deg,#FFF6DC,#FFE4EF);color:var(--ink);border-radius:20px;padding:16px 18px;box-shadow:0 14px 30px rgba(10,20,70,.3);transform:rotate(1deg)}
+.sib-ico{flex:none;width:112px;height:auto}
+.sib-txt{min-width:0}
+.sib-lab{display:block;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#D6336C}
+.sib-txt b{display:block;font:700 20px/1.2 'Poppins',sans-serif;margin-top:2px}
+.sib-txt p{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.sib-btn{position:relative;overflow:hidden;margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;border:0;border-radius:999px;background:linear-gradient(100deg,#FF6B5B 0%,#FF4F9A 50%,#7B35B8 100%);background-size:200% 100%;color:#fff;font:700 16px/1.1 'Poppins',sans-serif;cursor:pointer;box-shadow:0 5px 0 #A3236A,0 12px 24px rgba(255,79,154,.38);transition:transform .15s,box-shadow .15s,background-position .5s}
+.sib-btn:hover{transform:translateY(-2px);background-position:100% 0}
+.sib-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #A3236A,0 6px 14px rgba(255,79,154,.3)}
+.sib-btn svg{flex:none;width:19px;height:19px;animation:sibbeat 1.6s ease-in-out infinite}
+.sib-btn code{font:700 15.5px ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.24);padding:3px 8px;border-radius:7px;margin-left:2px}
+.sib-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sibshine 3.4s ease-in-out infinite}
+@keyframes sibshine{0%,62%{left:-60%}100%{left:130%}}
+@keyframes sibbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+.sib-heart{position:absolute;pointer-events:none;z-index:5;color:#FF4F9A;font-size:20px;line-height:1;animation:sibpop .95s ease-out forwards}
+@keyframes sibpop{from{opacity:1;transform:translate(0,0) scale(.5)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.sib-btn::after,.sib-btn svg{animation:none}}
+.sib-card.sc-copy{display:none}
+@media (min-width:901px){.hero-grid .hero-copy{align-self:start}.hero-side .hero-photo{width:100%;max-width:420px;margin:auto 0 0 auto}}
+.promo.sib-promo{margin-top:18px;border-color:#FF4F9A;display:flex;align-items:center;gap:16px}
+.sib-promo .sib-ico{width:96px}
+.sib-promo .promo-h{margin:0}
+.sib-note{margin:8px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+@media (max-width:900px){.sib-card.sc-side{display:none}.sib-card.sc-copy{display:flex;margin:16px 0 0;max-width:520px;transform:none}}
+@media (max-width:420px){.sib-card,.sib-promo{flex-direction:column;align-items:flex-start;gap:10px}.sib-ico{width:96px}}
 /* early-bird code: strip on top of the page + big box in the hero (2026-12-11, Povilas) */
 .eb-bar{background:var(--sun);color:var(--ink);border-bottom:3px solid var(--sun-deep)}
 .eb-bar .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;padding-top:10px;padding-bottom:10px;text-align:center}
@@ -705,6 +731,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <h1>Robotics, Minecraft and VR clubs, <span class="hl">only 14 kids per group</span></h1>
         <p class="where" style="margin:14px 0 0;font-weight:400">After-school clubs for Pre-K to Grade 6. World Crafters is our club in Minecraft Education.</p>
         <div class="price-hero ph-copy"><span class="ph-save">Save $50</span><p class="ph-lab">10-week session, one club</p><p class="ph-row"><s class="ph-old"><span class="ph-sr">Regular price </span>$350</s><span class="ph-new"><span class="ph-sr">Early-bird price </span>$300</span></p><p class="ph-note">with the early-bird code <span class="code-pill">earlybird50</span>, until <b>December 22</b></p></div>
+        <div class="sib-card sc-copy"><svg class="sib-ico" viewBox="0 0 140 96" aria-hidden="true"><path d="M72 26C63 19 62 10 67.5 9c2.5-.4 4 1.5 4.5 3 .5-1.5 2-3.4 4.5-3C82 10 81 19 72 26z" fill="#FF4F9A"/><path d="M16 96c0-26 12-34 28-34s28 8 28 34z" fill="#3D5BD9"/><circle cx="44" cy="80" r="5" fill="#FFC93C"/><rect x="39" y="52" width="10" height="12" rx="3" fill="#E8A877"/><circle cx="23" cy="38" r="5" fill="#E8A877"/><circle cx="65" cy="38" r="5" fill="#E8A877"/><circle cx="44" cy="36" r="21" fill="#F2B98B"/><path d="M23 33c-1-15 9-21 21-21 13 0 22 7 21 21-5-6-11-9-19-8-8-3-16 0-23 8z" fill="#4A2C1A"/><path d="M42 13c2-7 8-8 11-5-4 1-6 3-7 6z" fill="#4A2C1A"/><circle cx="37" cy="39" r="2.6" fill="#14203A"/><circle cx="51" cy="39" r="2.6" fill="#14203A"/><path d="M37 46q7 6 14 0" fill="none" stroke="#14203A" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="45" r="3.2" fill="#FF8A7A" opacity=".55"/><circle cx="57" cy="45" r="3.2" fill="#FF8A7A" opacity=".55"/><circle cx="80" cy="42" r="8" fill="#6B3A1F"/><circle cx="120" cy="42" r="8" fill="#6B3A1F"/><path d="M76 96c0-22 10-30 24-30s24 8 24 30z" fill="#FF6B5B"/><circle cx="100" cy="84" r="4" fill="#FFE08A"/><rect x="95" y="58" width="10" height="10" rx="3" fill="#E8A877"/><circle cx="100" cy="44" r="18" fill="#F2B98B"/><path d="M82 43c-1-13 7-19 18-19s19 6 18 19c-4-7-10-10-18-9-7-1-14 2-18 9z" fill="#6B3A1F"/><circle cx="85" cy="37" r="3" fill="#FFC93C"/><circle cx="115" cy="37" r="3" fill="#FFC93C"/><circle cx="94" cy="46" r="2.4" fill="#14203A"/><circle cx="106" cy="46" r="2.4" fill="#14203A"/><path d="M94 52q6 5 12 0" fill="none" stroke="#14203A" stroke-width="2.4" stroke-linecap="round"/><circle cx="89" cy="51" r="3" fill="#FF8A7A" opacity=".55"/><circle cx="111" cy="51" r="3" fill="#FF8A7A" opacity=".55"/></svg><div class="sib-txt"><span class="sib-lab">Sibling discount</span><b>Brothers and sisters save 10%</b><p>The second and third child get 10% off, in any group. Use code <span class="code-pill">siblings10</span> at checkout.</p><button type="button" class="sib-btn" data-cta="sib-hero-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 15 2 10.5 4.2 7.2 6 4.6 9.8 4.8 12 7.6c2.2-2.8 6-3 7.8-.4C22 10.5 20 15 12 21z" fill="#fff"/></svg><span class="sib-btn-t">Copy code <code>siblings10</code></span></button></div></div>
         <a class="loc-hero lh-copy" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lithuanian+World+Center%2C+14911+127th+St%2C+Lemont%2C+IL+60439" target="_blank" rel="noopener" data-cta="hero-location-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#FFC93C"/><circle cx="12" cy="9" r="2.8" fill="#3B3FC0"/></svg><span class="lh-txt"><span class="lh-lab">Location</span><b>Lithuanian World Center, Lemont</b><small>14911 127th St, Lemont, IL 60439</small></span><span class="lh-go">Directions</span></a>
         <dl class="facts f3">
           <div class="c2"><dt>Who</dt><dd>Pre-K to Grade 6</dd></div>
@@ -732,6 +759,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </div>
       <div class="hero-side">
         <div class="price-hero ph-side"><span class="ph-save">Save $50</span><p class="ph-lab">10-week session, one club</p><p class="ph-row"><s class="ph-old"><span class="ph-sr">Regular price </span>$350</s><span class="ph-new"><span class="ph-sr">Early-bird price </span>$300</span></p><p class="ph-note">with the early-bird code <span class="code-pill">earlybird50</span>, until <b>December 22</b></p></div>
+        <div class="sib-card sc-side"><svg class="sib-ico" viewBox="0 0 140 96" aria-hidden="true"><path d="M72 26C63 19 62 10 67.5 9c2.5-.4 4 1.5 4.5 3 .5-1.5 2-3.4 4.5-3C82 10 81 19 72 26z" fill="#FF4F9A"/><path d="M16 96c0-26 12-34 28-34s28 8 28 34z" fill="#3D5BD9"/><circle cx="44" cy="80" r="5" fill="#FFC93C"/><rect x="39" y="52" width="10" height="12" rx="3" fill="#E8A877"/><circle cx="23" cy="38" r="5" fill="#E8A877"/><circle cx="65" cy="38" r="5" fill="#E8A877"/><circle cx="44" cy="36" r="21" fill="#F2B98B"/><path d="M23 33c-1-15 9-21 21-21 13 0 22 7 21 21-5-6-11-9-19-8-8-3-16 0-23 8z" fill="#4A2C1A"/><path d="M42 13c2-7 8-8 11-5-4 1-6 3-7 6z" fill="#4A2C1A"/><circle cx="37" cy="39" r="2.6" fill="#14203A"/><circle cx="51" cy="39" r="2.6" fill="#14203A"/><path d="M37 46q7 6 14 0" fill="none" stroke="#14203A" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="45" r="3.2" fill="#FF8A7A" opacity=".55"/><circle cx="57" cy="45" r="3.2" fill="#FF8A7A" opacity=".55"/><circle cx="80" cy="42" r="8" fill="#6B3A1F"/><circle cx="120" cy="42" r="8" fill="#6B3A1F"/><path d="M76 96c0-22 10-30 24-30s24 8 24 30z" fill="#FF6B5B"/><circle cx="100" cy="84" r="4" fill="#FFE08A"/><rect x="95" y="58" width="10" height="10" rx="3" fill="#E8A877"/><circle cx="100" cy="44" r="18" fill="#F2B98B"/><path d="M82 43c-1-13 7-19 18-19s19 6 18 19c-4-7-10-10-18-9-7-1-14 2-18 9z" fill="#6B3A1F"/><circle cx="85" cy="37" r="3" fill="#FFC93C"/><circle cx="115" cy="37" r="3" fill="#FFC93C"/><circle cx="94" cy="46" r="2.4" fill="#14203A"/><circle cx="106" cy="46" r="2.4" fill="#14203A"/><path d="M94 52q6 5 12 0" fill="none" stroke="#14203A" stroke-width="2.4" stroke-linecap="round"/><circle cx="89" cy="51" r="3" fill="#FF8A7A" opacity=".55"/><circle cx="111" cy="51" r="3" fill="#FF8A7A" opacity=".55"/></svg><div class="sib-txt"><span class="sib-lab">Sibling discount</span><b>Brothers and sisters save 10%</b><p>The second and third child get 10% off, in any group. Use code <span class="code-pill">siblings10</span> at checkout.</p><button type="button" class="sib-btn" data-cta="sib-hero-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 15 2 10.5 4.2 7.2 6 4.6 9.8 4.8 12 7.6c2.2-2.8 6-3 7.8-.4C22 10.5 20 15 12 21z" fill="#fff"/></svg><span class="sib-btn-t">Copy code <code>siblings10</code></span></button></div></div>
         <a class="loc-hero lh-side" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lithuanian+World+Center%2C+14911+127th+St%2C+Lemont%2C+IL+60439" target="_blank" rel="noopener" data-cta="hero-location-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#FFC93C"/><circle cx="12" cy="9" r="2.8" fill="#3B3FC0"/></svg><span class="lh-txt"><span class="lh-lab">Location</span><b>Lithuanian World Center, Lemont</b><small>14911 127th St, Lemont, IL 60439</small></span><span class="lh-go">Directions</span></a>
       <figure class="hero-photo">
         <div class="frame">
@@ -1059,17 +1087,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <p id="pzMsg" class="promo-msg" aria-live="polite"></p>
         </form>
       </div>
+      <div class="promo sib-promo"><svg class="sib-ico" viewBox="0 0 140 96" aria-hidden="true"><path d="M72 26C63 19 62 10 67.5 9c2.5-.4 4 1.5 4.5 3 .5-1.5 2-3.4 4.5-3C82 10 81 19 72 26z" fill="#FF4F9A"/><path d="M16 96c0-26 12-34 28-34s28 8 28 34z" fill="#3D5BD9"/><circle cx="44" cy="80" r="5" fill="#FFC93C"/><rect x="39" y="52" width="10" height="12" rx="3" fill="#E8A877"/><circle cx="23" cy="38" r="5" fill="#E8A877"/><circle cx="65" cy="38" r="5" fill="#E8A877"/><circle cx="44" cy="36" r="21" fill="#F2B98B"/><path d="M23 33c-1-15 9-21 21-21 13 0 22 7 21 21-5-6-11-9-19-8-8-3-16 0-23 8z" fill="#4A2C1A"/><path d="M42 13c2-7 8-8 11-5-4 1-6 3-7 6z" fill="#4A2C1A"/><circle cx="37" cy="39" r="2.6" fill="#14203A"/><circle cx="51" cy="39" r="2.6" fill="#14203A"/><path d="M37 46q7 6 14 0" fill="none" stroke="#14203A" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="45" r="3.2" fill="#FF8A7A" opacity=".55"/><circle cx="57" cy="45" r="3.2" fill="#FF8A7A" opacity=".55"/><circle cx="80" cy="42" r="8" fill="#6B3A1F"/><circle cx="120" cy="42" r="8" fill="#6B3A1F"/><path d="M76 96c0-22 10-30 24-30s24 8 24 30z" fill="#FF6B5B"/><circle cx="100" cy="84" r="4" fill="#FFE08A"/><rect x="95" y="58" width="10" height="10" rx="3" fill="#E8A877"/><circle cx="100" cy="44" r="18" fill="#F2B98B"/><path d="M82 43c-1-13 7-19 18-19s19 6 18 19c-4-7-10-10-18-9-7-1-14 2-18 9z" fill="#6B3A1F"/><circle cx="85" cy="37" r="3" fill="#FFC93C"/><circle cx="115" cy="37" r="3" fill="#FFC93C"/><circle cx="94" cy="46" r="2.4" fill="#14203A"/><circle cx="106" cy="46" r="2.4" fill="#14203A"/><path d="M94 52q6 5 12 0" fill="none" stroke="#14203A" stroke-width="2.4" stroke-linecap="round"/><circle cx="89" cy="51" r="3" fill="#FF8A7A" opacity=".55"/><circle cx="111" cy="51" r="3" fill="#FF8A7A" opacity=".55"/></svg><div><p class="promo-h">Brothers and sisters: <b>10% off</b> for the second and third child, in any group</p><button type="button" class="sib-btn" data-cta="sib-price"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 15 2 10.5 4.2 7.2 6 4.6 9.8 4.8 12 7.6c2.2-2.8 6-3 7.8-.4C22 10.5 20 15 12 21z" fill="#fff"/></svg><span class="sib-btn-t">Copy code <code>siblings10</code></span></button></div></div>
       <div class="lines">
         <div><span>Term of 10 classes, one club</span><b>$350</b></div>
         <div><span>Per class</span><b>$35</b></div>
         <div><span>With code earlybird50, until December 22</span><b>$300 ($30 per class)</b></div>
+        <div><span>Second and third child, code siblings10</span><b>10% off</b></div>
       </div>
     </div>
     <div class="how">
       <h3>How registration works</h3>
       <p>Pick a group, leave your details, and Paul takes it from there. No payment today.</p>
       <ol>
-        <li><span>1</span><div><b>Press Register on your group</b><em>The short form opens with the group ticked. It takes about a minute. Add the code earlybird50 for $50 off.</em></div></li>
+        <li><span>1</span><div><b>Press Register on your group</b><em>The short form opens with the group ticked. It takes about a minute. Add the code earlybird50 for $50 off, and siblings10 for a brother or sister.</em></div></li>
         <li><span>2</span><div><b>Paul confirms by email</b><em>Your child's group, the start date and how to pay.</em></div></li>
         <li><span>3</span><div><b>See you in January</b><em>At the Lithuanian World Center, 14911 127th St, Lemont.</em></div></li>
       </ol>
@@ -1117,9 +1147,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           </div>
           <div class="hint" id="clubHint" aria-live="polite"></div>
           <div class="err">Please pick a group, or choose "Not sure yet".</div></fieldset>
-        <div class="field"><label for="f-promo">Early-bird code <span class="opt-l">(optional)</span></label>
-          <input type="text" id="f-promo" name="promo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="earlybird50">
-          <div class="hint" id="promoHint" aria-live="polite"></div></div>
+        <div class="field"><label for="f-promo">Discount code <span class="opt-l">(optional)</span></label>
+          <input type="text" id="f-promo" name="promo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="earlybird50 or siblings10">
+          <div class="hint" id="promoHint" aria-live="polite"></div>
+          <p class="sib-note">Registering a brother or sister too? Choose the number of children below: we add siblings10 for you, and the second and third child get 10% off.</p></div>
         <div class="field"><label for="f-kids">How many children?</label>
           <select id="f-kids" name="children"><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></div>
         <div class="field"><label for="f-note">Anything we should know? <span class="opt-l">(optional)</span></label>
@@ -1282,20 +1313,39 @@ document.querySelectorAll('a[data-go]').forEach(function(a){a.addEventListener('
  document.getElementById('groups').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})})});
 // early-bird code: try it, see the price, copy it
 var CODE='earlybird50',FULL=350,EARLY=300,pIn=document.getElementById('pzIn'),pMsg=document.getElementById('pzMsg'),pNow=document.getElementById('pzNow'),pTag=document.getElementById('pzTag'),pSmall=document.getElementById('pzSmall'),fP=document.getElementById('f-promo'),pHint=document.getElementById('promoHint'),pAnim=null;
-function okCode(v){return String(v||'').trim().toLowerCase()===CODE.toLowerCase()}
-function showPrice(on){var to=on?EARLY:FULL,from=+pNow.textContent;clearInterval(pAnim);pTag.classList.toggle('on',on);
- pSmall.textContent=on?'with code '+CODE+', for the full term of 10 classes. That is $30 per class.':'per club, for the full term of 10 classes. That is $35 per class.';
+var SIB='siblings10',SIBP=315;
+function codesIn(v){return String(v||'').toLowerCase().split(/[\s,;+&]+/).filter(Boolean)}
+function has(v,c){return codesIn(v).indexOf(c.toLowerCase())>-1}
+function okCode(v){return has(v,CODE)||has(v,SIB)}
+function addCode(c){var cs=codesIn(fP.value);if(cs.indexOf(c.toLowerCase())<0)cs.push(c);fP.value=cs.join(' ');promoHint()}
+var SM_FULL='per club, for the full term of 10 classes. That is $35 per class.',SM_EARLY='with code '+CODE+', for the full term of 10 classes. That is $30 per class.',SM_SIB='with code '+SIB+', for a second or third child, for the full term of 10 classes.';
+function showPrice(to,small,on){var from=+pNow.textContent;clearInterval(pAnim);pTag.classList.toggle('on',on);pSmall.textContent=small;
  if(RM||from===to){pNow.textContent=to;return}var step=from>to?-2:2;pAnim=setInterval(function(){from+=step;if((step<0&&from<=to)||(step>0&&from>=to)){from=to;clearInterval(pAnim)}pNow.textContent=from},16)}
-function promoHint(){var v=fP.value.trim();pHint.textContent=!v?'':(okCode(v)?'✓ Code applied: $50 off, $300 for the term.':CONTACT+' will check this code when confirming.');pHint.className='hint'+(v&&okCode(v)?' good':'')}
+function promoHint(){var v=fP.value.trim(),e=has(v,CODE),s=has(v,SIB),m='';
+ if(v){m=e&&s?'✓ Both codes noted: early-bird and sibling discount. '+CONTACT+' confirms the final price.':e?'✓ Code applied: $50 off, $300 for the term.':s?'✓ Sibling code applied: 10% off for the second and third child ($315 each instead of $350).':CONTACT+' will check this code when confirming.'}
+ pHint.textContent=m;pHint.className='hint'+(e||s?' good':'')}
 fP.addEventListener('input',promoHint);
-document.getElementById('pzForm').addEventListener('submit',function(e){e.preventDefault();var ok=okCode(pIn.value);
- pMsg.textContent=ok?'Code applied: you save $50. We added it to the registration form for you.':(pIn.value.trim()?'That code does not match. Try '+CODE+'.':'Type the code first, or press Copy.');
- pMsg.className='promo-msg '+(ok?'good':'bad');showPrice(ok);if(ok){fP.value=CODE;promoHint()}track('cta',{id:ok?'promo-ok':'promo-miss'})});
-document.getElementById('pzCopy').addEventListener('click',function(){var b=this;function done(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1800)}
- pIn.value=CODE;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(CODE).then(done,done)}else{done()}});
+var fKids=document.getElementById('f-kids'),sibAuto=false;
+fKids.addEventListener('change',function(){var n=parseInt(fKids.value,10)||1;
+ if(n>=2&&!has(fP.value,SIB)){addCode(SIB);sibAuto=true;track('cta',{id:'sib-auto'})}
+ else if(n<2&&sibAuto){fP.value=codesIn(fP.value).filter(function(c){return c!==SIB.toLowerCase()}).join(' ');sibAuto=false;promoHint()}});
+document.getElementById('pzForm').addEventListener('submit',function(e){e.preventDefault();var v=pIn.value,eb=has(v,CODE),sb=has(v,SIB),m,id;
+ if(eb&&sb){m='Both codes work. We added them to the registration form, and '+CONTACT+' confirms the final price for your second child.';showPrice(EARLY,SM_EARLY,true);addCode(CODE);addCode(SIB);id='promo-both'}
+ else if(eb){m='Code applied: you save $50. We added it to the registration form for you.';showPrice(EARLY,SM_EARLY,true);addCode(CODE);id='promo-ok'}
+ else if(sb){m='Sibling code applied: 10% off for a second or third child. We added it to the registration form for you.';showPrice(SIBP,SM_SIB,true);addCode(SIB);id='promo-sib'}
+ else{m=v.trim()?'That code does not match. Try '+CODE+' or '+SIB+'.':'Type the code first, or press Copy.';showPrice(FULL,SM_FULL,false);id='promo-miss'}
+ pMsg.textContent=m;pMsg.className='promo-msg '+(id==='promo-miss'?'bad':'good');track('cta',{id:id})});
+function copyText(c,done){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(done,done)}else{done()}}
+document.getElementById('pzCopy').addEventListener('click',function(){var b=this;pIn.value=CODE;copyText(CODE,function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1800)})});
 // big code buttons (top strip + hero): copy, and put the code into the price checker and the form
-document.querySelectorAll('.eb-copy').forEach(function(b){b.addEventListener('click',function(){function done(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1800)}
- pIn.value=CODE;fP.value=CODE;promoHint();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(CODE).then(done,done)}else{done()}})});
+document.querySelectorAll('.eb-copy').forEach(function(b){b.addEventListener('click',function(){pIn.value=CODE;addCode(CODE);copyText(CODE,function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1800)})})});
+// sibling buttons: copy siblings10, add it to the form, little heart burst
+document.querySelectorAll('.sib-btn').forEach(function(b){var t=b.querySelector('.sib-btn-t'),orig=t.innerHTML;b.addEventListener('click',function(){addCode(SIB);
+ copyText(SIB,function(){t.textContent='Copied ✓ Added to the form';setTimeout(function(){t.innerHTML=orig},2200)});
+ if(RM)return;var host=b.offsetParent||b.parentNode,x=b.offsetLeft+b.offsetWidth/2,y=b.offsetTop+b.offsetHeight/2;
+ for(var i=0;i<8;i++){var h=document.createElement('span');h.className='sib-heart';h.textContent='\u2665';var a=Math.PI*2*i/8+Math.random()*.5,d=46+Math.random()*30;
+  h.style.left=(x-8)+'px';h.style.top=(y-10)+'px';h.style.setProperty('--x',Math.round(Math.cos(a)*d)+'px');h.style.setProperty('--y',Math.round(Math.sin(a)*d-18)+'px');if(i%3===1)h.style.color='#FFC93C';
+  host.appendChild(h);setTimeout(function(n){return function(){n.remove()}}(h),1000)}})});
 var FS='https://formsubmit.co/ajax/da6ea008092873b9244bb6517d1462b5',fsSent=false;
 var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn'),started=false;
 form.addEventListener('focusin',function(){if(!started){started=true;track('engage',{form:'start'})}});
