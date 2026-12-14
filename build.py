@@ -37,6 +37,19 @@ def partner_blocks(slug):
         data.append({"slug": p["slug"], "name": p["name"], "area": p["area"], "lat": p["lat"], "lon": p["lon"],
                      "logo": logo, "tone": tone, "badge": badge, "me": me})
     return "\n      ".join(rows), json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+def location_card(slug, cls, label=None):
+    """Location card (Povilas, 2026-12-14): name + street address from partners.json, opens Google Maps directions.
+    cls: lh-inline (in the hero text) · lh-copy / lh-side (LWC: phone / desktop copy under the price card)."""
+    import urllib.parse
+    p = next((p for p in PARTNERS if p["slug"] == slug), None)
+    if not p or not p.get("address"):
+        sys.exit("%s: partners.json needs an entry with \"address\" for the location card" % slug)
+    name = label or p["name"]
+    dest = urllib.parse.quote_plus(p["name"] + ", " + p["address"])
+    return ('<a class="loc-hero %s" href="https://www.google.com/maps/dir/?api=1&amp;destination=%s" target="_blank" rel="noopener" data-cta="hero-location-%s">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#FFC93C"/><circle cx="12" cy="9" r="2.8" fill="#3B3FC0"/></svg>'
+            '<span class="lh-txt"><span class="lh-lab">Location</span><b>%s</b><small>%s</small></span>'
+            '<span class="lh-go">Directions</span></a>') % (cls, dest, cls[3:], _h.escape(name), _h.escape(p["address"]))
 for slug, school in cfg.items():
     if not re.fullmatch(r"[a-z0-9-]{2,60}", slug):
         sys.exit("bad slug: %s" % slug)
@@ -49,6 +62,9 @@ for slug, school in cfg.items():
         print("built %s/%s/ -> %s" % (slug, key, g["to"][:60]))
     v = {**defaults, **school, "SLUG": slug}
     v["PARTNER_LIST"], v["PARTNER_DATA"] = partner_blocks(slug)
+    lab = v.pop("LOCATION_LABEL", None)
+    for c in ("inline", "copy", "side"):
+        v["LOCATION_CARD_" + c.upper()] = location_card(slug, "lh-" + c, lab)
     # optional per-entry keys: _template (draft layouts), _form_school (a preview that saves under the real school)
     tpl = (root / v.pop("_template", "template.html")).read_text(encoding="utf-8")
     logo = v.pop("SCHOOL_LOGO_FILE", "")

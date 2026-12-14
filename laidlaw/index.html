@@ -545,6 +545,16 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-wi
   .sm-logo{width:74px;height:50px}.sm-logo img{max-width:64px;max-height:38px}
   .sm-txt b{font-size:14.5px}
 }
+.loc-hero{display:flex;align-items:center;gap:14px;width:100%;max-width:520px;margin:22px 0 0;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.45);border-radius:18px;padding:14px 18px;color:#fff;text-decoration:none}
+.loc-hero svg{flex:none;width:34px;height:34px}
+.loc-hero .lh-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.loc-hero .lh-lab{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sun)}
+.loc-hero b{font:700 20px/1.2 'Poppins',sans-serif}
+.loc-hero small{font-size:15px;color:#DCE3FA}
+.loc-hero .lh-go{margin-left:auto;flex:none;background:var(--sun);color:var(--ink);font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.loc-hero:hover b{text-decoration:underline}
+@media (max-width:900px){.loc-hero b{font-size:18px}}
+@media (max-width:420px){.loc-hero .lh-go{display:none}}
 </style>
 <link rel="stylesheet" href="../assets/vendor/leaflet.css">
 <!-- neuron-publish:tracking -->
@@ -588,6 +598,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <p class="where">John Laidlaw Elementary School, Western Springs, IL</p>
         <h1>Robotics and World Crafters clubs, <span class="hl">right after the last bell</span></h1>
         <p class="where" style="margin:14px 0 0;font-weight:400">World Crafters is our club in Minecraft Education.</p>
+        <a class="loc-hero lh-inline" href="https://www.google.com/maps/dir/?api=1&amp;destination=John+Laidlaw+Elementary+School%2C+4072+Forest+Ave%2C+Western+Springs%2C+IL+60558" target="_blank" rel="noopener" data-cta="hero-location-inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#FFC93C"/><circle cx="12" cy="9" r="2.8" fill="#3B3FC0"/></svg><span class="lh-txt"><span class="lh-lab">Location</span><b>John Laidlaw Elementary School</b><small>4072 Forest Ave, Western Springs, IL 60558</small></span><span class="lh-go">Directions</span></a>
         <dl class="facts f3">
           <div class="c2"><dt>Who</dt><dd>Grades 1 to 5</dd></div>
           <div class="c3"><dt>Term</dt><dd>10 classes</dd></div>

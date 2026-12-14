@@ -72,6 +72,7 @@
   "lithuanianworldcenter": {
     "_template": "template-lwc.html",
     "SCHOOL": "Lithuanian World Center",
+    "LOCATION_LABEL": "Lithuanian World Center, Lemont",
     "SCHOOL_SHORT": "the Lithuanian World Center",
     "CITY": "Lemont, IL",
     "DEADLINE": "December 22",
