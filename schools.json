@@ -92,7 +92,25 @@
     "GRADES_ALL": "Pre-K to 6",
     "GRADES_ROBOTICS": "1 to 4",
     "GRADES_CRAFT": "1 to 6",
-    "GRADE_OPTIONS": "<option>Pre-K</option><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>"
+    "GRADE_OPTIONS": "<option>Pre-K</option><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>",
+    "_go": {
+      "rb-prek": {
+        "label": "Robot Builders, Pre-K, Wednesdays",
+        "to": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/b2ffc307-000b-4e5a-a2cf-eae58186ace2"
+      },
+      "rb-wed": {
+        "label": "Robot Builders, Grades 1 to 4, Wednesdays",
+        "to": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/a3fb84a1-814f-4e05-8489-3ca43cc94d70"
+      },
+      "rb-thu": {
+        "label": "Robot Builders, Grades 1 to 4, Thursdays",
+        "to": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/0c826913-b593-45da-a745-f2229f3a0862"
+      },
+      "wc-thu": {
+        "label": "World Crafters, Thursdays",
+        "to": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/f55e5f6b-b478-4236-ba0e-d9a77fb3376e"
+      }
+    }
   },
   "daystaracademy": {
     "_template": "template-daystar.html",
