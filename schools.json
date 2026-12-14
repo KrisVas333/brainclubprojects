@@ -91,7 +91,7 @@
     "PRICE_SIB": "270",
     "GRADES_ALL": "Pre-K to 6",
     "GRADES_ROBOTICS": "1 to 4",
-    "GRADES_CRAFT": "1 to 6",
+    "GRADES_CRAFT": "3 to 6",
     "GRADE_OPTIONS": "<option>Pre-K</option><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>",
     "_go": {
       "rb-prek": {
