@@ -70,6 +70,20 @@ ul,ol{padding:0;list-style:none}
 .cc-when{font-weight:600;font-size:16px;line-height:1.3}
 .cc-btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 12px;border-radius:12px;background:var(--sun);font:700 16.5px/1.15 'Poppins',sans-serif;text-align:center;box-shadow:0 4px 0 var(--sun-deep)}
 .cc:hover .cc-btn{box-shadow:0 5px 0 var(--sun-deep)}
+/* price card top right of the hero: regular price crossed out, early-bird price big (2026-12-14, Povilas) */
+.hero-side{align-self:stretch;display:flex;flex-direction:column;min-width:0}
+.hero-side .hero-photo{margin:auto 0}
+.price-hero{position:relative;width:100%;max-width:470px;margin:0 0 0 auto;background:#fff;color:var(--ink);border:4px solid var(--sun);border-radius:22px;padding:20px 24px 18px;box-shadow:0 16px 36px rgba(10,20,70,.35);transform:rotate(-1.5deg)}
+.ph-lab{margin:0;font-size:13.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.ph-row{margin:6px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px}
+.ph-old{font:700 40px/1 'Poppins',sans-serif;color:#8A93AB;text-decoration:line-through;text-decoration-color:#E5484D;text-decoration-thickness:4px}
+.ph-new{font:800 74px/1 'Poppins',sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.ph-note{margin:10px 0 0;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.ph-note b{color:var(--ink)}
+.ph-save{position:absolute;top:-16px;right:20px;background:#FF6B5B;color:#fff;font-weight:700;font-size:15px;line-height:1;padding:8px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(10,20,70,.3);transform:rotate(5deg)}
+.ph-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.price-hero.ph-copy{display:none}
+@media (max-width:900px){.price-hero.ph-side{display:none}.price-hero.ph-copy{display:block;margin:30px 0 0;max-width:520px;transform:none}.ph-new{font-size:60px}.ph-old{font-size:34px}}
 /* early-bird code: strip on top of the page + big box in the hero (2026-12-11, Povilas) */
 .eb-bar{background:var(--sun);color:var(--ink);border-bottom:3px solid var(--sun-deep)}
 .eb-bar .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;padding-top:10px;padding-bottom:10px;text-align:center}
@@ -680,6 +694,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <p class="where">{{SCHOOL}}, {{CITY}}</p>
         <h1>Robotics, Minecraft and VR clubs, <span class="hl">only 14 kids per group</span></h1>
         <p class="where" style="margin:14px 0 0;font-weight:400">After-school clubs for Pre-K to Grade 6. World Crafters is our club in Minecraft Education.</p>
+        <div class="price-hero ph-copy"><span class="ph-save">Save ${{SAVE}}</span><p class="ph-lab">{{WEEKS}}-week session, one club</p><p class="ph-row"><s class="ph-old"><span class="ph-sr">Regular price </span>${{PRICE_FULL}}</s><span class="ph-new"><span class="ph-sr">Early-bird price </span>${{PRICE_EARLY}}</span></p><p class="ph-note">with the early-bird code <span class="code-pill">{{PROMO_CODE}}</span>, until <b>{{DEADLINE}}</b></p></div>
         <dl class="facts f3">
           <div class="c2"><dt>Who</dt><dd>Pre-K to Grade 6</dd></div>
           <div class="c3"><dt>Term</dt><dd>{{WEEKS}} classes, ${{PRICE_FULL}}</dd></div>
@@ -704,6 +719,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         </div>
         <div class="hero-code"><p><b>Early-bird code</b> Use it by {{DEADLINE}}: the term is ${{PRICE_EARLY}} instead of ${{PRICE_FULL}}. <a href="#price" data-cta="hero-price">Try the code</a></p><span class="eb-code"><code>{{PROMO_CODE}}</code><button type="button" class="eb-copy" data-cta="copy-code-hero">Copy</button></span></div>
       </div>
+      <div class="hero-side">
+        <div class="price-hero ph-side"><span class="ph-save">Save ${{SAVE}}</span><p class="ph-lab">{{WEEKS}}-week session, one club</p><p class="ph-row"><s class="ph-old"><span class="ph-sr">Regular price </span>${{PRICE_FULL}}</s><span class="ph-new"><span class="ph-sr">Early-bird price </span>${{PRICE_EARLY}}</span></p><p class="ph-note">with the early-bird code <span class="code-pill">{{PROMO_CODE}}</span>, until <b>{{DEADLINE}}</b></p></div>
       <figure class="hero-photo">
         <div class="frame">
           <img src="../assets/chi-hero.jpg" alt="Two children on a classroom rug building a wheeled LEGO robot, following the build steps on an iPad" width="800" height="900" fetchpriority="high">
@@ -719,6 +736,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <svg class="toy t-code" viewBox="0 0 130 96"><rect x="3" y="3" width="124" height="90" rx="14" fill="#fff"/><circle cx="18" cy="17" r="4.5" fill="#FF6B5B"/><circle cx="31" cy="17" r="4.5" fill="#FFC93C"/><circle cx="44" cy="17" r="4.5" fill="#2BB673"/><rect x="16" y="36" width="44" height="8" rx="4" fill="#6A4BD8"/><rect x="66" y="36" width="34" height="8" rx="4" fill="#8FB2FF"/><rect x="28" y="52" width="58" height="8" rx="4" fill="#3D5BD9"/><rect x="28" y="68" width="30" height="8" rx="4" fill="#2BB673"/><rect x="64" y="68" width="22" height="8" rx="4" fill="#FFC93C"/></svg>
         </span>
       </figure>
+      </div>
     </div>
   </div>
 </header>
