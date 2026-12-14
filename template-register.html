@@ -617,6 +617,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           </a>
         </div>
         <div class="code-box hero-code needs-code"><p><b>Early-bird code</b> Enter it at checkout by {{DEADLINE}} to pay ${{PRICE_EARLY}} instead of ${{PRICE_FULL}}.</p><span class="code-chip"><code>{{EARLY_CODE}}</code><button type="button" class="copy-code" data-code="{{EARLY_CODE}}" data-cta="copy-code-top">Copy</button></span></div>
+        {{SIBLING_CARD_INLINE}}
       </div>
       <figure class="hero-photo">
         <div class="frame">
@@ -853,6 +854,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <div><span>Regular price, term of {{WEEKS}} classes</span><b>${{PRICE_FULL}}</b></div>
         <div><span>Per class</span><b>only ${{PRICE_CLASS_EARLY}} early-bird, ${{PRICE_CLASS}} regular</b></div>
         <div><span>Early-bird saving</span><b>${{SAVE}}</b></div>
+        <div><span>Sibling discount, second and third child</span><b>{{SIB_PCT}}% off, code {{SIB_CODE}}</b></div>
       </div>
       <div class="code-box needs-code"><p><b>Early-bird code</b> Enter it at checkout by {{DEADLINE}} to pay ${{PRICE_EARLY}} instead of ${{PRICE_FULL}}.</p><span class="code-chip needs-code"><code>{{EARLY_CODE}}</code><button type="button" class="copy-code" data-code="{{EARLY_CODE}}" data-cta="copy-code">Copy</button></span></div>
       <p class="fine" id="guarantee"><b>* Term commitment and our First-Class Guarantee.</b> Enrollment is for the full term; classes are not sold one by one, and term fees are non-refundable. The one exception: if the club is not the right fit after your child's first class, email <a href="mailto:{{CONTACT_EMAIL}}" data-cta="refund-mail">{{CONTACT_EMAIL}}</a> before the second class and we will refund the full amount.</p>
@@ -1117,5 +1119,6 @@ function start(){if(started||!window.L)return;started=true;el.innerHTML='';
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();start()}},{rootMargin:'600px 0px'});io.observe(el)}else start();
 })();
 </script>
+{{SIBLING_KIT}}
 </body>
 </html>

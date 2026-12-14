@@ -548,6 +548,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <a class="btn" href="#join" data-cta="hero">Join the waiting list</a>
           <p><b>Free, no commitment.</b> Waiting-list families save ${{SAVE}} when registration opens.</p>
         </div>
+        {{SIBLING_CARD_INLINE}}
       </div>
       <figure class="hero-photo">
         <div class="frame">
@@ -783,6 +784,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <div><span>Regular price, {{WEEKS}}-week session</span><b>${{PRICE_FULL}}</b></div>
         <div><span>That is, per class</span><b>$35 early-bird, ${{PRICE_CLASS}} regular</b></div>
         <div><span>Early-bird saving</span><b>${{SAVE}}</b></div>
+        <div><span>Sibling discount, second and third child</span><b>{{SIB_PCT}}% off, code {{SIB_CODE}}</b></div>
       </div>
     </div>
     <div class="how">
@@ -1018,5 +1020,6 @@ function start(){if(started||!window.L)return;started=true;el.innerHTML='';
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();start()}},{rootMargin:'600px 0px'});io.observe(el)}else start();
 })();
 </script>
+{{SIBLING_KIT}}
 </body>
 </html>

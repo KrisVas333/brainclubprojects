@@ -19,7 +19,9 @@
     "CRAFT_WHEN": "TBC",
     "ROBOTICS_HREF": "#register-form",
     "CRAFT_HREF": "#register-form",
-    "EARLY_CODE": ""
+    "EARLY_CODE": "",
+    "SIB_CODE": "siblings10",
+    "SIB_PCT": "10"
   },
   "divine-providence": {
     "SCHOOL": "Divine Providence Catholic School",
