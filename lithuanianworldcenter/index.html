@@ -120,6 +120,22 @@ ul,ol{padding:0;list-style:none}
 .sib-note{margin:8px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
 @media (max-width:900px){.sib-card.sc-side{display:none}.sib-card.sc-copy{display:flex;margin:16px 0 0;max-width:520px;transform:none}}
 @media (max-width:420px){.sib-card,.sib-promo{flex-direction:column;align-items:flex-start;gap:10px}.sib-ico{width:96px}}
+/* ticking early-bird countdown in the price box (2026-12-14, Povilas) */
+.eb-timer{margin:4px 0 16px;padding:14px 16px 12px;border-radius:14px;background:var(--ink);color:#fff}
+.ebt-lab{margin:0 0 10px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#FFE08A}
+.ebt-dot{width:10px;height:10px;border-radius:50%;background:#FF6B5B;box-shadow:0 0 0 0 rgba(255,107,91,.7);animation:ebtpulse 1s ease-out infinite}
+@keyframes ebtpulse{0%{box-shadow:0 0 0 0 rgba(255,107,91,.7)}100%{box-shadow:0 0 0 10px rgba(255,107,91,0)}}
+.ebt-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ebt-u{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 4px 6px}
+.ebt-u b{font:800 34px/1 'Poppins',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ebt-u small{margin-top:4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#C5D1FA}
+.ebt-s b{color:var(--sun)}
+.ebt-s b.tick{animation:ebttick .35s ease-out}
+@keyframes ebttick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.ebt-when{margin:10px 0 0;font-size:13.5px;color:#C5D1FA}
+.eb-timer.over .ebt-row{display:none}
+@media (prefers-reduced-motion:reduce){.ebt-dot,.ebt-s b.tick{animation:none}}
+@media (max-width:420px){.ebt-u b{font-size:28px}.ebt-row{gap:6px}}
 /* early-bird code: strip on top of the page + big box in the hero (2026-12-11, Povilas) */
 .eb-bar{background:var(--sun);color:var(--ink);border-bottom:3px solid var(--sun-deep)}
 .eb-bar .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;padding-top:10px;padding-bottom:10px;text-align:center}
@@ -1080,6 +1096,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <p class="tag" id="pzTag" style="margin-top:26px">$<span id="pzNow">300</span><small id="pzSmall">per club, for the full term of 10 classes. That is $30 per class.</small></p>
       <div class="promo">
         <p class="promo-h">Early-bird until December 22: <b>$50 off</b> with this code</p>
+        <div class="eb-timer" id="ebTimer" data-end="2026-12-22T23:59:59-06:00"><p class="ebt-lab"><span class="ebt-dot" aria-hidden="true"></span>Early-bird price ends in</p><div class="ebt-row" aria-hidden="true"><span class="ebt-u"><b id="ebtD">0</b><small>days</small></span><span class="ebt-u"><b id="ebtH">00</b><small>hours</small></span><span class="ebt-u"><b id="ebtM">00</b><small>min</small></span><span class="ebt-u ebt-s"><b id="ebtS">00</b><small>sec</small></span></div><p class="ebt-when">Until December 22, 11:59 PM Central Time (Lemont)</p></div>
         <div class="promo-code"><code id="pzCode">earlybird50</code><button type="button" id="pzCopy" data-cta="promo-copy">Copy</button></div>
         <form class="promo-try" id="pzForm" novalidate>
           <label for="pzIn">Try it: type the code and see your price</label>
@@ -1346,6 +1363,13 @@ document.querySelectorAll('.sib-btn').forEach(function(b){var t=b.querySelector(
  for(var i=0;i<8;i++){var h=document.createElement('span');h.className='sib-heart';h.textContent='\u2665';var a=Math.PI*2*i/8+Math.random()*.5,d=46+Math.random()*30;
   h.style.left=(x-8)+'px';h.style.top=(y-10)+'px';h.style.setProperty('--x',Math.round(Math.cos(a)*d)+'px');h.style.setProperty('--y',Math.round(Math.sin(a)*d-18)+'px');if(i%3===1)h.style.color='#FFC93C';
   host.appendChild(h);setTimeout(function(n){return function(){n.remove()}}(h),1000)}})});
+// early-bird countdown: ticks every second to EB_END (end of the deadline day, Central Time)
+(function(){var el=document.getElementById('ebTimer');if(!el)return;var end=Date.parse(el.getAttribute('data-end')),D=document.getElementById('ebtD'),H=document.getElementById('ebtH'),M=document.getElementById('ebtM'),S=document.getElementById('ebtS'),iv;
+ function p(n){return n<10?'0'+n:''+n}
+ function tick(){var ms=end-Date.now();if(!(ms>0)){el.classList.add('over');el.querySelector('.ebt-lab').textContent='The early-bird price ended on December 22.';clearInterval(iv);return}
+  var s=Math.floor(ms/1000),d=Math.floor(s/86400);s-=d*86400;var h=Math.floor(s/3600);s-=h*3600;var m=Math.floor(s/60);s-=m*60;
+  D.textContent=d;H.textContent=p(h);M.textContent=p(m);S.textContent=p(s);if(!RM){S.classList.remove('tick');void S.offsetWidth;S.classList.add('tick')}}
+ tick();iv=setInterval(tick,1000)})();
 var FS='https://formsubmit.co/ajax/da6ea008092873b9244bb6517d1462b5',fsSent=false;
 var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn'),started=false;
 form.addEventListener('focusin',function(){if(!started){started=true;track('engage',{form:'start'})}});
