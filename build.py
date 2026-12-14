@@ -62,11 +62,12 @@ for slug, school in cfg.items():
         print("built %s/%s/ -> %s" % (slug, key, g["to"][:60]))
     v = {**defaults, **school, "SLUG": slug}
     v["PARTNER_LIST"], v["PARTNER_DATA"] = partner_blocks(slug)
-    lab = v.pop("LOCATION_LABEL", None)
-    for c in ("inline", "copy", "side"):
-        v["LOCATION_CARD_" + c.upper()] = location_card(slug, "lh-" + c, lab)
     # optional per-entry keys: _template (draft layouts), _form_school (a preview that saves under the real school)
     tpl = (root / v.pop("_template", "template.html")).read_text(encoding="utf-8")
+    lab = v.pop("LOCATION_LABEL", None)
+    for c in ("inline", "copy", "side"):  # only templates that use the shared card need an address
+        if "{{LOCATION_CARD_%s}}" % c.upper() in tpl:
+            v["LOCATION_CARD_" + c.upper()] = location_card(slug, "lh-" + c, lab)
     logo = v.pop("SCHOOL_LOGO_FILE", "")
     v["SCHOOL_LOGO"] = ('<span class="with" aria-hidden="true"></span><img class="sch" src="../assets/%s" alt="%s" width="%s" height="%s">'
                         % (logo, v["SCHOOL"], v.pop("SCHOOL_LOGO_W", ""), v.pop("SCHOOL_LOGO_H", ""))) if logo else ""
