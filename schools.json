@@ -109,6 +109,10 @@
       "wc-thu": {
         "label": "World Crafters, Thursdays",
         "to": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/f55e5f6b-b478-4236-ba0e-d9a77fb3376e"
+      },
+      "vr-fri": {
+        "label": "VR Explorers, Fridays",
+        "to": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/c74a67f7-0eb5-4ed9-83b6-84098f313b94"
       }
     }
   },
