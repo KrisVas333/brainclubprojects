@@ -686,7 +686,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       </ul>
     </article>
     <article class="club">
-      <div class="club-head"><img src="../assets/fl-craft1.png" alt="" width="64" height="64"><div><h3>World Crafters <span class="new">New pilot</span></h3><p class="grades">In Minecraft Education · Grades 3 to 6</p></div></div>
+      <div class="club-head"><img src="../assets/fl-craft1.png" alt="" width="64" height="64"><div><h3>World Crafters <span class="new">New pilot</span></h3><p class="grades">In Minecraft Education · Grades 1 to 6</p></div></div>
       <ul>
         <li><b>Building missions</b> in Minecraft Education, the classroom edition</li>
         <li><b>A closed class world:</b> no strangers, no public servers</li>
@@ -791,7 +791,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section class="sec craft" aria-labelledby="h-craft"><div class="wrap">
   <h2 id="h-craft">Inside World Crafters</h2>
-  <p class="intro">For Grades 3 to 6. A club that runs in Minecraft Education, the classroom edition of the game that schools use for teaching.</p>
+  <p class="intro">For Grades 1 to 6. A club that runs in Minecraft Education, the classroom edition of the game that schools use for teaching.</p>
 <div class="lp" data-lp="craft">
 <div class="lp-top"><div><h3>One 60-minute class, minute by minute</h3><p>Example: “Power for the Mars base”, a real lesson built in Minecraft Education.</p></div><div class="lp-ctl"><span class="lp-clock" aria-live="off">Minute 0 of 60</span><button type="button" class="lp-run">▶ Play the class</button></div></div>
 <div class="lp-bar" role="tablist" aria-label="Parts of the class">
@@ -836,7 +836,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="goal-grid">
     <div class="head"></div>
     <div class="col head">Robotics<small>Grades 1 to 4</small></div>
-    <div class="col head">World Crafters<small>Grades 3 to 6</small></div>
+    <div class="col head">World Crafters<small>Grades 1 to 6</small></div>
 
     <div class="when">By week 6<small>The basics, hands on</small></div>
     <ul class="cell" data-club="Robotics">
@@ -931,7 +931,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div><dt>Where</dt><dd>Daystar Academy, 1550 South State St., Chicago, IL 60605 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Daystar+Academy%2C+1550+S+State+St%2C+Chicago%2C+IL+60605" target="_blank" rel="noopener" data-cta="reg-directions">Directions</a></dd></div>
       <div class="reg-prog"><dt>Programs</dt><dd>
         <span class="rp"><img src="../assets/fl-robot_14.png" alt="" width="40" height="40"><span><b>Robotics</b>Grades 1 to 4</span></span>
-        <span class="rp"><img src="../assets/fl-craft1.png" alt="" width="40" height="40"><span><b>World Crafters</b>In Minecraft Education, Grades 3 to 6</span></span>
+        <span class="rp"><img src="../assets/fl-craft1.png" alt="" width="40" height="40"><span><b>World Crafters</b>In Minecraft Education, Grades 1 to 6</span></span>
       </dd></div>
       <div><dt>Term</dt><dd>10 classes · $300 early-bird until December 22 (only $30 per class), then $350<span class="dl soft-l needs-code">Early-bird code at checkout: <span class="code-chip needs-code"><code></code><button type="button" class="copy-code" data-code="" data-cta="copy-code">Copy</button></span></span></dd></div>
       <div><dt>Refunds</dt><dd class="soft">First-Class Guarantee: full refund if you tell us after the first class and before the second. After that, the term fee is non-refundable. <a href="#guarantee" data-cta="guarantee">Details</a></dd></div>
@@ -959,7 +959,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <fieldset class="field" data-f="club"><legend>Which club?</legend>
           <div class="opts">
             <label class="opt" id="opt-robot"><input type="radio" name="club" value="Robotics (Grades 1 to 4)"><span><b>Robotics</b>Grades 1 to 4 · Wednesdays, 3:00 to 4:30 PM</span></label>
-            <label class="opt"><input type="radio" name="club" id="r-craft" value="World Crafters (Grades 3 to 6)"><span><b>World Crafters</b>In Minecraft Education, Grades 3 to 6 · Wednesdays, 3:00 to 4:00 PM</span></label>
+            <label class="opt"><input type="radio" name="club" id="r-craft" value="World Crafters (Grades 1 to 6)"><span><b>World Crafters</b>In Minecraft Education, Grades 1 to 6 · Wednesdays, 3:00 to 4:00 PM</span></label>
             <label class="opt"><input type="radio" name="club" value="Not sure yet"><span><b>Not sure yet</b>We will help you choose</span></label>
           </div>
           <div class="hint" id="clubHint" aria-live="polite"></div>
@@ -1055,7 +1055,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script>
 (function(){
 var ENDPOINT='https://iiekmeylpppczicrsxho.supabase.co/functions/v1/bc-waitlist';
-var SCHOOL='daystaracademy',SCHOOL_NAME='Daystar',MAIL='paul@brainclub.io',CONTACT='Paul',ROBOT_MAX=4,CRAFT_MIN=3;
+var SCHOOL='daystaracademy',SCHOOL_NAME='Daystar',MAIL='paul@brainclub.io',CONTACT='Paul',ROBOT_MAX=4,CRAFT_MIN=1;
 function track(n,d){try{if(window.bt)window.bt(n,d||{})}catch(e){}}
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){track('cta',{id:a.getAttribute('data-cta')})})});
 
@@ -1121,7 +1121,7 @@ grade.addEventListener('change',function(){var g=parseInt((grade.value.match(/\d
  rIn.disabled=big;optR.classList.toggle('off',big);if(big&&rIn.checked)rIn.checked=false;
  var cIn=document.getElementById('r-craft'),optC=cIn.closest('label'),small=g<CRAFT_MIN;
  cIn.disabled=small;optC.classList.toggle('off',small);if(small&&cIn.checked)cIn.checked=false;
- hint.textContent=big?'Robotics is for Grades 1 to '+ROBOT_MAX+'. World Crafters fits '+grade.value+'.':(small?'World Crafters is for Grades 3 to 6. Robotics fits '+grade.value+'.':'');});
+ hint.textContent=big?'Robotics is for Grades 1 to '+ROBOT_MAX+'. World Crafters fits '+grade.value+'.':(small?'World Crafters is for Grades 1 to 6. Robotics fits '+grade.value+'.':'');});
 function val(){var ok=true,first=null;
  function chk(sel,good){var f=form.querySelector('[data-f='+sel+']');f.classList.toggle('invalid',!good);if(!good){ok=false;first=first||f}}
  chk('parent',form.parent_name.value.trim().length>1);
