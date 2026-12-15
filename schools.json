@@ -21,18 +21,72 @@
     "CRAFT_HREF": "#register-form",
     "EARLY_CODE": "",
     "SIB_CODE": "siblings10",
-    "SIB_PCT": "10"
+    "SIB_PCT": "10",
+    "REG_STEP1": "The short registration form opens right here. It takes about a minute",
+    "FORM_TITLE": "Registration form",
+    "FORM_BTN": "Register",
+    "FORM_DONE": "Registration received",
+    "FORM_DONE_WHY": "to confirm your child\\'s place at",
+    "FORM_FINE": "Registering reserves a place for the full term ({{WEEKS}} classes). Covered by our <a href=\"#guarantee\" data-cta=\"form-guarantee\">First-Class Guarantee</a>.",
+    "FORMSUBMIT_OFF": "false"
   },
   "divine-providence": {
+    "_template": "template-daystar.html",
     "SCHOOL": "Divine Providence Catholic School",
     "SCHOOL_SHORT": "Divine Providence",
     "CITY": "Westchester, IL",
+    "WHEN": "Mondays, 3:00 to 4:00 PM, from January 11",
     "DAY": "Monday",
     "TIME": "3:00 to 4:00 PM",
+    "CLUBS_DAY": "Mondays",
     "DEADLINE": "December 18",
+    "EB_END": "2026-12-18T23:59:59-06:00",
+    "GRADES_ALL": "1 to 6",
+    "GRADES_ROBOTICS": "1 to 4",
+    "GRADES_CRAFT": "1 to 6",
+    "ROBOTICS_MAX_GRADE": "4",
+    "CRAFT_MIN_GRADE": "1",
     "SCHOOL_LOGO_FILE": "dp-logo-white.png",
     "SCHOOL_LOGO_W": "511",
-    "SCHOOL_LOGO_H": "126"
+    "SCHOOL_LOGO_H": "126",
+    "PRICE_FULL": "315",
+    "PRICE_EARLY": "285",
+    "SAVE": "30",
+    "PRICE_CLASS": "35",
+    "PRICE_CLASS_EARLY": "31.67",
+    "WEEKS": "9",
+    "ROBOTICS_WHEN": "Mondays, 3:00 to 4:00 PM, from January&nbsp;11",
+    "CRAFT_WHEN": "Mondays, 3:00 to 4:00 PM, from January&nbsp;11",
+    "ROBOTICS_HREF": "/divine-providence/robotics/",
+    "CRAFT_HREF": "/divine-providence/world-crafters/",
+    "EARLY_CODE": "earlybird30",
+    "REG_STEP1": "Our sign-up page opens with the club's dates, schedule and payment. Fill in your child's details there",
+    "FORM_TITLE": "Leave your details",
+    "FORM_BTN": "Send my details",
+    "FORM_DONE": "Thank you, we have your details",
+    "FORM_DONE_WHY": "to help you choose a club at",
+    "FORM_FINE": "This form does not book a place. To book, use the Register button of the club.",
+    "FORMSUBMIT_OFF": "true",
+    "LOC_NAME": "Divine Providence Catholic School",
+    "LOC_ADDR": "2500 Mayfair Ave, Westchester, IL&nbsp;60154",
+    "LOC_MAPS": "https://www.google.com/maps/dir/?api=1&amp;destination=Divine+Providence+Catholic+School%2C+2500+Mayfair+Ave%2C+Westchester%2C+IL+60154",
+    "LOC_PHOTO": "divine-providence-drawing.png",
+    "LOC_PHOTO_ALT": "Pen drawing of Divine Providence in Westchester: a gabled front with tall windows and a cross on the roof, a path and a tree",
+    "_street_view": {
+      "ll": "41.8426025,-87.8913015",
+      "heading": "270"
+    },
+    "_finder": true,
+    "_go": {
+      "robotics": {
+        "label": "Robotics",
+        "to": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/1e0fe55c-a4b7-40d3-8230-c4a3950b8228"
+      },
+      "world-crafters": {
+        "label": "World Crafters",
+        "to": "https://embed.exoclass.com/en/embed/provider/89cfa996-d90b-4a24-81a6-8fc7f6e61f32/group-management/bfa9ac76-3beb-452e-ab9c-a8fe9dae2aa8"
+      }
+    }
   },
   "laidlaw": {
     "_template": "template-register.html",
@@ -146,6 +200,7 @@
     "LOC_ADDR": "1550 South State St., Chicago, IL 60605",
     "LOC_MAPS": "https://www.google.com/maps/dir/?api=1&amp;destination=Daystar+Academy%2C+1550+S+State+St%2C+Chicago%2C+IL+60605",
     "LOC_PHOTO": "daystar-building.jpg",
-    "LOC_PHOTO_ALT": "Daystar Academy on South State Street in Chicago: a red brick building with large black-framed windows and the school name above the entrance"
+    "LOC_PHOTO_ALT": "Daystar Academy on South State Street in Chicago: a red brick building with large black-framed windows and the school name above the entrance",
+    "CLUBS_DAY": "Wednesdays"
   }
 }

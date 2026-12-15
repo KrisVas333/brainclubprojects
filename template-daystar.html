@@ -626,7 +626,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <p class="where">{{SCHOOL}}, {{CITY}}</p>
         <h1>Robotics and World Crafters clubs, <span class="hl">right after the last bell</span></h1>
         <p class="where" style="margin:14px 0 0;font-weight:400">World Crafters is our club in Minecraft Education.</p>
-        <div class="price-hero ph-copy"><span class="ph-save">Save ${{SAVE}}</span><p class="ph-lab">{{WEEKS}}-week session, one club</p><p class="ph-row"><s class="ph-old"><span class="ph-sr">Regular price </span>${{PRICE_FULL}}</s><span class="ph-new"><span class="ph-sr">Early-bird price </span>${{PRICE_EARLY}}</span></p><p class="ph-note">early-bird price if you register by <b>{{DEADLINE}}</b></p></div>
+        <div class="price-hero ph-copy"><span class="ph-save">Save ${{SAVE}}</span><p class="ph-lab">{{WEEKS}}-week session, one club</p><p class="ph-row"><s class="ph-old"><span class="ph-sr">Regular price </span>${{PRICE_FULL}}</s><span class="ph-new"><span class="ph-sr">Early-bird price </span>${{PRICE_EARLY}}</span></p><p class="ph-note">early-bird price if you register by <b>{{DEADLINE}}</b></p>{{EB_TIMER}}</div>
         <a class="loc-hero lh-copy" href="{{LOC_MAPS}}" target="_blank" rel="noopener" data-cta="hero-location-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#FFC93C"/><circle cx="12" cy="9" r="2.8" fill="#3B3FC0"/></svg><span class="lh-txt"><span class="lh-lab">Location</span><b>{{LOC_NAME}}</b><small>{{LOC_ADDR}}</small></span><span class="lh-go">Directions</span></a>
         <dl class="facts f3">
           <div class="c2"><dt>Who</dt><dd>Grades {{GRADES_ALL}}</dd></div>
@@ -649,7 +649,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         {{SIBLING_CARD_INLINE}}
       </div>
       <div class="hero-side">
-        <div class="price-hero ph-side"><span class="ph-save">Save ${{SAVE}}</span><p class="ph-lab">{{WEEKS}}-week session, one club</p><p class="ph-row"><s class="ph-old"><span class="ph-sr">Regular price </span>${{PRICE_FULL}}</s><span class="ph-new"><span class="ph-sr">Early-bird price </span>${{PRICE_EARLY}}</span></p><p class="ph-note">early-bird price if you register by <b>{{DEADLINE}}</b></p></div>
+        <div class="price-hero ph-side"><span class="ph-save">Save ${{SAVE}}</span><p class="ph-lab">{{WEEKS}}-week session, one club</p><p class="ph-row"><s class="ph-old"><span class="ph-sr">Regular price </span>${{PRICE_FULL}}</s><span class="ph-new"><span class="ph-sr">Early-bird price </span>${{PRICE_EARLY}}</span></p><p class="ph-note">early-bird price if you register by <b>{{DEADLINE}}</b></p>{{EB_TIMER}}</div>
         <a class="loc-hero lh-side" href="{{LOC_MAPS}}" target="_blank" rel="noopener" data-cta="hero-location-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#FFC93C"/><circle cx="12" cy="9" r="2.8" fill="#3B3FC0"/></svg><span class="lh-txt"><span class="lh-lab">Location</span><b>{{LOC_NAME}}</b><small>{{LOC_ADDR}}</small></span><span class="lh-go">Directions</span></a>
       <figure class="hero-photo">
         <div class="frame">
@@ -673,8 +673,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <main>
 <section class="sec light" aria-labelledby="h-clubs"><div class="wrap">
-  <h2 id="h-clubs">Two clubs on Wednesdays, at your child's school</h2>
-  <p class="intro">Both clubs meet at {{SCHOOL_SHORT}} right after school: {{WHEN}}. Your child picks one.</p>
+  <h2 id="h-clubs">Two clubs on {{CLUBS_DAY}}, at your child's school</h2>
+  <p class="intro">Both clubs meet at {{SCHOOL_SHORT}} right after school: {{WHEN}}. Your child picks one.</p>{{CLUB_FINDER}}
   <div class="clubs">
     <article class="club">
       <div class="club-head"><img src="../assets/fl-robot_14.png" alt="" width="64" height="64"><div><h3>Robotics</h3><p class="grades">Grades {{GRADES_ROBOTICS}}</p></div></div>
@@ -710,7 +710,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section class="sec lwc-where" id="where" aria-labelledby="h-where"><div class="wrap">
   <div class="where-box">
-    <figure><img src="../assets/{{LOC_PHOTO}}" alt="{{LOC_PHOTO_ALT}}" width="1200" height="801" loading="lazy"></figure>
+    {{LOC_MEDIA}}
     <div>
       <span class="reg-kicker">Where we meet</span>
       <h2 id="h-where">{{LOC_NAME}}</h2>
@@ -914,7 +914,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <h3>How registration works</h3>
       <p>Pick the club, sign up, and {{CONTACT_NAME}} takes it from there.</p>
       <ol>
-        <li><span>1</span><div><b>Press Register for your club</b><em>The short registration form opens right here. It takes about a minute<i class="needs-code" style="font-style:normal">, and enter the code <b style="display:inline">{{EARLY_CODE}}</b> at checkout for the early-bird price</i>.</em></div></li>
+        <li><span>1</span><div><b>Press Register for your club</b><em>{{REG_STEP1}}<i class="needs-code" style="font-style:normal">, and enter the code <b style="display:inline">{{EARLY_CODE}}</b> at checkout for the early-bird price</i>.</em></div></li>
         <li><span>2</span><div><b>{{CONTACT_NAME}} confirms by email</b><em>Your child's place and the next steps.</em></div></li>
         <li><span>3</span><div><b>See you in class</b><em>On your club's day, right after school at {{SCHOOL_SHORT}}.</em></div></li>
       </ol>
@@ -943,7 +943,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="reg-alt">Not sure which club fits? <a id="regBtn" href="#register-form" data-cta="register" aria-controls="register-form" aria-expanded="false">Leave your details</a> and {{CONTACT_NAME}} will help you choose. Questions? <a href="mailto:{{CONTACT_EMAIL}}" data-cta="aside-mail">{{CONTACT_EMAIL}}</a></p>
     <div id="register-form" class="reg-form" hidden>
     <form class="form" id="waitlist" novalidate>
-      <h3 class="reg-h">Registration form</h3>
+      <h3 class="reg-h">{{FORM_TITLE}}</h3>
       <div id="formBody">
         <div class="two">
           <div class="field" data-f="parent"><label for="f-parent">Your name</label>
@@ -970,13 +970,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <textarea id="f-note" name="note" placeholder="Siblings, questions"></textarea></div>
         <div class="field" data-f="consent"><label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>brAInclub may use these details to contact me about the clubs at {{SCHOOL_SHORT}}. They are used for nothing else.</span></label><div class="err">Please tick the box so we are allowed to contact you.</div></div>
         <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-        <p class="fine form-fine">Registering reserves a place for the full term ({{WEEKS}} classes). Covered by our <a href="#guarantee" data-cta="form-guarantee">First-Class Guarantee</a>.</p>
-        <button type="submit" class="btn" id="sendBtn" data-cta="submit">Register</button>
+        <p class="fine form-fine">{{FORM_FINE}}</p>
+        <button type="submit" class="btn" id="sendBtn" data-cta="submit">{{FORM_BTN}}</button>
         <div class="fail" id="fail" role="alert">Your details were not saved: the connection to our server failed. Press the button again, or send them by email instead. Your answers are already filled in.<br><a class="btn" id="mailFb" href="mailto:{{CONTACT_EMAIL}}" data-cta="mail-fallback">Send my details by email</a></div>
       </div>
       <div class="done" id="done" hidden tabindex="-1">
         <div class="tick" aria-hidden="true">✓</div>
-        <h3>Registration received</h3>
+        <h3>{{FORM_DONE}}</h3>
         <p id="doneTxt">{{CONTACT_NAME}} will email you to confirm the place.</p>
         <p>Questions? <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
       </div>
@@ -1105,7 +1105,7 @@ function openReg(club){regBox.hidden=false;regBtn.setAttribute('aria-expanded','
  setTimeout(function(){var f=document.getElementById('f-parent');if(f)f.focus({preventScroll:true})},350)}
 document.querySelectorAll('a[data-club]').forEach(function(a){if(a.getAttribute('href').charAt(0)!=='#'){a.target='_blank';a.rel='noopener';return}if(REG_URL){a.href=REG_URL;a.target='_blank';a.rel='noopener';return}
  a.addEventListener('click',function(e){e.preventDefault();openReg(a.getAttribute('data-club'))})});
-var FS='https://formsubmit.co/ajax/da6ea008092873b9244bb6517d1462b5',fsSent=false;
+var FS='https://formsubmit.co/ajax/da6ea008092873b9244bb6517d1462b5',fsSent={{FORMSUBMIT_OFF}};
 var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn'),started=false;
 form.addEventListener('focusin',function(){if(!started){started=true;track('engage',{form:'start'})}});
 // Robotics has a top grade: grey it out for older children
@@ -1136,9 +1136,9 @@ form.addEventListener('submit',function(e){e.preventDefault();if(!val())return;
  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
  .then(function(res){clearTimeout(slow);clearTimeout(kill);
   if(res.ok&&res.j&&res.j.ok===true){document.getElementById('formBody').hidden=true;var d=document.getElementById('done');d.hidden=false;
-   document.getElementById('doneTxt').textContent=(club==='Not sure yet'?'':club+'. ')+CONTACT+' will email you to confirm your child\'s place at '+SCHOOL_NAME+'.';d.focus();track('cta',{id:'register-saved'})}
+   document.getElementById('doneTxt').textContent=(club==='Not sure yet'?'':club+'. ')+CONTACT+' will email you {{FORM_DONE_WHY}} '+SCHOOL_NAME+'.';d.focus();track('cta',{id:'register-saved'})}
   else{throw new Error((res.j&&res.j.error)||'send failed')}})
- .catch(function(err){clearTimeout(slow);clearTimeout(kill);btn.disabled=false;btn.textContent='Register';
+ .catch(function(err){clearTimeout(slow);clearTimeout(kill);btn.disabled=false;btn.textContent='{{FORM_BTN}}';
   var L=['School: '+SCHOOL_NAME,'Name: '+data.parent_name,'Email: '+data.email,'Phone: '+(data.phone||'-'),"Child's grade: "+data.child_grade,'Club: '+club,'Children: '+data.children,'Note: '+(data.note||'-')];
   document.getElementById('mailFb').href='mailto:'+MAIL+'?subject='+encodeURIComponent(SCHOOL_NAME+' registration: '+data.parent_name)+'&body='+encodeURIComponent('Hi '+CONTACT+', we would like to register for brAInclub at '+SCHOOL_NAME+'.\n\n'+L.join('\n'));
   document.getElementById('fail').style.display='block';track('engage',{form_error:String(err&&err.message||err).slice(0,80)})});
@@ -1174,6 +1174,6 @@ function start(){if(started||!window.L)return;started=true;el.innerHTML='';
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();start()}},{rootMargin:'600px 0px'});io.observe(el)}else start();
 })();
 </script>
-{{SIBLING_KIT}}
+{{SIBLING_KIT}}{{EXTRA_KIT}}
 </body>
 </html>

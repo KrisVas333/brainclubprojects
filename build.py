@@ -93,6 +93,33 @@ document.querySelectorAll('.sib-btn').forEach(function(b){var t=b.querySelector(
 var k=document.getElementById('f-kids');if(k){var n=document.createElement('p');n.className='sib-kids';n.hidden=true;
  n.textContent='Second or third child? Use code %(code)s at checkout: %(pct)s%% off for each of them.';k.parentNode.appendChild(n);
  k.addEventListener('change',function(){var m=parseInt(k.value,10)||1;n.hidden=m<2;if(m>=2)tr('sib-kids')})}})();</script>"""
+def loc_media(v, sv):
+    """"Where we meet" picture. With "_street_view" in schools.json: the school's picture plus a button that loads Google Street View in place (nothing from Google loads before the tap)."""
+    if not sv:
+        return '<figure><img src="../assets/%s" alt="%s" width="1200" height="801" loading="lazy"></figure>' % (v["LOC_PHOTO"], v["LOC_PHOTO_ALT"])
+    src = "https://www.google.com/maps?layer=c&amp;cbll=%s&amp;cbp=12,%s,0,0,0&amp;output=svembed" % (sv["ll"], sv["heading"])
+    return ('<figure class="sv"><div class="sv-frame"><img src="../assets/%s" alt="%s" width="890" height="1088" loading="lazy">'
+            '<button type="button" class="sv-btn" data-cta="street-view" data-src="%s" data-title="Google Street View of %s"><span aria-hidden="true">▶</span> See the real building</button></div>'
+            '<figcaption>Drawing published by the school. The button opens Google Street View here: drag to look around.</figcaption></figure>'
+            ) % (v["LOC_PHOTO"], v["LOC_PHOTO_ALT"], src, v["SCHOOL"])
+def eb_timer(end, deadline):
+    """Early-bird countdown inside the price card (same look as the LWC one). After EB_END the page switches to the regular price by itself."""
+    u = lambda k, l: '<span class="ebt-u%s"><b data-u="%s">0</b><small>%s</small></span>' % (" ebt-s" if k == "s" else "", k, l)
+    return ('<div class="eb-timer" data-end="%s"><p class="ebt-lab"><span class="ebt-dot" aria-hidden="true"></span>Early-bird price ends in</p><div class="ebt-row" aria-hidden="true">%s</div>'
+            '<p class="ebt-when">%s, 11:59 PM Central Time</p></div>') % (end, u("d", "days") + u("h", "hours") + u("m", "min") + u("s", "sec"), deadline)
+def club_finder(v):
+    """Grade picker: tap a grade, see which club fits, register from there."""
+    top, low = int(v["ROBOTICS_MAX_GRADE"]), int(v["CRAFT_MIN_GRADE"])
+    grades = [int(g) for g in re.findall(r"<option>Grade (\d)</option>", v["GRADE_OPTIONS"])]
+    chips = "".join('<button type="button" class="cf-g" aria-pressed="false" data-g="%d" data-cta="finder-grade-%d">%d</button>' % (g, g, g) for g in grades)
+    card = lambda club, img, name, lo, hi, href, when: (
+        '<div class="cf-card" data-lo="%d" data-hi="%d" data-name="%s"><img src="../assets/%s" alt="" width="48" height="48"><div><b>%s</b><small>Grades %d to %d · %s</small><span class="cf-fit" aria-hidden="true"></span></div>'
+        '<a class="btn" href="%s?src=page-finder" data-club="%s" data-cta="finder-%s">Register<span class="ph-sr"> for %s</span></a></div>') % (lo, hi, name, img, name, lo, hi, when, href, club, club, name)
+    return ('\n  <div class="cf" id="finder"><h3>Which club fits your child?</h3><p class="cf-q" id="cf-q">Tap your child\'s grade this school year.</p>'
+            '<div class="cf-gs" role="group" aria-labelledby="cf-q"><span class="cf-l" aria-hidden="true">Grade</span>%s</div><p class="cf-msg" aria-live="polite"></p><div class="cf-cards">%s%s</div></div>') % (
+            chips, card("robotics", "fl-robot_14.png", "Robotics", grades[0], top, v["ROBOTICS_HREF"], v["_short_when"]),
+            card("craft", "fl-craft1.png", "World Crafters", low, grades[-1], v["CRAFT_HREF"], v["_short_when"]))
+EXTRA_KIT = (pathlib.Path(__file__).parent / "kit-interactive.html")
 for slug, school in cfg.items():
     if not re.fullmatch(r"[a-z0-9-]{2,60}", slug):
         sys.exit("bad slug: %s" % slug)
@@ -108,6 +135,13 @@ for slug, school in cfg.items():
     # optional per-entry keys: _template (draft layouts), _form_school (a preview that saves under the real school)
     tpl = (root / v.pop("_template", "template.html")).read_text(encoding="utf-8")
     lab = v.pop("LOCATION_LABEL", None)
+    sv, finder = v.pop("_street_view", None), v.pop("_finder", False)
+    if "{{LOC_MEDIA}}" in tpl:  # interactive blocks of template-daystar.html; empty for a page that does not ask for them
+        v["LOC_MEDIA"] = loc_media(v, sv)
+        v["EB_TIMER"] = eb_timer(v["EB_END"], v["DEADLINE"]) if v.get("EB_END") else ""
+        v["CLUB_FINDER"] = club_finder({**v, "_short_when": v["DAY"] + "s, " + v["TIME"]}) if finder else ""
+        v["EXTRA_KIT"] = "\n" + EXTRA_KIT.read_text(encoding="utf-8").replace("{{FULL}}", v["PRICE_FULL"]).replace("{{CLASS}}", v["PRICE_CLASS"]).replace("{{WEEKS}}", v["WEEKS"]).replace("{{DEADLINE}}", v["DEADLINE"]).rstrip("\n") if (sv or finder or v.get("EB_END")) else ""
+        v["FORM_FINE"] = v["FORM_FINE"].replace("{{WEEKS}}", v["WEEKS"])
     if "{{SIBLING_CARD_INLINE}}" in tpl:  # sibling discount (shared card + kit)
         v["SIBLING_CARD_INLINE"] = sibling_card("sc-inline", v["SIB_CODE"], v["SIB_PCT"])
         v["SIBLING_KIT"] = SIBLING_KIT % {"code": v["SIB_CODE"], "pct": v["SIB_PCT"]}

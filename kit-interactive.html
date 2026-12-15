@@ -1,0 +1,67 @@
+<style>/* interactive kit (2026-12-15, Povilas): early-bird countdown, grade picker, Street View on tap. Used by build.py EXTRA_KIT */
+.price-hero .eb-timer{margin:16px 0 0;padding:12px 14px 10px;border-radius:14px;background:var(--ink);color:#fff}
+.ebt-lab{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#FFE08A}
+.ebt-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#FF6B5B;animation:ebtpulse 1s ease-out infinite}
+@keyframes ebtpulse{from{box-shadow:0 0 0 0 rgba(255,107,91,.7)}to{box-shadow:0 0 0 10px rgba(255,107,91,0)}}
+.ebt-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ebt-u{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 4px 6px}
+.ebt-u b{font:700 30px/1 'Poppins',sans-serif;font-variant-numeric:tabular-nums}
+.ebt-u small{margin-top:4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#C5D1FA}
+.ebt-s b{color:var(--sun)}
+.ebt-when{margin:8px 0 0;font-size:13.5px;color:#C5D1FA}
+.eb-over .ebt-row,.eb-over .ebt-when,.eb-over .ebt-dot,.eb-over .needs-code,.eb-over .ph-save,.eb-over .ph-note,.eb-over .ph-new,.eb-over .facts .c4{display:none!important}
+.eb-over .ebt-lab{margin:0}
+.eb-over .ph-old{font-size:74px;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.cf{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px 28px;box-shadow:0 10px 30px rgba(20,32,58,.07)}
+.cf h3{margin:0;font-size:24px}
+.cf-q{margin-top:4px;color:var(--ink-2)}
+.cf-gs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.cf-l{font-weight:600;margin-right:4px}
+.cf-g{width:56px;height:56px;border:2px solid var(--line);border-radius:16px;background:var(--blue-soft);color:var(--blue-deep);font:700 22px/1 'Poppins',sans-serif;cursor:pointer;transition:transform .12s,background .15s}
+.cf-g:hover{transform:translateY(-2px);border-color:var(--blue)}
+.cf-g[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cf-msg{min-height:1.55em;margin-top:16px;font-weight:600;font-size:18px}
+.cf-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.cf-card{display:grid;grid-template-columns:48px 1fr;gap:12px 14px;align-items:start;align-content:space-between;padding:18px;border:2px solid var(--line);border-radius:18px;transition:border-color .2s,box-shadow .2s,opacity .2s}
+.cf-card b{display:block;font-size:20px;line-height:1.2}
+.cf-card small{display:block;font-size:15px;color:var(--ink-2);margin-top:3px}
+.cf-card .btn{grid-column:1/-1;min-height:50px;font-size:17px}
+.cf-fit{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:#E3F5E9;color:#1B6330}
+.cf-fit:empty{display:none}
+.cf-card.yes{border-color:#2BB673;box-shadow:0 8px 22px rgba(43,182,115,.18)}
+.cf-card.no{opacity:.6}.cf-card.no .btn{display:none}.cf-card.no .cf-fit{background:#EEF0F5;color:var(--ink-2)}
+.sv-frame{position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(20,32,58,.14);aspect-ratio:4/3}
+.where-box .sv-frame img{width:100%;height:100%;object-fit:contain;border-radius:0;box-shadow:none;padding:10px 10px 74px}
+.sv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sv-btn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);min-height:48px;padding:10px 20px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 16px/1.2 'Poppins',sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(20,32,58,.3)}
+.sv-btn:hover{background:var(--blue-deep)}
+@media (prefers-reduced-motion:reduce){.ebt-dot{animation:none}}
+@media (max-width:700px){.cf{padding:22px 18px}.cf-cards{grid-template-columns:1fr}.cf-l{width:100%;margin:0}.cf-gs{gap:8px}.cf-g{flex:1 1 44px;width:auto;max-width:72px;height:52px}.cf-card.no{display:none}}
+</style>
+<script>(function(){
+// countdown: ticks to EB_END, then the whole page shows the regular price
+var ts=[].slice.call(document.querySelectorAll('.eb-timer')),iv;
+function p(n){return n<10?'0'+n:''+n}
+function over(){clearInterval(iv);document.documentElement.classList.add('eb-over');
+ ts.forEach(function(t){t.querySelector('.ebt-lab').textContent='The early-bird price ended on {{DEADLINE}}.'});
+ document.querySelectorAll('.ph-old .ph-sr').forEach(function(e){e.textContent='Price '});
+ var tag=document.querySelector('.price .tag');if(tag)tag.innerHTML='${{FULL}}<sup class="ast">*</sup><small>for the full term of {{WEEKS}} classes. That is ${{CLASS}} per class.</small>';
+ var ln=document.querySelectorAll('.price .lines>div');if(ln[1])ln[1].querySelector('b').textContent='${{CLASS}}';if(ln[2])ln[2].hidden=true,ln[2].style.display='none';
+ document.querySelectorAll('.reg-card dt').forEach(function(d){if(d.textContent==='Term')d.nextElementSibling.textContent='{{WEEKS}} classes · ${{FULL}}'});
+ var bp=document.querySelector('#bar p');if(bp)bp.innerHTML='${{FULL}} for the term<span>{{WEEKS}} classes</span>'}
+function tick(){var ms=Date.parse(ts[0].getAttribute('data-end'))-Date.now();if(!(ms>0)){over();return}
+ var s=Math.floor(ms/1000),v={d:''+Math.floor(s/86400),h:p(Math.floor(s%86400/3600)),m:p(Math.floor(s%3600/60)),s:p(s%60)};
+ ts.forEach(function(t){for(var k in v){var e=t.querySelector('[data-u='+k+']');if(e.textContent!==v[k])e.textContent=v[k]}})}
+if(ts.length){iv=setInterval(tick,1000);tick()}
+// grade picker
+var f=document.getElementById('finder');if(f){var gs=[].slice.call(f.querySelectorAll('.cf-g')),cs=[].slice.call(f.querySelectorAll('.cf-card')),msg=f.querySelector('.cf-msg');
+ gs.forEach(function(b){b.addEventListener('click',function(){var g=+b.getAttribute('data-g'),fit=[];
+  gs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  cs.forEach(function(c){var ok=g>=+c.getAttribute('data-lo')&&g<=+c.getAttribute('data-hi');c.classList.toggle('yes',ok);c.classList.toggle('no',!ok);
+   c.querySelector('.cf-fit').textContent=ok?'✓ Fits Grade '+g:'Not for Grade '+g;if(ok)fit.push(c.getAttribute('data-name'))});
+  msg.textContent=fit.length>1?'Both clubs fit Grade '+g+'. They meet at the same time, so your child picks one.':fit[0]+' is the club for Grade '+g+'.';
+  var s=document.getElementById('f-grade');if(s){s.value='Grade '+g;s.dispatchEvent(new Event('change'))}})})}
+// Street View: loads from Google only after the tap
+document.querySelectorAll('.sv-btn').forEach(function(b){b.addEventListener('click',function(){var i=document.createElement('iframe');i.src=b.getAttribute('data-src');i.title=b.getAttribute('data-title');i.allowFullscreen=true;
+ var w=b.parentNode;w.appendChild(i);b.remove();i.focus()})});
+})();</script>
