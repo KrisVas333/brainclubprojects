@@ -457,6 +457,8 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-wi
 .facts div{background:#fff;color:var(--ink);border-radius:16px;padding:13px 16px 14px;border-top:6px solid var(--sun);box-shadow:0 10px 24px rgba(10,20,70,.22)}
 .facts.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px;margin-bottom:22px}
 @media (max-width:560px){.facts.f3{grid-template-columns:1fr 1fr}.facts.f3 .c4{grid-column:1/-1}}
+.no-class{display:flex;align-items:center;gap:12px;max-width:620px;margin:0 0 22px;padding:11px 16px;border-radius:14px;background:rgba(10,20,70,.34);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:16.5px;line-height:1.4}
+.no-class svg{flex:none;width:30px;height:30px}.no-class b{color:var(--sun)}
 .facts .c2{border-top-color:#2BB673}.facts .c3{border-top-color:#8FB2FF}.facts .c4{border-top-color:#FF6B5B}
 .facts dt{color:var(--ink-2);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
 .facts dd{font-weight:700;font-size:clamp(16px,1.55vw,19px);line-height:1.25;margin-top:3px}
@@ -632,7 +634,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <div class="c2"><dt>Who</dt><dd>Grades {{GRADES_ALL}}</dd></div>
           <div class="c3"><dt>Term</dt><dd>{{WEEKS}} classes</dd></div>
           <div class="c4"><dt>Early-bird</dt><dd>${{PRICE_CLASS_EARLY}} per class until {{DEADLINE}}</dd></div>
-        </dl>
+        </dl>{{NO_CLASS_HERO}}
         <div class="club-cta" role="group" aria-label="Register for a club">
           <a class="cc" href="{{ROBOTICS_HREF}}?src=page-top" data-club="robotics" data-cta="hero-robotics">
             <span class="cc-top"><img src="../assets/fl-robot_14.png" alt="" width="40" height="40"><span><b>Robotics</b><small>Building LEGO robots</small></span></span>
@@ -719,7 +721,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <li><b>In your child's own school,</b> right after the last bell</li>
         <li><b>Robotics:</b> {{ROBOTICS_WHEN}}</li>
         <li><b>World Crafters:</b> {{CRAFT_WHEN}}</li>
-        <li><b>{{WEEKS}} classes</b> in the term</li>
+        <li><b>{{WEEKS}} classes</b> in the term{{NO_CLASS_WHERE}}</li>
       </ul>
       <a class="btn" href="{{LOC_MAPS}}" target="_blank" rel="noopener" data-cta="directions">Get directions</a>
     </div>
@@ -927,7 +929,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="reg-kicker">{{SCHOOL}}</span>
     <h2 id="h-join">Register for brAInclub at {{SCHOOL_SHORT}}</h2>
     <dl class="reg-card">
-      <div><dt>Day and time</dt><dd><span class="dl">Robotics: {{ROBOTICS_WHEN}}</span><span class="dl">World Crafters: {{CRAFT_WHEN}}</span></dd></div>
+      <div><dt>Day and time</dt><dd><span class="dl">Robotics: {{ROBOTICS_WHEN}}</span><span class="dl">World Crafters: {{CRAFT_WHEN}}</span>{{NO_CLASS_REG}}</dd></div>
       <div><dt>Where</dt><dd>{{SCHOOL}}, {{LOC_ADDR}} <a href="{{LOC_MAPS}}" target="_blank" rel="noopener" data-cta="reg-directions">Directions</a></dd></div>
       <div class="reg-prog"><dt>Programs</dt><dd>
         <span class="rp"><img src="../assets/fl-robot_14.png" alt="" width="40" height="40"><span><b>Robotics</b>Grades {{GRADES_ROBOTICS}}</span></span>

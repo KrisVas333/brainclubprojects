@@ -102,6 +102,15 @@ def loc_media(v, sv):
             '<button type="button" class="sv-btn" data-cta="street-view" data-src="%s" data-title="Google Street View of %s"><span aria-hidden="true">▶</span> See the real building</button></div>'
             '<figcaption>Drawing published by the school. The button opens Google Street View here: drag to look around.</figcaption></figure>'
             ) % (v["LOC_PHOTO"], v["LOC_PHOTO_ALT"], src, v["SCHOOL"])
+NO_CLASS_ICO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="23" rx="5" fill="#fff"/><path d="M3 11a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5v3H3z" fill="#FF6B5B"/><path d="M10 3v6M22 3v6" stroke="#FFC93C" stroke-width="3" stroke-linecap="round"/><path d="M12 18l8 8M20 18l-8 8" stroke="#14203A" stroke-width="2.6" stroke-linecap="round"/></svg>'
+def no_class(days, span, weeks):
+    """Holidays inside the term (Povilas, 2026-12-16): "_no_class" + "_term_span" in schools.json. Hero strip, "Where we meet" line, registration card line. Empty for a page without them."""
+    if not days:
+        return "", "", ""
+    txt = days.replace(" and ", " or ")
+    return ('\n        <p class="no-class">%s<span><b>%s classes, %s.</b> No class on %s (holidays).</span></p>' % (NO_CLASS_ICO, weeks, span, txt),
+            ', %s. <b>No class</b> on %s (holidays)' % (span, txt),
+            '<span class="dl soft-l">%s classes, %s. No class on %s (holidays).</span>' % (weeks, span, txt))
 def eb_timer(end, deadline):
     """Early-bird countdown inside the price card (same look as the LWC one). After EB_END the page switches to the regular price by itself."""
     u = lambda k, l: '<span class="ebt-u%s"><b data-u="%s">0</b><small>%s</small></span>' % (" ebt-s" if k == "s" else "", k, l)
@@ -136,6 +145,9 @@ for slug, school in cfg.items():
     tpl = (root / v.pop("_template", "template.html")).read_text(encoding="utf-8")
     lab = v.pop("LOCATION_LABEL", None)
     sv, finder = v.pop("_street_view", None), v.pop("_finder", False)
+    off, span = v.pop("_no_class", ""), v.pop("_term_span", "")
+    if "{{NO_CLASS_HERO}}" in tpl:
+        v["NO_CLASS_HERO"], v["NO_CLASS_WHERE"], v["NO_CLASS_REG"] = no_class(off, span, v["WEEKS"])
     if "{{LOC_MEDIA}}" in tpl:  # interactive blocks of template-daystar.html; empty for a page that does not ask for them
         v["LOC_MEDIA"] = loc_media(v, sv)
         v["EB_TIMER"] = eb_timer(v["EB_END"], v["DEADLINE"]) if v.get("EB_END") else ""
