@@ -100,8 +100,8 @@ def loc_media(v, sv):
     src = "https://www.google.com/maps?layer=c&amp;cbll=%s&amp;cbp=12,%s,0,0,0&amp;output=svembed" % (sv["ll"], sv["heading"])
     return ('<figure class="sv"><div class="sv-frame"><img src="../assets/%s" alt="%s" width="890" height="1088" loading="lazy">'
             '<button type="button" class="sv-btn" data-cta="street-view" data-src="%s" data-title="Google Street View of %s"><span aria-hidden="true">▶</span> See the real building</button></div>'
-            '<figcaption>Drawing published by the school. The button opens Google Street View here: drag to look around.</figcaption></figure>'
-            ) % (v["LOC_PHOTO"], v["LOC_PHOTO_ALT"], src, v["SCHOOL"])
+            '<figcaption>%sThe button opens Google Street View here: drag to look around.</figcaption></figure>'
+            ) % (v["LOC_PHOTO"], v["LOC_PHOTO_ALT"], src, v["SCHOOL"], sv.get("note", "Drawing published by the school. "))
 NO_CLASS_ICO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="23" rx="5" fill="#fff"/><path d="M3 11a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5v3H3z" fill="#FF6B5B"/><path d="M10 3v6M22 3v6" stroke="#FFC93C" stroke-width="3" stroke-linecap="round"/><path d="M12 18l8 8M20 18l-8 8" stroke="#14203A" stroke-width="2.6" stroke-linecap="round"/></svg>'
 def no_class(days, span, weeks):
     """Holidays inside the term (Povilas, 2026-12-16): "_no_class" + "_term_span" in schools.json. Hero strip, "Where we meet" line, registration card line. Empty for a page without them."""
@@ -116,18 +116,20 @@ def eb_timer(end, deadline):
     u = lambda k, l: '<span class="ebt-u%s"><b data-u="%s">0</b><small>%s</small></span>' % (" ebt-s" if k == "s" else "", k, l)
     return ('<div class="eb-timer" data-end="%s"><p class="ebt-lab"><span class="ebt-dot" aria-hidden="true"></span>Early-bird price ends in</p><div class="ebt-row" aria-hidden="true">%s</div>'
             '<p class="ebt-when">%s, 11:59 PM Central Time</p></div>') % (end, u("d", "days") + u("h", "hours") + u("m", "min") + u("s", "sec"), deadline)
-def club_finder(v):
-    """Grade picker: tap a grade, see which club fits, register from there."""
+def club_finder(v, opts):
+    """Grade picker: tap a grade, see which club fits, register from there.
+    "_finder": true = both clubs share DAY + TIME · "_finder": {"robotics", "craft", "both"} = own day and time per club + the line for a grade that fits both (Laidlaw)."""
+    opts = opts if isinstance(opts, dict) else {}
     top, low = int(v["ROBOTICS_MAX_GRADE"]), int(v["CRAFT_MIN_GRADE"])
     grades = [int(g) for g in re.findall(r"<option>Grade (\d)</option>", v["GRADE_OPTIONS"])]
     chips = "".join('<button type="button" class="cf-g" aria-pressed="false" data-g="%d" data-cta="finder-grade-%d">%d</button>' % (g, g, g) for g in grades)
     card = lambda club, img, name, lo, hi, href, when: (
         '<div class="cf-card" data-lo="%d" data-hi="%d" data-name="%s"><img src="../assets/%s" alt="" width="48" height="48"><div><b>%s</b><small>Grades %d to %d · %s</small><span class="cf-fit" aria-hidden="true"></span></div>'
         '<a class="btn" href="%s?src=page-finder" data-club="%s" data-cta="finder-%s">Register<span class="ph-sr"> for %s</span></a></div>') % (lo, hi, name, img, name, lo, hi, when, href, club, club, name)
-    return ('\n  <div class="cf" id="finder"><h3>Which club fits your child?</h3><p class="cf-q" id="cf-q">Tap your child\'s grade this school year.</p>'
+    return ('\n  <div class="cf" id="finder"%s><h3>Which club fits your child?</h3><p class="cf-q" id="cf-q">Tap your child\'s grade this school year.</p>'
             '<div class="cf-gs" role="group" aria-labelledby="cf-q"><span class="cf-l" aria-hidden="true">Grade</span>%s</div><p class="cf-msg" aria-live="polite"></p><div class="cf-cards">%s%s</div></div>') % (
-            chips, card("robotics", "fl-robot_14.png", "Robotics", grades[0], top, v["ROBOTICS_HREF"], v["_short_when"]),
-            card("craft", "fl-craft1.png", "World Crafters", low, grades[-1], v["CRAFT_HREF"], v["_short_when"]))
+            ' data-both="%s"' % _h.escape(opts["both"]) if opts.get("both") else "", chips, card("robotics", "fl-robot_14.png", "Robotics", grades[0], top, v["ROBOTICS_HREF"], opts.get("robotics", v["_short_when"])),
+            card("craft", "fl-craft1.png", "World Crafters", low, grades[-1], v["CRAFT_HREF"], opts.get("craft", v["_short_when"])))
 EXTRA_KIT = (pathlib.Path(__file__).parent / "kit-interactive.html")
 for slug, school in cfg.items():
     if not re.fullmatch(r"[a-z0-9-]{2,60}", slug):
@@ -151,7 +153,7 @@ for slug, school in cfg.items():
     if "{{LOC_MEDIA}}" in tpl:  # interactive blocks of template-daystar.html; empty for a page that does not ask for them
         v["LOC_MEDIA"] = loc_media(v, sv)
         v["EB_TIMER"] = eb_timer(v["EB_END"], v["DEADLINE"]) if v.get("EB_END") else ""
-        v["CLUB_FINDER"] = club_finder({**v, "_short_when": v["DAY"] + "s, " + v["TIME"]}) if finder else ""
+        v["CLUB_FINDER"] = club_finder({**v, "_short_when": v["DAY"] + "s, " + v["TIME"]}, finder) if finder else ""
         v["EXTRA_KIT"] = "\n" + EXTRA_KIT.read_text(encoding="utf-8").replace("{{FULL}}", v["PRICE_FULL"]).replace("{{CLASS}}", v["PRICE_CLASS"]).replace("{{WEEKS}}", v["WEEKS"]).replace("{{DEADLINE}}", v["DEADLINE"]).rstrip("\n") if (sv or finder or v.get("EB_END")) else ""
         v["FORM_FINE"] = v["FORM_FINE"].replace("{{WEEKS}}", v["WEEKS"])
     if "{{SIBLING_CARD_INLINE}}" in tpl:  # sibling discount (shared card + kit)

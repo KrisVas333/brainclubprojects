@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Robotics and World Crafters clubs at Laidlaw | brAInclub</title>
-<meta name="description" content="After-school Robotics and World Crafters (in Minecraft Education) clubs at John Laidlaw Elementary School, Western Springs, IL. Robotics on Thursdays from January 14, World Crafters on Tuesdays from January 19 (times TBC). One term, 10 classes: only $30 per class if you register by December 20.">
+<meta name="description" content="After-school Robotics and World Crafters (in Minecraft Education) clubs at John Laidlaw Elementary School, Western Springs, IL. Robotics on Thursdays, 3:30 to 5:00 PM, from January 14, and World Crafters on Tuesdays, 3:30 to 4:30 PM, from January 19. One term, 10 classes: only $30 per class if you register by January 1.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brainclubprojects.com/laidlaw/">
 <meta property="og:title" content="Robotics and World Crafters clubs at Laidlaw">
-<meta property="og:description" content="After school, Robotics on Thursdays from January 14, World Crafters on Tuesdays from January 19 (times TBC). Only $30 per class if you register by December 20.">
+<meta property="og:description" content="After school, Robotics on Thursdays, 3:30 to 5:00 PM, from January 14, and World Crafters on Tuesdays, 3:30 to 4:30 PM, from January 19. Only $30 per class if you register by January 1.">
 <meta property="og:image" content="https://brainclubprojects.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://brainclubprojects.com/laidlaw/">
@@ -457,6 +457,8 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-wi
 .facts div{background:#fff;color:var(--ink);border-radius:16px;padding:13px 16px 14px;border-top:6px solid var(--sun);box-shadow:0 10px 24px rgba(10,20,70,.22)}
 .facts.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px;margin-bottom:22px}
 @media (max-width:560px){.facts.f3{grid-template-columns:1fr 1fr}.facts.f3 .c4{grid-column:1/-1}}
+.no-class{display:flex;align-items:center;gap:12px;max-width:620px;margin:0 0 22px;padding:11px 16px;border-radius:14px;background:rgba(10,20,70,.34);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:16.5px;line-height:1.4}
+.no-class svg{flex:none;width:30px;height:30px}.no-class b{color:var(--sun)}
 .facts .c2{border-top-color:#2BB673}.facts .c3{border-top-color:#8FB2FF}.facts .c4{border-top-color:#FF6B5B}
 .facts dt{color:var(--ink-2);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
 .facts dd{font-weight:700;font-size:clamp(16px,1.55vw,19px);line-height:1.25;margin-top:3px}
@@ -545,16 +547,44 @@ footer small{display:block;margin-top:22px;font-size:12.5px;color:#8E99B8;max-wi
   .sm-logo{width:74px;height:50px}.sm-logo img{max-width:64px;max-height:38px}
   .sm-txt b{font-size:14.5px}
 }
-.loc-hero{display:flex;align-items:center;gap:14px;width:100%;max-width:520px;margin:22px 0 0;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.45);border-radius:18px;padding:14px 18px;color:#fff;text-decoration:none}
+
+/* Daystar (2026-12-14, Povilas): price card + location card in the hero, "Where we meet" with the school photo (from template-lwc.html) */
+.hero-side{align-self:stretch;display:flex;flex-direction:column;min-width:0}
+.hero-side .hero-photo{margin:auto 0}
+.price-hero{position:relative;width:100%;max-width:470px;margin:0 0 0 auto;background:#fff;color:var(--ink);border:4px solid var(--sun);border-radius:22px;padding:20px 24px 18px;box-shadow:0 16px 36px rgba(10,20,70,.35);transform:rotate(-1.5deg)}
+.ph-lab{margin:0;font-size:13.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.ph-row{margin:6px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px}
+.ph-old{font:700 40px/1 'Poppins',sans-serif;color:#8A93AB;text-decoration:line-through;text-decoration-color:#E5484D;text-decoration-thickness:4px}
+.ph-new{font:800 74px/1 'Poppins',sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.ph-note{margin:10px 0 0;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.ph-note b{color:var(--ink)}
+.ph-save{position:absolute;top:-16px;right:20px;background:#FF6B5B;color:#fff;font-weight:700;font-size:15px;line-height:1;padding:8px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(10,20,70,.3);transform:rotate(5deg)}
+.ph-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.price-hero.ph-copy{display:none}
+.loc-hero{display:flex;align-items:center;gap:14px;width:100%;max-width:470px;margin:22px 0 30px auto;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.45);border-radius:18px;padding:14px 18px;color:#fff;text-decoration:none;transform:rotate(-1.5deg)}
 .loc-hero svg{flex:none;width:34px;height:34px}
 .loc-hero .lh-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .loc-hero .lh-lab{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sun)}
-.loc-hero b{font:700 20px/1.2 'Poppins',sans-serif}
+.loc-hero b{font:700 21px/1.2 'Poppins',sans-serif}
 .loc-hero small{font-size:15px;color:#DCE3FA}
 .loc-hero .lh-go{margin-left:auto;flex:none;background:var(--sun);color:var(--ink);font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;white-space:nowrap}
 .loc-hero:hover b{text-decoration:underline}
-@media (max-width:900px){.loc-hero b{font-size:18px}}
+.loc-hero.lh-copy{display:none}
 @media (max-width:420px){.loc-hero .lh-go{display:none}}
+@media (max-width:900px){.loc-hero.lh-side{display:none}.loc-hero.lh-copy{display:flex;margin:16px 0 0;max-width:520px;transform:none}.loc-hero b{font-size:18px}.price-hero.ph-side{display:none}.price-hero.ph-copy{display:block;margin:30px 0 0;max-width:520px;transform:none}.ph-new{font-size:60px}.ph-old{font-size:34px}}
+.lwc-where{padding-top:20px}
+.where-box{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:40px;align-items:center}
+.where-box figure{margin:0}
+.where-box img{width:100%;height:auto;border-radius:20px;box-shadow:0 12px 30px rgba(20,32,58,.14)}
+.where-box h2{margin-top:6px}
+.where-box .addr{font-size:19px;font-weight:600;margin:8px 0 16px}
+.where-list{list-style:none;padding:0;margin:0 0 22px}
+.where-list li{padding:8px 0 8px 30px;position:relative;color:var(--ink-2)}
+.where-list li::before{content:'\2713';position:absolute;left:0;top:7px;color:#2BB673;font-weight:700}
+.where-list b{color:var(--ink)}
+.where-box figcaption{font-size:13px;color:var(--ink-2);margin-top:8px}
+@media (max-width:900px){.where-box{grid-template-columns:1fr;gap:22px}.where-box .btn{width:100%}}
+.opt.off{opacity:.45}
 </style>
 <link rel="stylesheet" href="../assets/vendor/leaflet.css">
 <!-- neuron-publish:tracking -->
@@ -598,27 +628,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <p class="where">John Laidlaw Elementary School, Western Springs, IL</p>
         <h1>Robotics and World Crafters clubs, <span class="hl">right after the last bell</span></h1>
         <p class="where" style="margin:14px 0 0;font-weight:400">World Crafters is our club in Minecraft Education.</p>
-        <a class="loc-hero lh-inline" href="https://www.google.com/maps/dir/?api=1&amp;destination=John+Laidlaw+Elementary+School%2C+4072+Forest+Ave%2C+Western+Springs%2C+IL+60558" target="_blank" rel="noopener" data-cta="hero-location-inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#FFC93C"/><circle cx="12" cy="9" r="2.8" fill="#3B3FC0"/></svg><span class="lh-txt"><span class="lh-lab">Location</span><b>John Laidlaw Elementary School</b><small>4072 Forest Ave, Western Springs, IL 60558</small></span><span class="lh-go">Directions</span></a>
+        <div class="price-hero ph-copy"><span class="ph-save">Save $50</span><p class="ph-lab">10-week session, one club</p><p class="ph-row"><s class="ph-old"><span class="ph-sr">Regular price </span>$350</s><span class="ph-new"><span class="ph-sr">Early-bird price </span>$300</span></p><p class="ph-note">early-bird price if you register by <b>January 1</b></p><div class="eb-timer" data-end="2027-01-01T23:59:59-06:00"><p class="ebt-lab"><span class="ebt-dot" aria-hidden="true"></span>Early-bird price ends in</p><div class="ebt-row" aria-hidden="true"><span class="ebt-u"><b data-u="d">0</b><small>days</small></span><span class="ebt-u"><b data-u="h">0</b><small>hours</small></span><span class="ebt-u"><b data-u="m">0</b><small>min</small></span><span class="ebt-u ebt-s"><b data-u="s">0</b><small>sec</small></span></div><p class="ebt-when">January 1, 11:59 PM Central Time</p></div></div>
+        <a class="loc-hero lh-copy" href="https://www.google.com/maps/dir/?api=1&amp;destination=John+Laidlaw+Elementary+School%2C+4072+Forest+Ave%2C+Western+Springs%2C+IL+60558" target="_blank" rel="noopener" data-cta="hero-location-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#FFC93C"/><circle cx="12" cy="9" r="2.8" fill="#3B3FC0"/></svg><span class="lh-txt"><span class="lh-lab">Location</span><b>John Laidlaw Elementary School</b><small>4072 Forest Ave, Western Springs, IL&nbsp;60558</small></span><span class="lh-go">Directions</span></a>
         <dl class="facts f3">
           <div class="c2"><dt>Who</dt><dd>Grades 1 to 5</dd></div>
           <div class="c3"><dt>Term</dt><dd>10 classes</dd></div>
-          <div class="c4"><dt>Early-bird</dt><dd>$30 per class until December 20</dd></div>
+          <div class="c4"><dt>Early-bird</dt><dd>$30 per class until January 1</dd></div>
         </dl>
         <div class="club-cta" role="group" aria-label="Register for a club">
           <a class="cc" href="/laidlaw/robotics/?src=page-top" data-club="robotics" data-cta="hero-robotics">
             <span class="cc-top"><img src="../assets/fl-robot_14.png" alt="" width="40" height="40"><span><b>Robotics</b><small>Building LEGO robots</small></span></span>
-            <span class="cc-when">Thursdays, from January 14</span>
+            <span class="cc-when">Thursdays, 3:30 to 5:00 PM, from January&nbsp;14</span>
             <span class="cc-btn">Register</span>
           </a>
           <a class="cc" href="/laidlaw/world-crafters/?src=page-top" data-club="craft" data-cta="hero-craft">
             <span class="cc-top"><img src="../assets/fl-craft1.png" alt="" width="40" height="40"><span><b>World Crafters</b><small>Minecraft challenges</small></span></span>
-            <span class="cc-when">Tuesdays, from January 19</span>
+            <span class="cc-when">Tuesdays, 3:30 to 4:30 PM, from January&nbsp;19</span>
             <span class="cc-btn">Register</span>
           </a>
         </div>
-        <div class="code-box hero-code needs-code"><p><b>Early-bird code</b> Enter it at checkout by December 20 to pay $300 instead of $350.</p><span class="code-chip"><code>earlybird50</code><button type="button" class="copy-code" data-code="earlybird50" data-cta="copy-code-top">Copy</button></span></div>
+        <div class="code-box hero-code needs-code"><p><b>Early-bird code</b> Enter it at checkout by January 1 to pay $300 instead of $350.</p><span class="code-chip"><code>earlybird50</code><button type="button" class="copy-code" data-code="earlybird50" data-cta="copy-code-top">Copy</button></span></div>
         <div class="sib-card sc-inline"><svg class="sib-ico" viewBox="0 0 140 96" aria-hidden="true"><path d="M72 26C63 19 62 10 67.5 9c2.5-.4 4 1.5 4.5 3 .5-1.5 2-3.4 4.5-3C82 10 81 19 72 26z" fill="#FF4F9A"/><path d="M16 96c0-26 12-34 28-34s28 8 28 34z" fill="#3D5BD9"/><circle cx="44" cy="80" r="5" fill="#FFC93C"/><rect x="39" y="52" width="10" height="12" rx="3" fill="#E8A877"/><circle cx="23" cy="38" r="5" fill="#E8A877"/><circle cx="65" cy="38" r="5" fill="#E8A877"/><circle cx="44" cy="36" r="21" fill="#F2B98B"/><path d="M23 33c-1-15 9-21 21-21 13 0 22 7 21 21-5-6-11-9-19-8-8-3-16 0-23 8z" fill="#4A2C1A"/><path d="M42 13c2-7 8-8 11-5-4 1-6 3-7 6z" fill="#4A2C1A"/><circle cx="37" cy="39" r="2.6" fill="#14203A"/><circle cx="51" cy="39" r="2.6" fill="#14203A"/><path d="M37 46q7 6 14 0" fill="none" stroke="#14203A" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="45" r="3.2" fill="#FF8A7A" opacity=".55"/><circle cx="57" cy="45" r="3.2" fill="#FF8A7A" opacity=".55"/><circle cx="80" cy="42" r="8" fill="#6B3A1F"/><circle cx="120" cy="42" r="8" fill="#6B3A1F"/><path d="M76 96c0-22 10-30 24-30s24 8 24 30z" fill="#FF6B5B"/><circle cx="100" cy="84" r="4" fill="#FFE08A"/><rect x="95" y="58" width="10" height="10" rx="3" fill="#E8A877"/><circle cx="100" cy="44" r="18" fill="#F2B98B"/><path d="M82 43c-1-13 7-19 18-19s19 6 18 19c-4-7-10-10-18-9-7-1-14 2-18 9z" fill="#6B3A1F"/><circle cx="85" cy="37" r="3" fill="#FFC93C"/><circle cx="115" cy="37" r="3" fill="#FFC93C"/><circle cx="94" cy="46" r="2.4" fill="#14203A"/><circle cx="106" cy="46" r="2.4" fill="#14203A"/><path d="M94 52q6 5 12 0" fill="none" stroke="#14203A" stroke-width="2.4" stroke-linecap="round"/><circle cx="89" cy="51" r="3" fill="#FF8A7A" opacity=".55"/><circle cx="111" cy="51" r="3" fill="#FF8A7A" opacity=".55"/></svg><div class="sib-txt"><span class="sib-lab">Sibling discount</span><b>Brothers and sisters save 10%</b><p>The second and third child get 10% off, in any of our clubs. Use code <span class="sib-pill">siblings10</span> at checkout.</p><button type="button" class="sib-btn" data-code="siblings10" data-cta="sib-inline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 15 2 10.5 4.2 7.2 6 4.6 9.8 4.8 12 7.6c2.2-2.8 6-3 7.8-.4C22 10.5 20 15 12 21z" fill="#fff"/></svg><span class="sib-btn-t">Copy code <code>siblings10</code></span></button></div></div>
       </div>
+      <div class="hero-side">
+        <div class="price-hero ph-side"><span class="ph-save">Save $50</span><p class="ph-lab">10-week session, one club</p><p class="ph-row"><s class="ph-old"><span class="ph-sr">Regular price </span>$350</s><span class="ph-new"><span class="ph-sr">Early-bird price </span>$300</span></p><p class="ph-note">early-bird price if you register by <b>January 1</b></p><div class="eb-timer" data-end="2027-01-01T23:59:59-06:00"><p class="ebt-lab"><span class="ebt-dot" aria-hidden="true"></span>Early-bird price ends in</p><div class="ebt-row" aria-hidden="true"><span class="ebt-u"><b data-u="d">0</b><small>days</small></span><span class="ebt-u"><b data-u="h">0</b><small>hours</small></span><span class="ebt-u"><b data-u="m">0</b><small>min</small></span><span class="ebt-u ebt-s"><b data-u="s">0</b><small>sec</small></span></div><p class="ebt-when">January 1, 11:59 PM Central Time</p></div></div>
+        <a class="loc-hero lh-side" href="https://www.google.com/maps/dir/?api=1&amp;destination=John+Laidlaw+Elementary+School%2C+4072+Forest+Ave%2C+Western+Springs%2C+IL+60558" target="_blank" rel="noopener" data-cta="hero-location-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#FFC93C"/><circle cx="12" cy="9" r="2.8" fill="#3B3FC0"/></svg><span class="lh-txt"><span class="lh-lab">Location</span><b>John Laidlaw Elementary School</b><small>4072 Forest Ave, Western Springs, IL&nbsp;60558</small></span><span class="lh-go">Directions</span></a>
       <figure class="hero-photo">
         <div class="frame">
           <img src="../assets/chi-hero.jpg" alt="Two children on a classroom rug building a wheeled LEGO robot, following the build steps on an iPad" width="800" height="900" fetchpriority="high">
@@ -634,22 +668,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <svg class="toy t-code" viewBox="0 0 130 96"><rect x="3" y="3" width="124" height="90" rx="14" fill="#fff"/><circle cx="18" cy="17" r="4.5" fill="#FF6B5B"/><circle cx="31" cy="17" r="4.5" fill="#FFC93C"/><circle cx="44" cy="17" r="4.5" fill="#2BB673"/><rect x="16" y="36" width="44" height="8" rx="4" fill="#6A4BD8"/><rect x="66" y="36" width="34" height="8" rx="4" fill="#8FB2FF"/><rect x="28" y="52" width="58" height="8" rx="4" fill="#3D5BD9"/><rect x="28" y="68" width="30" height="8" rx="4" fill="#2BB673"/><rect x="64" y="68" width="22" height="8" rx="4" fill="#FFC93C"/></svg>
         </span>
       </figure>
+      </div>
     </div>
   </div>
 </header>
 
 <main>
 <section class="sec light" aria-labelledby="h-clubs"><div class="wrap">
-  <h2 id="h-clubs">Two clubs, one hour, at your child's school</h2>
-  <p class="intro">Both clubs meet at Laidlaw right after school: Robotics on Thursdays from January 14, World Crafters on Tuesdays from January 19 (times TBC). Your child picks one.</p>
+  <h2 id="h-clubs">Two clubs on Tuesdays and Thursdays, at your child's school</h2>
+  <p class="intro">Both clubs meet at Laidlaw right after school: Robotics on Thursdays, 3:30 to 5:00 PM, from January 14, and World Crafters on Tuesdays, 3:30 to 4:30 PM, from January 19. Your child picks one.</p>
+  <div class="cf" id="finder" data-both="Robotics meets on Thursdays, World Crafters on Tuesdays."><h3>Which club fits your child?</h3><p class="cf-q" id="cf-q">Tap your child's grade this school year.</p><div class="cf-gs" role="group" aria-labelledby="cf-q"><span class="cf-l" aria-hidden="true">Grade</span><button type="button" class="cf-g" aria-pressed="false" data-g="1" data-cta="finder-grade-1">1</button><button type="button" class="cf-g" aria-pressed="false" data-g="2" data-cta="finder-grade-2">2</button><button type="button" class="cf-g" aria-pressed="false" data-g="3" data-cta="finder-grade-3">3</button><button type="button" class="cf-g" aria-pressed="false" data-g="4" data-cta="finder-grade-4">4</button><button type="button" class="cf-g" aria-pressed="false" data-g="5" data-cta="finder-grade-5">5</button></div><p class="cf-msg" aria-live="polite"></p><div class="cf-cards"><div class="cf-card" data-lo="1" data-hi="4" data-name="Robotics"><img src="../assets/fl-robot_14.png" alt="" width="48" height="48"><div><b>Robotics</b><small>Grades 1 to 4 · Thursdays, 3:30 to 5:00 PM</small><span class="cf-fit" aria-hidden="true"></span></div><a class="btn" href="/laidlaw/robotics/?src=page-finder" data-club="robotics" data-cta="finder-robotics">Register<span class="ph-sr"> for Robotics</span></a></div><div class="cf-card" data-lo="1" data-hi="5" data-name="World Crafters"><img src="../assets/fl-craft1.png" alt="" width="48" height="48"><div><b>World Crafters</b><small>Grades 1 to 5 · Tuesdays, 3:30 to 4:30 PM</small><span class="cf-fit" aria-hidden="true"></span></div><a class="btn" href="/laidlaw/world-crafters/?src=page-finder" data-club="craft" data-cta="finder-craft">Register<span class="ph-sr"> for World Crafters</span></a></div></div></div>
   <div class="clubs">
     <article class="club">
       <div class="club-head"><img src="../assets/fl-robot_14.png" alt="" width="64" height="64"><div><h3>Robotics</h3><p class="grades">Grades 1 to 4</p></div></div>
       <ul>
         <li><b>Builds robots</b> with LEGO robotics kits</li>
         <li><b>Brings them to life on iPads,</b> hands on, in every class</li>
-        <li><b>The iPad is a tool, not the activity:</b> it shows the building steps and runs the program. The hour goes to building and testing a real robot</li>
-        <li><b>Right after school:</b> Thursdays, from January 14</li>
+        <li><b>The iPad is a tool, not the activity:</b> it shows the building steps and runs the program. Class time goes to building and testing a real robot</li>
+        <li><b>Right after school:</b> Thursdays, 3:30 to 5:00 PM, from January&nbsp;14</li>
       </ul>
     </article>
     <article class="club">
@@ -659,7 +695,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <li><b>A closed class world:</b> no strangers, no public servers</li>
         <li><b>Missions with a goal,</b> so screen time becomes building, exploring and creating</li>
         <li><b>Teamwork and problem solving:</b> kids plan, build and solve together</li>
-        <li><b>Right after school:</b> Tuesdays, from January 19</li>
+        <li><b>Right after school:</b> Tuesdays, 3:30 to 4:30 PM, from January&nbsp;19</li>
       </ul>
     </article>
   </div>
@@ -673,6 +709,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <figure><img src="../assets/chi-robots.jpg" alt="Three finished wheeled robots on the classroom floor, with children's hands setting them up to drive" width="768" height="1024" loading="lazy"></figure>
   </div>
   <p class="shot-note">brAInclub Robotics classes, spring 2026. Children in these photos are edited with AI to protect their privacy. Photos from Laidlaw will follow once the clubs start.</p>
+</div></section>
+
+<section class="sec lwc-where" id="where" aria-labelledby="h-where"><div class="wrap">
+  <div class="where-box">
+    <figure class="sv"><div class="sv-frame"><img src="../assets/partners/laidlaw.png" alt="John Laidlaw Elementary School logo: a leopard in a blue ring" width="890" height="1088" loading="lazy"><button type="button" class="sv-btn" data-cta="street-view" data-src="https://www.google.com/maps?layer=c&amp;cbll=41.8148793,-87.9070&amp;cbp=12,270,0,0,0&amp;output=svembed" data-title="Google Street View of John Laidlaw Elementary School"><span aria-hidden="true">▶</span> See the real building</button></div><figcaption>The button opens Google Street View here: drag to look around.</figcaption></figure>
+    <div>
+      <span class="reg-kicker">Where we meet</span>
+      <h2 id="h-where">John Laidlaw Elementary School</h2>
+      <p class="addr">4072 Forest Ave, Western Springs, IL&nbsp;60558</p>
+      <ul class="where-list">
+        <li><b>In your child's own school,</b> right after the last bell</li>
+        <li><b>Robotics:</b> Thursdays, 3:30 to 5:00 PM, from January&nbsp;14</li>
+        <li><b>World Crafters:</b> Tuesdays, 3:30 to 4:30 PM, from January&nbsp;19</li>
+        <li><b>10 classes</b> in the term</li>
+      </ul>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=John+Laidlaw+Elementary+School%2C+4072+Forest+Ave%2C+Western+Springs%2C+IL+60558" target="_blank" rel="noopener" data-cta="directions">Get directions</a>
+    </div>
+  </div>
 </div></section>
 
 <section class="sec inside" aria-labelledby="h-robot"><div class="wrap">
@@ -849,14 +903,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="price-grid">
     <div>
       <h2 id="h-price">What it costs</h2>
-      <p class="tag" style="margin-top:26px">$300<sup class="ast">*</sup><small>for the full term of 10 classes, if you register by December 20. That is only $30 per class.</small></p>
+      <p class="tag" style="margin-top:26px">$300<sup class="ast">*</sup><small>for the full term of 10 classes, if you register by January 1. That is only $30 per class.</small></p>
       <div class="lines">
         <div><span>Regular price, term of 10 classes</span><b>$350</b></div>
         <div><span>Per class</span><b>only $30 early-bird, $35 regular</b></div>
         <div><span>Early-bird saving</span><b>$50</b></div>
         <div><span>Sibling discount, second and third child</span><b>10% off, code siblings10</b></div>
       </div>
-      <div class="code-box needs-code"><p><b>Early-bird code</b> Enter it at checkout by December 20 to pay $300 instead of $350.</p><span class="code-chip needs-code"><code>earlybird50</code><button type="button" class="copy-code" data-code="earlybird50" data-cta="copy-code">Copy</button></span></div>
+      <div class="code-box needs-code"><p><b>Early-bird code</b> Enter it at checkout by January 1 to pay $300 instead of $350.</p><span class="code-chip needs-code"><code>earlybird50</code><button type="button" class="copy-code" data-code="earlybird50" data-cta="copy-code">Copy</button></span></div>
       <p class="fine" id="guarantee"><b>* Term commitment and our First-Class Guarantee.</b> Enrollment is for the full term; classes are not sold one by one, and term fees are non-refundable. The one exception: if the club is not the right fit after your child's first class, email <a href="mailto:paul@brainclub.io" data-cta="refund-mail">paul@brainclub.io</a> before the second class and we will refund the full amount.</p>
     </div>
     <div class="how">
@@ -876,13 +930,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <span class="reg-kicker">John Laidlaw Elementary School</span>
     <h2 id="h-join">Register for brAInclub at Laidlaw</h2>
     <dl class="reg-card">
-      <div><dt>Day and time</dt><dd><span class="dl">Robotics: Thursdays, from January 14</span><span class="dl">World Crafters: Tuesdays, from January 19</span><span class="dl soft-l">Class times: TBC</span></dd></div>
-      <div><dt>Where</dt><dd>John Laidlaw Elementary School, Western Springs, IL</dd></div>
+      <div><dt>Day and time</dt><dd><span class="dl">Robotics: Thursdays, 3:30 to 5:00 PM, from January&nbsp;14</span><span class="dl">World Crafters: Tuesdays, 3:30 to 4:30 PM, from January&nbsp;19</span></dd></div>
+      <div><dt>Where</dt><dd>John Laidlaw Elementary School, 4072 Forest Ave, Western Springs, IL&nbsp;60558 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=John+Laidlaw+Elementary+School%2C+4072+Forest+Ave%2C+Western+Springs%2C+IL+60558" target="_blank" rel="noopener" data-cta="reg-directions">Directions</a></dd></div>
       <div class="reg-prog"><dt>Programs</dt><dd>
         <span class="rp"><img src="../assets/fl-robot_14.png" alt="" width="40" height="40"><span><b>Robotics</b>Grades 1 to 4</span></span>
         <span class="rp"><img src="../assets/fl-craft1.png" alt="" width="40" height="40"><span><b>World Crafters</b>In Minecraft Education, Grades 1 to 5</span></span>
       </dd></div>
-      <div><dt>Term</dt><dd>10 classes · $300 early-bird until December 20 (only $30 per class), then $350<span class="dl soft-l needs-code">Early-bird code at checkout: <span class="code-chip needs-code"><code>earlybird50</code><button type="button" class="copy-code" data-code="earlybird50" data-cta="copy-code">Copy</button></span></span></dd></div>
+      <div><dt>Term</dt><dd>10 classes · $300 early-bird until January 1 (only $30 per class), then $350<span class="dl soft-l needs-code">Early-bird code at checkout: <span class="code-chip needs-code"><code>earlybird50</code><button type="button" class="copy-code" data-code="earlybird50" data-cta="copy-code">Copy</button></span></span></dd></div>
       <div><dt>Refunds</dt><dd class="soft">First-Class Guarantee: full refund if you tell us after the first class and before the second. After that, the term fee is non-refundable. <a href="#guarantee" data-cta="guarantee">Details</a></dd></div>
     </dl>
     <div class="reg-cta">
@@ -892,7 +946,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="reg-alt">Not sure which club fits? <a id="regBtn" href="#register-form" data-cta="register" aria-controls="register-form" aria-expanded="false">Leave your details</a> and Paul will help you choose. Questions? <a href="mailto:paul@brainclub.io" data-cta="aside-mail">paul@brainclub.io</a></p>
     <div id="register-form" class="reg-form" hidden>
     <form class="form" id="waitlist" novalidate>
-      <h3 class="reg-h">Registration form</h3>
+      <h3 class="reg-h">Leave your details</h3>
       <div id="formBody">
         <div class="two">
           <div class="field" data-f="parent"><label for="f-parent">Your name</label>
@@ -907,8 +961,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         </div>
         <fieldset class="field" data-f="club"><legend>Which club?</legend>
           <div class="opts">
-            <label class="opt" id="opt-robot"><input type="radio" name="club" value="Robotics (Grades 1 to 4)"><span><b>Robotics</b>Grades 1 to 4 · Thursdays, from January 14</span></label>
-            <label class="opt"><input type="radio" name="club" id="r-craft" value="World Crafters (Grades 1 to 5)"><span><b>World Crafters</b>In Minecraft Education, Grades 1 to 5 · Tuesdays, from January 19</span></label>
+            <label class="opt" id="opt-robot"><input type="radio" name="club" value="Robotics (Grades 1 to 4)"><span><b>Robotics</b>Grades 1 to 4 · Thursdays, 3:30 to 5:00 PM, from January&nbsp;14</span></label>
+            <label class="opt"><input type="radio" name="club" id="r-craft" value="World Crafters (Grades 1 to 5)"><span><b>World Crafters</b>In Minecraft Education, Grades 1 to 5 · Tuesdays, 3:30 to 4:30 PM, from January&nbsp;19</span></label>
             <label class="opt"><input type="radio" name="club" value="Not sure yet"><span><b>Not sure yet</b>We will help you choose</span></label>
           </div>
           <div class="hint" id="clubHint" aria-live="polite"></div>
@@ -919,13 +973,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <textarea id="f-note" name="note" placeholder="Siblings, questions"></textarea></div>
         <div class="field" data-f="consent"><label class="consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span>brAInclub may use these details to contact me about the clubs at Laidlaw. They are used for nothing else.</span></label><div class="err">Please tick the box so we are allowed to contact you.</div></div>
         <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-        <p class="fine form-fine">Registering reserves a place for the full term (10 classes). Covered by our <a href="#guarantee" data-cta="form-guarantee">First-Class Guarantee</a>.</p>
-        <button type="submit" class="btn" id="sendBtn" data-cta="submit">Register</button>
+        <p class="fine form-fine">This form does not book a place. To book, use the Register button of the club.</p>
+        <button type="submit" class="btn" id="sendBtn" data-cta="submit">Send my details</button>
         <div class="fail" id="fail" role="alert">Your details were not saved: the connection to our server failed. Press the button again, or send them by email instead. Your answers are already filled in.<br><a class="btn" id="mailFb" href="mailto:paul@brainclub.io" data-cta="mail-fallback">Send my details by email</a></div>
       </div>
       <div class="done" id="done" hidden tabindex="-1">
         <div class="tick" aria-hidden="true">✓</div>
-        <h3>Registration received</h3>
+        <h3>Thank you, we have your details</h3>
         <p id="doneTxt">Paul will email you to confirm the place.</p>
         <p>Questions? <a href="mailto:paul@brainclub.io">paul@brainclub.io</a></p>
       </div>
@@ -997,14 +1051,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div></footer>
 
 <div class="bar" id="bar" aria-hidden="true">
-  <p>Only $30 per class<span>early-bird until December 20</span></p>
+  <p>Only $30 per class<span>early-bird until January 1</span></p>
   <a class="btn" href="#join" data-cta="sticky" tabindex="-1">Register</a>
 </div>
 
 <script>
 (function(){
 var ENDPOINT='https://iiekmeylpppczicrsxho.supabase.co/functions/v1/bc-waitlist';
-var SCHOOL='laidlaw',SCHOOL_NAME='Laidlaw',MAIL='paul@brainclub.io',CONTACT='Paul',ROBOT_MAX=4;
+var SCHOOL='laidlaw',SCHOOL_NAME='Laidlaw',MAIL='paul@brainclub.io',CONTACT='Paul',ROBOT_MAX=4,CRAFT_MIN=1;
 function track(n,d){try{if(window.bt)window.bt(n,d||{})}catch(e){}}
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){track('cta',{id:a.getAttribute('data-cta')})})});
 
@@ -1061,13 +1115,16 @@ function openReg(club){regBox.hidden=false;regBtn.setAttribute('aria-expanded','
  setTimeout(function(){var f=document.getElementById('f-parent');if(f)f.focus({preventScroll:true})},350)}
 document.querySelectorAll('a[data-club]').forEach(function(a){if(a.getAttribute('href').charAt(0)!=='#'){a.target='_blank';a.rel='noopener';return}if(REG_URL){a.href=REG_URL;a.target='_blank';a.rel='noopener';return}
  a.addEventListener('click',function(e){e.preventDefault();openReg(a.getAttribute('data-club'))})});
+var FS='https://formsubmit.co/ajax/da6ea008092873b9244bb6517d1462b5',fsSent=true;
 var form=document.getElementById('waitlist'),btn=document.getElementById('sendBtn'),started=false;
 form.addEventListener('focusin',function(){if(!started){started=true;track('engage',{form:'start'})}});
 // Robotics has a top grade: grey it out for older children
 var grade=document.getElementById('f-grade'),optR=document.getElementById('opt-robot'),rIn=optR.querySelector('input'),hint=document.getElementById('clubHint');
 grade.addEventListener('change',function(){var g=parseInt((grade.value.match(/\d/)||[])[0],10),big=g>ROBOT_MAX;
  rIn.disabled=big;optR.classList.toggle('off',big);if(big&&rIn.checked)rIn.checked=false;
- hint.textContent=big?'Robotics is for Grades 1 to '+ROBOT_MAX+'. World Crafters fits '+grade.value+'.':'';});
+ var cIn=document.getElementById('r-craft'),optC=cIn.closest('label'),small=g<CRAFT_MIN;
+ cIn.disabled=small;optC.classList.toggle('off',small);if(small&&cIn.checked)cIn.checked=false;
+ hint.textContent=big?'Robotics is for Grades 1 to '+ROBOT_MAX+'. World Crafters fits '+grade.value+'.':(small?'World Crafters is for Grades 1 to 5. Robotics fits '+grade.value+'.':'');});
 function val(){var ok=true,first=null;
  function chk(sel,good){var f=form.querySelector('[data-f='+sel+']');f.classList.toggle('invalid',!good);if(!good){ok=false;first=first||f}}
  chk('parent',form.parent_name.value.trim().length>1);
@@ -1081,6 +1138,7 @@ form.addEventListener('submit',function(e){e.preventDefault();if(!val())return;
  var src=(new URLSearchParams(location.search)).get('src')||'direct';
  var data={school:SCHOOL,parent_name:form.parent_name.value.trim(),email:form.email.value.trim(),phone:form.phone.value.trim(),
   child_grade:form.child_grade.value,club:club,children:form.children.value,note:form.note.value.trim(),consent:true,src:src,_honey:form._honey.value};
+ if(!fsSent){fsSent=true;try{fetch(FS,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'brAInclub Laidlaw registration: '+data.parent_name+' ('+data.child_grade+')',_template:'table',_honey:data._honey,Name:data.parent_name,Email:data.email,Phone:data.phone||'-',Grade:data.child_grade,Club:club,Children:data.children,Note:data.note||'-',Source:src,Page:location.href.split('?')[0]})}).catch(function(){})}catch(e){}}
  btn.disabled=true;btn.textContent='Saving…';document.getElementById('fail').style.display='none';
  var slow=setTimeout(function(){btn.textContent='Still saving, please keep this page open…'},6000);
  var ctl=('AbortController' in window)?new AbortController():null,kill=setTimeout(function(){if(ctl)ctl.abort()},20000);
@@ -1088,9 +1146,9 @@ form.addEventListener('submit',function(e){e.preventDefault();if(!val())return;
  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
  .then(function(res){clearTimeout(slow);clearTimeout(kill);
   if(res.ok&&res.j&&res.j.ok===true){document.getElementById('formBody').hidden=true;var d=document.getElementById('done');d.hidden=false;
-   document.getElementById('doneTxt').textContent=(club==='Not sure yet'?'':club+'. ')+CONTACT+' will email you to confirm your child\'s place at '+SCHOOL_NAME+'.';d.focus();track('cta',{id:'register-saved'})}
+   document.getElementById('doneTxt').textContent=(club==='Not sure yet'?'':club+'. ')+CONTACT+' will email you to help you choose a club at '+SCHOOL_NAME+'.';d.focus();track('cta',{id:'register-saved'})}
   else{throw new Error((res.j&&res.j.error)||'send failed')}})
- .catch(function(err){clearTimeout(slow);clearTimeout(kill);btn.disabled=false;btn.textContent='Register';
+ .catch(function(err){clearTimeout(slow);clearTimeout(kill);btn.disabled=false;btn.textContent='Send my details';
   var L=['School: '+SCHOOL_NAME,'Name: '+data.parent_name,'Email: '+data.email,'Phone: '+(data.phone||'-'),"Child's grade: "+data.child_grade,'Club: '+club,'Children: '+data.children,'Note: '+(data.note||'-')];
   document.getElementById('mailFb').href='mailto:'+MAIL+'?subject='+encodeURIComponent(SCHOOL_NAME+' registration: '+data.parent_name)+'&body='+encodeURIComponent('Hi '+CONTACT+', we would like to register for brAInclub at '+SCHOOL_NAME+'.\n\n'+L.join('\n'));
   document.getElementById('fail').style.display='block';track('engage',{form_error:String(err&&err.message||err).slice(0,80)})});
@@ -1160,5 +1218,72 @@ document.querySelectorAll('.sib-btn').forEach(function(b){var t=b.querySelector(
 var k=document.getElementById('f-kids');if(k){var n=document.createElement('p');n.className='sib-kids';n.hidden=true;
  n.textContent='Second or third child? Use code siblings10 at checkout: 10% off for each of them.';k.parentNode.appendChild(n);
  k.addEventListener('change',function(){var m=parseInt(k.value,10)||1;n.hidden=m<2;if(m>=2)tr('sib-kids')})}})();</script>
+<style>/* interactive kit (2026-12-15, Povilas): early-bird countdown, grade picker, Street View on tap. Used by build.py EXTRA_KIT */
+.price-hero .eb-timer{margin:16px 0 0;padding:12px 14px 10px;border-radius:14px;background:var(--ink);color:#fff}
+.ebt-lab{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#FFE08A}
+.ebt-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#FF6B5B;animation:ebtpulse 1s ease-out infinite}
+@keyframes ebtpulse{from{box-shadow:0 0 0 0 rgba(255,107,91,.7)}to{box-shadow:0 0 0 10px rgba(255,107,91,0)}}
+.ebt-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ebt-u{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 4px 6px}
+.ebt-u b{font:700 30px/1 'Poppins',sans-serif;font-variant-numeric:tabular-nums}
+.ebt-u small{margin-top:4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#C5D1FA}
+.ebt-s b{color:var(--sun)}
+.ebt-when{margin:8px 0 0;font-size:13.5px;color:#C5D1FA}
+.eb-over .ebt-row,.eb-over .ebt-when,.eb-over .ebt-dot,.eb-over .needs-code,.eb-over .ph-save,.eb-over .ph-note,.eb-over .ph-new,.eb-over .facts .c4{display:none!important}
+.eb-over .ebt-lab{margin:0}
+.eb-over .ph-old{font-size:74px;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.cf{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px 28px;box-shadow:0 10px 30px rgba(20,32,58,.07)}
+.cf h3{margin:0;font-size:24px}
+.cf-q{margin-top:4px;color:var(--ink-2)}
+.cf-gs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.cf-l{font-weight:600;margin-right:4px}
+.cf-g{width:56px;height:56px;border:2px solid var(--line);border-radius:16px;background:var(--blue-soft);color:var(--blue-deep);font:700 22px/1 'Poppins',sans-serif;cursor:pointer;transition:transform .12s,background .15s}
+.cf-g:hover{transform:translateY(-2px);border-color:var(--blue)}
+.cf-g[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cf-msg{min-height:1.55em;margin-top:16px;font-weight:600;font-size:18px}
+.cf-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.cf-card{display:grid;grid-template-columns:48px 1fr;gap:12px 14px;align-items:start;align-content:space-between;padding:18px;border:2px solid var(--line);border-radius:18px;transition:border-color .2s,box-shadow .2s,opacity .2s}
+.cf-card b{display:block;font-size:20px;line-height:1.2}
+.cf-card small{display:block;font-size:15px;color:var(--ink-2);margin-top:3px}
+.cf-card .btn{grid-column:1/-1;min-height:50px;font-size:17px}
+.cf-fit{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:#E3F5E9;color:#1B6330}
+.cf-fit:empty{display:none}
+.cf-card.yes{border-color:#2BB673;box-shadow:0 8px 22px rgba(43,182,115,.18)}
+.cf-card.no{opacity:.6}.cf-card.no .btn{display:none}.cf-card.no .cf-fit{background:#EEF0F5;color:var(--ink-2)}
+.sv-frame{position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(20,32,58,.14);aspect-ratio:4/3}
+.where-box .sv-frame img{width:100%;height:100%;object-fit:contain;border-radius:0;box-shadow:none;padding:10px 10px 74px}
+.sv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sv-btn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);min-height:48px;padding:10px 20px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 16px/1.2 'Poppins',sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(20,32,58,.3)}
+.sv-btn:hover{background:var(--blue-deep)}
+@media (prefers-reduced-motion:reduce){.ebt-dot{animation:none}}
+@media (max-width:700px){.cf{padding:22px 18px}.cf-cards{grid-template-columns:1fr}.cf-l{width:100%;margin:0}.cf-gs{gap:8px}.cf-g{flex:1 1 44px;width:auto;max-width:72px;height:52px}.cf-card.no{display:none}}
+</style>
+<script>(function(){
+// countdown: ticks to EB_END, then the whole page shows the regular price
+var ts=[].slice.call(document.querySelectorAll('.eb-timer')),iv;
+function p(n){return n<10?'0'+n:''+n}
+function over(){clearInterval(iv);document.documentElement.classList.add('eb-over');
+ ts.forEach(function(t){t.querySelector('.ebt-lab').textContent='The early-bird price ended on January 1.'});
+ document.querySelectorAll('.ph-old .ph-sr').forEach(function(e){e.textContent='Price '});
+ var tag=document.querySelector('.price .tag');if(tag)tag.innerHTML='$350<sup class="ast">*</sup><small>for the full term of 10 classes. That is $35 per class.</small>';
+ var ln=document.querySelectorAll('.price .lines>div');if(ln[1])ln[1].querySelector('b').textContent='$35';if(ln[2])ln[2].hidden=true,ln[2].style.display='none';
+ document.querySelectorAll('.reg-card dt').forEach(function(d){if(d.textContent==='Term')d.nextElementSibling.textContent='10 classes · $350'});
+ var bp=document.querySelector('#bar p');if(bp)bp.innerHTML='$350 for the term<span>10 classes</span>'}
+function tick(){var ms=Date.parse(ts[0].getAttribute('data-end'))-Date.now();if(!(ms>0)){over();return}
+ var s=Math.floor(ms/1000),v={d:''+Math.floor(s/86400),h:p(Math.floor(s%86400/3600)),m:p(Math.floor(s%3600/60)),s:p(s%60)};
+ ts.forEach(function(t){for(var k in v){var e=t.querySelector('[data-u='+k+']');if(e.textContent!==v[k])e.textContent=v[k]}})}
+if(ts.length){iv=setInterval(tick,1000);tick()}
+// grade picker
+var f=document.getElementById('finder');if(f){var gs=[].slice.call(f.querySelectorAll('.cf-g')),cs=[].slice.call(f.querySelectorAll('.cf-card')),msg=f.querySelector('.cf-msg');
+ gs.forEach(function(b){b.addEventListener('click',function(){var g=+b.getAttribute('data-g'),fit=[];
+  gs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  cs.forEach(function(c){var ok=g>=+c.getAttribute('data-lo')&&g<=+c.getAttribute('data-hi');c.classList.toggle('yes',ok);c.classList.toggle('no',!ok);
+   c.querySelector('.cf-fit').textContent=ok?'✓ Fits Grade '+g:'Not for Grade '+g;if(ok)fit.push(c.getAttribute('data-name'))});
+  msg.textContent=fit.length>1?'Both clubs fit Grade '+g+'. '+(f.getAttribute('data-both')||'They meet at the same time, so your child picks one.'):fit[0]+' is the club for Grade '+g+'.';
+  var s=document.getElementById('f-grade');if(s){s.value='Grade '+g;s.dispatchEvent(new Event('change'))}})})}
+// Street View: loads from Google only after the tap
+document.querySelectorAll('.sv-btn').forEach(function(b){b.addEventListener('click',function(){var i=document.createElement('iframe');i.src=b.getAttribute('data-src');i.title=b.getAttribute('data-title');i.allowFullscreen=true;
+ var w=b.parentNode;w.appendChild(i);b.remove();i.focus()})});
+})();</script>
 </body>
 </html>

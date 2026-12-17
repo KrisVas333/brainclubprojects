@@ -59,7 +59,7 @@ var f=document.getElementById('finder');if(f){var gs=[].slice.call(f.querySelect
   gs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
   cs.forEach(function(c){var ok=g>=+c.getAttribute('data-lo')&&g<=+c.getAttribute('data-hi');c.classList.toggle('yes',ok);c.classList.toggle('no',!ok);
    c.querySelector('.cf-fit').textContent=ok?'✓ Fits Grade '+g:'Not for Grade '+g;if(ok)fit.push(c.getAttribute('data-name'))});
-  msg.textContent=fit.length>1?'Both clubs fit Grade '+g+'. They meet at the same time, so your child picks one.':fit[0]+' is the club for Grade '+g+'.';
+  msg.textContent=fit.length>1?'Both clubs fit Grade '+g+'. '+(f.getAttribute('data-both')||'They meet at the same time, so your child picks one.'):fit[0]+' is the club for Grade '+g+'.';
   var s=document.getElementById('f-grade');if(s){s.value='Grade '+g;s.dispatchEvent(new Event('change'))}})})}
 // Street View: loads from Google only after the tap
 document.querySelectorAll('.sv-btn').forEach(function(b){b.addEventListener('click',function(){var i=document.createElement('iframe');i.src=b.getAttribute('data-src');i.title=b.getAttribute('data-title');i.allowFullscreen=true;
